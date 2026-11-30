@@ -20,7 +20,7 @@ export function PortfolioView({ projects, page }: { projects: PortfolioMeta[]; p
   const since = projects.reduce((m, x) => (x.year && x.year < m ? x.year : m), '9999')
   const stats = [
     { n: String(projects.length).padStart(2, '0'), l: id ? 'Proyek' : 'Projects' },
-    { n: String(cats.length).padStart(2, '0'), l: id ? 'Bidang' : 'Disciplines' },
+    ...(cats.length > 1 ? [{ n: String(cats.length).padStart(2, '0'), l: id ? 'Bidang' : 'Disciplines' }] : []),   // the portfolio is website-only, so this stat only appears if a second category is ever added
     ...(since !== '9999' ? [{ n: since, l: id ? 'Sejak' : 'Since' }] : []),
   ]
 

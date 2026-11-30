@@ -112,5 +112,9 @@ How to install:
 Files: `public/manifest.webmanifest`, `public/manifest-admin.webmanifest`, `public/sw.js` (offline cache, bump `VERSION` to force a refresh), `public/offline.html`, `public/splash/` (iOS launch screens), `public/.htaccess` (MIME and no-cache rules for `sw.js` and manifests). Upload all of them with the new `out/`.
 
 
-## Portfolio
+## Portfolio (hidden, website projects only)
 `/portfolio/` and `/portfolio/<slug>/` live in this repo. Edit texts and replace placeholder screenshots following `src/content/portfolio/README.md`.
+
+It is hidden on purpose so the link can be shared privately with prospective clients: not in the navigation (desktop hub, mobile menu, 404 page, HTML sitemap), `sitemap.xml` or the site search, and marked `noindex, nofollow`. It is deliberately NOT in `robots.txt` (that file is public and would advertise the address). The link and a copy button are in **Site tools** (`/site-tools/`, group "Private pages").
+
+It has ONE category, **Website** (`web`): every project uses `"category": "web"` and the list has no filter chips. Do not re-add the portfolio to a navigation list, the sitemaps or `search-index.ts`.

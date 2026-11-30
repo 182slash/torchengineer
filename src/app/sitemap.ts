@@ -2,7 +2,6 @@ import type { MetadataRoute } from 'next'
 import { allSlugs, pageCount } from '@/lib/articles'
 import { allProjectSlugs, projectPageCount } from '@/lib/archive'
 import { allServiceSlugs } from '@/lib/services'
-import { allProjectSlugs as allPortfolioSlugs } from '@/lib/portfolio'
 import { PRODUCTS } from '@/lib/hardware'
 import { SITE } from '@/lib/seo'
 import { TOOLS } from '@/lib/tools'
@@ -10,7 +9,7 @@ import { TOOLS } from '@/lib/tools'
 export const dynamic = 'force-static'
 
 // Generated from the same data the site renders, so new articles/projects/products are included automatically.
-// /partnership/ is hidden from the UI, so it is left out of the sitemap.
+// /partnership/ and /portfolio/ are hidden from the UI, so they are left out of the sitemap.
 export default function sitemap(): MetadataRoute.Sitemap {
   const ARTICLES = allSlugs()
   const PROJECTS = allProjectSlugs()
@@ -21,8 +20,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     u('/', 1, 'weekly', ARTICLES[0]?.date),
     u('/services/', 0.9, 'monthly'),
     ...allServiceSlugs().map(s => u(`/services/${s}/`, 0.7, 'monthly')),
-    u('/portfolio/', 0.8, 'monthly'),
-    ...allPortfolioSlugs().map(s => u(`/portfolio/${s}/`, 0.6, 'yearly')),
     u('/about/', 0.7, 'yearly'),
     u('/articles/', 0.8, 'weekly', ARTICLES[0]?.date),
     ...Array.from({ length: Math.max(0, pageCount() - 1) }, (_, i) => u(`/articles/page/${i + 2}/`, 0.4, 'weekly')),

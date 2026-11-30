@@ -1,5 +1,6 @@
 // Site-wide search index. Server-only: built at export time from the same data the pages render
 // (translations, articles, projects, hardware), so new content is searchable automatically.
+// The portfolio is hidden on purpose (shared by private link only), so it is NOT in this index.
 // Served as /search-index.json and fetched lazily by <SearchBar /> on first use.
 import fs from 'node:fs'
 import path from 'node:path'
@@ -9,7 +10,6 @@ import { TOOLS } from '@/lib/tools'
 import type { Article } from '@/lib/articles'
 import type { Project } from '@/lib/archive'
 import type { Service } from '@/lib/services'
-import { portfolioForSearch } from '@/lib/portfolio'
 
 export type Kind = 'page' | 'article' | 'project' | 'product'
 /** [title, subtitle, searchable text] for one language */
@@ -39,7 +39,6 @@ function pageEntries(): SearchEntry[] {
   both('/hardware/', t => f(t.hardware.title, t.hardware.eyebrow, t.hardware.intro))
   both('/hardware/order/', t => f(t.hardware.order.title, t.hardware.order.eyebrow, t.hardware.order.intro, t.hardware.order.requests, t.hardware.order.uses))
   both('/articles/', t => f(t.articles.title, t.articles.eyebrow, t.articles.intro, t.articles.note))
-  both('/portfolio/', (t, l) => f(t.nav.portfolio, l === 'id' ? 'Proyek untuk klien' : 'Client projects', 'portfolio projects work case studies screenshots client reference portofolio proyek karya studi kasus'))
   both('/contact/', t => f(t.contactPage.title, t.contactPage.eyebrow, t.contactPage, 'support@torchengineer.com'))
   both('/privacy/', t => f(t.legal.privacy, t.legal.updated, t.legal.privacyIntro, t.legal.sections, t.legal.glance))
   both('/sitemap/', t => f(t.legal.sitemap, t.legal.pages, t.legal.sitemapIntro))
@@ -80,12 +79,6 @@ export function buildSearchIndex(): SearchEntry[] {
         p.standards ?? [], p.certs, p.accessories ?? []].map(flat).join(' · ')),
     ]
     out.push({ u: `/hardware/${p.slug}/`, k: 'product', en: mk('en'), id: mk('id') })
-  }
-
-  // one entry per portfolio project (title, tagline and the text of the case study)
-  for (const p of portfolioForSearch()) {
-    const mk = (l: 'en' | 'id'): Fields => [clean(p[l].title), clean(p[l].tagline), clean([p[l].industry, p[l].summary, p[l].overview, p[l].challenge, p[l].solution, p[l].features, p[l].results.map(r => r.label), p.stack].map(flat).join(' · '))]
-    out.push({ u: `/portfolio/${p.slug}/`, k: 'page', en: mk('en'), id: mk('id') })
   }
 
   return out

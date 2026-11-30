@@ -114,7 +114,6 @@ export function SitemapView({ services, articles, projects }: { services: Servic
         { href: '/', label: t.nav.home },
         { href: '/about/', label: t.nav.about },
         { href: '/services/', label: t.nav.services },
-        { href: '/portfolio/', label: t.nav.portfolio },
         { href: '/archive/', label: t.nav.archive },
         { href: '/hardware/', label: t.nav.hardware },
         { href: '/articles/', label: t.nav.articles },

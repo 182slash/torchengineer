@@ -14,7 +14,14 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const p = getProject(params.slug)
   if (!p) return {}
-  return pageMeta({ title: p.en.title, description: p.en.summary, path: `/portfolio/${p.slug}/`, image: p.cover && !p.cover.endsWith('.svg') ? { url: p.cover, width: 1600, height: 1000, alt: p.en.title } : undefined })  // social cards need a raster cover (the .svg placeholder falls back to the site image)
+  const m = pageMeta({ title: p.en.title, description: p.en.summary, path: `/portfolio/${p.slug}/`, image: p.cover && !p.cover.endsWith('.svg') ? { url: p.cover, width: 1600, height: 1000, alt: p.en.title } : undefined })  // social cards need a raster cover (the .svg placeholder falls back to the site image)
+  // hidden page (shared by private link): keep it out of search engines
+  return { ...m, robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: { index: false, follow: false, noimageindex: true, nosnippet: true },
+  } }
 }
 
 export default function Page({ params }: { params: { slug: string } }) {

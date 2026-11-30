@@ -1,6 +1,6 @@
 # Portfolio: how to edit
 
-Page: `/portfolio/` (list) and `/portfolio/<slug>/` (one page per project). Everything below is plain files, no code changes needed.
+Page: `/portfolio/` (list) and `/portfolio/<slug>/` (one page per project). The portfolio is **hidden** (not in the navigation, sitemap or search, `noindex`) and website-only: share the address directly; it is listed in Site tools. Everything below is plain files, no code changes needed.
 
 ## 1. Edit the page heading, intro and call-to-action
 `src/content/portfolio-page.json` (English under `en`, Indonesian under `id`).
@@ -14,7 +14,7 @@ Page: `/portfolio/` (list) and `/portfolio/<slug>/` (one page per project). Ever
 | `order` | Position in the list (1 = first). |
 | `featured` | Reserved for highlighting; keep `true` or `false`. |
 | `slug` | The web address: `/portfolio/<slug>/`. Must match the file name and the image folder name. |
-| `year`, `client`, `category` | Shown in the project header. `category` must be a key from `src/components/pages/portfolio-labels.ts` (web, ecommerce, app, network, security, data, ai). |
+| `year`, `client`, `category` | Shown in the project header. `category` is always `web` (the portfolio is website-only, see `src/components/pages/portfolio-labels.ts`). |
 | `url` | Live website. Leave `""` to hide the "Visit site" button (use this for private/NDA work). |
 | `stack` | Technology chips, e.g. `["Next.js", "PostgreSQL"]`. |
 | `screenshots` | Each item: `file` (name without extension), `en` and `id` captions. Add or remove items to change the number of screenshots. |
@@ -40,5 +40,5 @@ Recommended size: **1600 x 1000 px** (16:10), a screenshot of the top of the pag
 ## 5. Remove a project
 Set `"published": false`, or delete its JSON file and its image folder.
 
-## 6. Add a category
-Add one line to `src/components/pages/portfolio-labels.ts` and use that key in `category`.
+## 6. Categories
+The portfolio is website-only on purpose, so there is one category (`web`) and no filter. Only if the owner ever wants more, add a line to `src/components/pages/portfolio-labels.ts` and use that key; the filter chips appear automatically once there are two categories.

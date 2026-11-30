@@ -90,7 +90,6 @@ export function NotFoundView() {
   const links = [
     { href: '/about/', label: t.nav.about },
     { href: '/services/', label: t.nav.services },
-    { href: '/portfolio/', label: t.nav.portfolio },
     { href: '/archive/', label: t.nav.archive },
     { href: '/hardware/', label: t.nav.hardware },
     { href: '/articles/', label: t.nav.articles },

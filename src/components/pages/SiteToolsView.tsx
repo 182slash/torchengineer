@@ -22,6 +22,12 @@ export function SiteToolsView() {
 type Item = { label: string; path: string; note?: string }
 const GROUPS: { title: string; note: string; items: Item[] }[] = [
   {
+    title: 'Private pages', note: 'Hidden from the navigation, sitemap and search. Share the link directly with a prospective client.',
+    items: [
+      { label: 'Portfolio', path: '/portfolio/', note: 'Website projects, shared by private link only' },
+    ],
+  },
+  {
     title: 'Page previews', note: 'See the special pages without having to break the site.',
     items: [
       { label: 'Not found (404)', path: '/preview/404/', note: 'The page shown for a missing address' },
