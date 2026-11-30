@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="Placeholder: SCREENSHOT 4">
+<defs><pattern id="d" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#232327"/></pattern></defs>
+<rect width="1600" height="1000" fill="#0d0d0f"/><rect width="1600" height="1000" fill="url(#d)"/>
+<rect width="1600" height="56" fill="#151518"/><circle cx="30" cy="28" r="7" fill="#3a3a40"/><circle cx="54" cy="28" r="7" fill="#3a3a40"/><circle cx="78" cy="28" r="7" fill="#3a3a40"/>
+<rect x="400" y="14" width="800" height="28" rx="14" fill="#232327"/>
+<rect x="1080" y="140" width="330" height="700" rx="40" fill="#18181b" stroke="#34343a" stroke-width="3"/><rect x="1110" y="190" width="270" height="22" rx="6" fill="#2a2a2e"/><rect x="1110" y="240" width="270" height="260" rx="10" fill="#222226"/><rect x="150" y="190" width="700" height="22" rx="6" fill="#222226"/><rect x="150" y="252" width="610" height="22" rx="6" fill="#222226"/><rect x="150" y="314" width="520" height="22" rx="6" fill="#222226"/><rect x="150" y="376" width="700" height="22" rx="6" fill="#222226"/><rect x="150" y="438" width="610" height="22" rx="6" fill="#222226"/><rect x="150" y="500" width="520" height="22" rx="6" fill="#222226"/><rect x="150" y="562" width="700" height="22" rx="6" fill="#222226"/><rect x="150" y="624" width="610" height="22" rx="6" fill="#222226"/>
+<rect x="470.0" y="420.0" width="660" height="160" rx="16" fill="#0d0d0f" fill-opacity=".92" stroke="#5a5a62" stroke-dasharray="8 8"/>
+<text x="800.0" y="482.0" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="30" letter-spacing="6" fill="#f2f2f4">SCREENSHOT 4</text>
+<text x="800.0" y="528.0" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="22" fill="#9a9aa2">REPLACE WITH shot-4.png (1600 x 1000 px)</text>
+<text x="800.0" y="560.0" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="18" fill="#6e6e76">placeholder image</text>
+</svg>

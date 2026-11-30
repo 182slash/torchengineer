@@ -1,0 +1,95 @@
+{
+  "slug": "security",
+  "group": "run",
+  "related": ["network", "cloud", "osint"],
+  "en": {
+    "name": "Cybersecurity",
+    "tagline": "Find the weak points before someone else does.",
+    "summary": "Cybersecurity assessments, authorised penetration testing, hardening and monitoring: find and fix weak points in your network, apps and cloud before attackers do.",
+    "overview": [
+      "Most breaches do not use clever zero-day tricks. They use an unpatched server, a reused password, an exposed admin page or a misconfigured cloud bucket. We look for exactly those weak points, the way an attacker would, but with your written permission, in a controlled way, and with a report that tells you what to fix first.",
+      "Our work has four parts: understand what you have and what matters most, test it safely, help you fix what we find, and keep watch afterwards. Findings are ranked by real risk to your business, explained in plain language, and paired with specific steps, so your team can act without needing a security degree.",
+      "All testing is authorised, scoped and agreed in writing beforehand, and run to avoid disrupting your operations. We treat what we learn about your systems as confidential and share it only with the people you name."
+    ],
+    "audience": ["Businesses handling customer data", "Teams launching a new app or site", "Companies preparing for client security reviews", "Organisations with no in-house security staff"],
+    "deliverables": [
+      { "title": "Attack-surface map", "text": "An inventory of your internet-facing systems, services and accounts, so you know what an outsider can actually see and reach." },
+      { "title": "Vulnerability assessment", "text": "Automated scanning plus manual validation across networks, servers and web applications, with false positives removed." },
+      { "title": "Penetration test", "text": "Authorised, hands-on testing that shows how far a real attacker could get, within a scope and rules you approve." },
+      { "title": "Prioritised report", "text": "Each finding with evidence, business impact, risk rating and clear remediation steps, plus a short executive summary." },
+      { "title": "Hardening and fixes", "text": "Help applying patches, closing exposed services, tightening configuration, access control and backups, then retesting." },
+      { "title": "Monitoring and response plan", "text": "Log collection, alerting on suspicious activity and a short incident playbook so your team knows who does what." }
+    ],
+    "process": [
+      { "title": "Scope", "text": "List assets, map entry points and agree the rules of engagement in writing." },
+      { "title": "Test", "text": "Scan and probe safely, combining automated tools with manual testing." },
+      { "title": "Report", "text": "Rank findings by risk, with evidence, impact and how to fix each one." },
+      { "title": "Fix", "text": "Patch and harden the highest risks first, then retest to confirm they are closed." },
+      { "title": "Monitor", "text": "Watch logs and alerts, block threats at the edge and reassess regularly." }
+    ],
+    "engagement": [
+      { "title": "One-off assessment", "text": "A scoped test and report on a network, an application or a cloud environment, with a retest after fixes." },
+      { "title": "Hardening project", "text": "Hands-on remediation of the issues found, plus baseline configuration for servers, endpoints and accounts." },
+      { "title": "Ongoing security support", "text": "Monitoring, periodic reassessment, patch advice and on-call help for incidents on a recurring plan." }
+    ],
+    "useCases": [
+      "A company about to launch a customer-facing web app that wants it tested before the public sees it.",
+      "A business asked by a large client to show evidence of regular security testing.",
+      "An office that has grown quickly and no longer knows which systems and accounts are exposed.",
+      "A team that suspects something is wrong, such as odd logins or slow systems, and needs a calm, structured review."
+    ],
+    "stack": ["Nmap", "OWASP ZAP", "Burp Suite", "OpenVAS / Nessus", "Wireshark", "Wazuh", "Suricata", "CIS Benchmarks", "OWASP Top 10", "MITRE ATT&CK"],
+    "faq": [
+      { "q": "Is penetration testing safe for our live systems?", "a": "We agree scope and rules first, avoid destructive techniques and can test in a staging copy or a quiet window. If something could cause disruption, we ask before we do it." },
+      { "q": "Do we get a plain-language report?", "a": "Yes. You get an executive summary for decision makers and detailed findings for technical staff, each with evidence, impact and fix steps." },
+      { "q": "Will you test systems we do not own?", "a": "No. We only test systems you own or are authorised to test, with written permission. That is a firm rule." },
+      { "q": "Can you help fix the issues, not just find them?", "a": "Yes. We can apply patches and hardening ourselves or guide your team, then retest to confirm the issues are actually closed." },
+      { "q": "How often should we test?", "a": "At least after major changes and on a regular cycle that matches your risk, often once a year with lighter scans more frequently. We will suggest a rhythm after the first assessment." }
+    ]
+  },
+  "id": {
+    "name": "Keamanan siber",
+    "tagline": "Temukan titik lemah sebelum orang lain menemukannya.",
+    "summary": "Asesmen keamanan siber, penetration testing terotorisasi, hardening, dan pemantauan: temukan dan perbaiki titik lemah jaringan, aplikasi, dan cloud sebelum penyerang.",
+    "overview": [
+      "Kebanyakan pembobolan tidak memakai trik zero-day yang canggih. Mereka memakai server yang belum di-patch, kata sandi yang dipakai ulang, halaman admin yang terbuka, atau bucket cloud yang salah konfigurasi. Kami mencari titik lemah seperti itu, cara seorang penyerang melakukannya, tetapi dengan izin tertulis Anda, secara terkendali, dan dengan laporan yang menunjukkan apa yang harus diperbaiki lebih dulu.",
+      "Pekerjaan kami terdiri dari empat bagian: memahami apa yang Anda miliki dan apa yang paling penting, mengujinya dengan aman, membantu memperbaiki temuan, lalu tetap mengawasi sesudahnya. Temuan diurutkan berdasarkan risiko nyata bagi bisnis Anda, dijelaskan dengan bahasa sederhana, dan disertai langkah spesifik, sehingga tim Anda bisa bertindak tanpa gelar keamanan.",
+      "Seluruh pengujian diotorisasi, dibatasi lingkupnya, dan disepakati tertulis sebelumnya, serta dijalankan agar tidak mengganggu operasional Anda. Apa yang kami pelajari tentang sistem Anda kami perlakukan sebagai rahasia dan hanya dibagikan kepada orang yang Anda tunjuk."
+    ],
+    "audience": ["Bisnis yang mengelola data pelanggan", "Tim yang meluncurkan aplikasi atau situs baru", "Perusahaan yang menyiapkan tinjauan keamanan klien", "Organisasi tanpa staf keamanan internal"],
+    "deliverables": [
+      { "title": "Peta permukaan serangan", "text": "Inventaris sistem, layanan, dan akun yang menghadap internet, agar Anda tahu apa yang benar-benar bisa dilihat dan dijangkau orang luar." },
+      { "title": "Asesmen kerentanan", "text": "Pemindaian otomatis ditambah validasi manual pada jaringan, server, dan aplikasi web, dengan false positive dihapus." },
+      { "title": "Penetration test", "text": "Pengujian langsung yang diotorisasi untuk menunjukkan sejauh mana penyerang sungguhan bisa masuk, dalam lingkup dan aturan yang Anda setujui." },
+      { "title": "Laporan terprioritas", "text": "Setiap temuan lengkap dengan bukti, dampak bisnis, tingkat risiko, dan langkah perbaikan yang jelas, plus ringkasan eksekutif singkat." },
+      { "title": "Hardening dan perbaikan", "text": "Bantuan menerapkan patch, menutup layanan yang terbuka, memperketat konfigurasi, kontrol akses, dan cadangan, lalu menguji ulang." },
+      { "title": "Pemantauan dan rencana respons", "text": "Pengumpulan log, peringatan atas aktivitas mencurigakan, dan panduan insiden singkat agar tim tahu siapa melakukan apa." }
+    ],
+    "process": [
+      { "title": "Petakan", "text": "Daftar aset, petakan titik masuk, dan sepakati aturan pengujian secara tertulis." },
+      { "title": "Uji", "text": "Pindai dan uji dengan aman, memadukan alat otomatis dengan pengujian manual." },
+      { "title": "Laporkan", "text": "Urutkan temuan menurut risiko, lengkap dengan bukti, dampak, dan cara memperbaikinya." },
+      { "title": "Perbaiki", "text": "Patch dan perkuat risiko tertinggi lebih dulu, lalu uji ulang untuk memastikan sudah tertutup." },
+      { "title": "Pantau", "text": "Awasi log dan peringatan, blokir ancaman di tepi, dan nilai ulang secara berkala." }
+    ],
+    "engagement": [
+      { "title": "Asesmen sekali jalan", "text": "Pengujian dan laporan terarah pada jaringan, aplikasi, atau lingkungan cloud, dengan uji ulang setelah perbaikan." },
+      { "title": "Proyek hardening", "text": "Perbaikan langsung atas masalah yang ditemukan, plus konfigurasi dasar untuk server, perangkat, dan akun." },
+      { "title": "Dukungan keamanan berkelanjutan", "text": "Pemantauan, asesmen ulang berkala, saran patch, dan bantuan siaga saat insiden dengan paket berulang." }
+    ],
+    "useCases": [
+      "Perusahaan yang akan meluncurkan aplikasi web untuk pelanggan dan ingin mengujinya sebelum dilihat publik.",
+      "Bisnis yang diminta klien besar menunjukkan bukti pengujian keamanan secara berkala.",
+      "Kantor yang tumbuh cepat dan tidak lagi tahu sistem dan akun mana yang terpapar.",
+      "Tim yang curiga ada yang tidak beres, seperti login janggal atau sistem lambat, dan butuh tinjauan yang tenang dan terstruktur."
+    ],
+    "stack": ["Nmap", "OWASP ZAP", "Burp Suite", "OpenVAS / Nessus", "Wireshark", "Wazuh", "Suricata", "CIS Benchmarks", "OWASP Top 10", "MITRE ATT&CK"],
+    "faq": [
+      { "q": "Apakah penetration test aman untuk sistem yang sedang berjalan?", "a": "Kami menyepakati lingkup dan aturan lebih dulu, menghindari teknik yang merusak, dan bisa menguji di salinan staging atau di jam sepi. Jika sesuatu berpotensi mengganggu, kami bertanya sebelum melakukannya." },
+      { "q": "Apakah kami mendapat laporan dengan bahasa sederhana?", "a": "Ya. Anda mendapat ringkasan eksekutif untuk pengambil keputusan dan temuan rinci untuk staf teknis, masing-masing dengan bukti, dampak, dan langkah perbaikan." },
+      { "q": "Apakah kalian menguji sistem yang bukan milik kami?", "a": "Tidak. Kami hanya menguji sistem yang Anda miliki atau berwenang untuk diuji, dengan izin tertulis. Itu aturan yang tegas." },
+      { "q": "Bisakah kalian membantu memperbaiki masalahnya, bukan hanya menemukannya?", "a": "Bisa. Kami dapat menerapkan patch dan hardening sendiri atau memandu tim Anda, lalu menguji ulang untuk memastikan masalahnya benar-benar tertutup." },
+      { "q": "Seberapa sering kami perlu menguji?", "a": "Minimal setelah perubahan besar dan secara berkala sesuai risiko Anda, sering kali setahun sekali dengan pemindaian lebih ringan yang lebih sering. Kami akan menyarankan ritmenya setelah asesmen pertama." }
+    ]
+  }
+}

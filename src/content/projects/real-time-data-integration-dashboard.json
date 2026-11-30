@@ -1,0 +1,196 @@
+{
+  "seq": 11,
+  "slug": "real-time-data-integration-dashboard",
+  "name": "Real-Time Data Integration Dashboard",
+  "year": "2026",
+  "date": "2026-10-19",
+  "illustration": "dataflow",
+  "en": {
+    "category": "Data Integration & Operational Analytics",
+    "summary": "A centralized data integration and monitoring concept that replaces manual checksheets and delayed report consolidation with live dashboards, automated reporting and auditable records.",
+    "overview": [
+      "This platform concept modernizes conventional, manual data collection and reporting. It connects operational data from multiple process stages into one unified digital system, giving headquarters clearer visibility into site-level activity through centralized dashboards and timely reporting.",
+      "By reducing dependence on manual checksheets and delayed report consolidation, the solution is designed to help management monitor production performance, identify discrepancies earlier, improve data traceability and decide on more timely operational information."
+    ],
+    "concept": {
+      "vision": "Transform fragmented, delayed reporting into a connected, timely and traceable operational data environment, so management can move from retrospective reporting to proactive oversight.",
+      "problems": [
+        "Delayed reporting: figures can take one to two days to reach headquarters",
+        "Fragmented records: information is scattered across production stages and reporting processes",
+        "Untraceable changes: historical figures can be overwritten without a visible trail",
+        "Reactive management: inconsistencies, deviations and bottlenecks are found late"
+      ],
+      "approach": "Capture timestamped records at each stage, consolidate them into one reporting environment, show site-level status on a live dashboard, reconcile production against expectations, and compile reports automatically. Corrections are recorded transparently instead of overwriting history."
+    },
+    "structure": {
+      "caption": "Illustrative mechanism with simulated data. Hover a bar to see its site value. Components and relationships only.",
+      "layers": [
+        {
+          "label": "Sources",
+          "items": [
+            "Process-stage records",
+            "Site operational data",
+            "Reporting inputs"
+          ]
+        },
+        {
+          "label": "Integration",
+          "items": [
+            "Centralized data consolidation",
+            "Timestamped records",
+            "Controlled corrections"
+          ]
+        },
+        {
+          "label": "Monitoring & analytics",
+          "items": [
+            "Real-time dashboard",
+            "Production reconciliation",
+            "Discrepancy detection"
+          ]
+        },
+        {
+          "label": "Output",
+          "items": [
+            "Automated reports",
+            "Auditable data changes",
+            "Phased site expansion"
+          ]
+        }
+      ],
+      "flow": [
+        {
+          "title": "Capture",
+          "text": "Operational records are logged at each process stage with a timestamp, replacing manual checksheets."
+        },
+        {
+          "title": "Integrate",
+          "text": "Records from multiple stages are consolidated into one unified reporting environment."
+        },
+        {
+          "title": "Monitor",
+          "text": "Headquarters sees site-level production, metrics and status updates on a live dashboard."
+        },
+        {
+          "title": "Reconcile",
+          "text": "Production is compared with expectations; discrepancies are flagged and corrections are logged, never overwritten."
+        },
+        {
+          "title": "Report",
+          "text": "Reports are compiled automatically, shortening the delay between on-site activity and management visibility."
+        }
+      ]
+    },
+    "approach": {
+      "intro": "The design favors timely visibility, a single source of truth and an auditable history over speed alone.",
+      "principles": [
+        "Make operational information available much sooner than manual consolidation allows",
+        "Unify records from production stages and reporting processes in one place",
+        "Record corrections transparently and never silently overwrite historical figures",
+        "Detect inconsistencies, production deviations and bottlenecks earlier",
+        "Scale in phases: add data sources, instrumentation and sites over time"
+      ],
+      "stack": [
+        "Data integration",
+        "Real-time dashboards",
+        "Automated reporting",
+        "Audit logging",
+        "Operational analytics"
+      ]
+    }
+  },
+  "id": {
+    "category": "Integrasi Data & Analitik Operasional",
+    "summary": "Konsep integrasi dan pemantauan data terpusat yang menggantikan checksheet manual dan konsolidasi laporan yang tertunda dengan dasbor langsung, pelaporan otomatis, dan catatan yang dapat diaudit.",
+    "overview": [
+      "Konsep platform ini memodernisasi pengumpulan data dan pelaporan manual yang konvensional. Data operasional dari berbagai tahap proses dihubungkan ke satu sistem digital terpadu, sehingga kantor pusat memiliki visibilitas lebih jelas atas aktivitas di lokasi melalui dasbor terpusat dan pelaporan tepat waktu.",
+      "Dengan mengurangi ketergantungan pada checksheet manual dan konsolidasi laporan yang tertunda, solusi ini dirancang untuk membantu manajemen memantau kinerja produksi, menemukan selisih lebih awal, meningkatkan keterlacakan data, dan mengambil keputusan dari informasi operasional yang lebih tepat waktu."
+    ],
+    "concept": {
+      "vision": "Mengubah pelaporan yang terfragmentasi dan tertunda menjadi lingkungan data operasional yang terhubung, tepat waktu, dan dapat dilacak, agar manajemen beralih dari pelaporan retrospektif ke pengawasan proaktif.",
+      "problems": [
+        "Pelaporan tertunda: angka dapat memerlukan satu hingga dua hari untuk sampai ke kantor pusat",
+        "Catatan terfragmentasi: informasi tersebar di berbagai tahap produksi dan proses pelaporan",
+        "Perubahan tak terlacak: angka historis dapat ditimpa tanpa jejak yang terlihat",
+        "Manajemen reaktif: ketidaksesuaian, penyimpangan, dan hambatan ditemukan terlambat"
+      ],
+      "approach": "Catat rekaman bercap waktu di setiap tahap, konsolidasikan ke satu lingkungan pelaporan, tampilkan status tiap lokasi pada dasbor langsung, rekonsiliasi produksi dengan ekspektasi, dan susun laporan secara otomatis. Koreksi dicatat secara transparan, bukan menimpa riwayat."
+    },
+    "structure": {
+      "caption": "Mekanisme ilustratif dengan data simulasi. Arahkan kursor ke batang untuk melihat nilai lokasi. Hanya komponen dan relasi.",
+      "layers": [
+        {
+          "label": "Sumber",
+          "items": [
+            "Catatan tiap tahap proses",
+            "Data operasional lokasi",
+            "Masukan pelaporan"
+          ]
+        },
+        {
+          "label": "Integrasi",
+          "items": [
+            "Konsolidasi data terpusat",
+            "Rekaman bercap waktu",
+            "Koreksi terkendali"
+          ]
+        },
+        {
+          "label": "Pemantauan & analitik",
+          "items": [
+            "Dasbor waktu nyata",
+            "Rekonsiliasi produksi",
+            "Deteksi selisih"
+          ]
+        },
+        {
+          "label": "Keluaran",
+          "items": [
+            "Laporan otomatis",
+            "Perubahan data yang dapat diaudit",
+            "Perluasan lokasi bertahap"
+          ]
+        }
+      ],
+      "flow": [
+        {
+          "title": "Catat",
+          "text": "Rekaman operasional dicatat di setiap tahap proses dengan cap waktu, menggantikan checksheet manual."
+        },
+        {
+          "title": "Integrasikan",
+          "text": "Rekaman dari berbagai tahap dikonsolidasikan ke satu lingkungan pelaporan terpadu."
+        },
+        {
+          "title": "Pantau",
+          "text": "Kantor pusat melihat produksi, metrik, dan status tiap lokasi pada dasbor langsung."
+        },
+        {
+          "title": "Rekonsiliasi",
+          "text": "Produksi dibandingkan dengan ekspektasi; selisih ditandai dan koreksi dicatat, tidak ditimpa."
+        },
+        {
+          "title": "Laporkan",
+          "text": "Laporan disusun otomatis, memperpendek jeda antara aktivitas di lokasi dan visibilitas manajemen."
+        }
+      ]
+    },
+    "approach": {
+      "intro": "Desain mengutamakan visibilitas tepat waktu, satu sumber kebenaran, dan riwayat yang dapat diaudit, bukan sekadar kecepatan.",
+      "principles": [
+        "Sediakan informasi operasional jauh lebih cepat daripada konsolidasi manual",
+        "Satukan rekaman dari tahap produksi dan proses pelaporan di satu tempat",
+        "Catat koreksi secara transparan dan jangan menimpa angka historis secara diam-diam",
+        "Deteksi ketidaksesuaian, penyimpangan produksi, dan hambatan lebih awal",
+        "Skalakan bertahap: tambahkan sumber data, instrumentasi, dan lokasi seiring waktu"
+      ],
+      "stack": [
+        "Integrasi data",
+        "Dasbor waktu nyata",
+        "Pelaporan otomatis",
+        "Pencatatan audit",
+        "Analitik operasional"
+      ]
+    }
+  }
+}

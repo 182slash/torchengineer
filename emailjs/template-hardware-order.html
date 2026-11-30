@@ -1,0 +1,94 @@
+<!--
+  OPTIONAL dedicated EmailJS template for hardware orders (the site works without it).
+  By default the order form re-uses the contact template, so nothing needs to change in the EmailJS dashboard.
+  To use this layout instead: create a new template in EmailJS (same service, same "To email" as the contact template),
+  paste this HTML, then set EMAILJS_HW_TEMPLATE_ID in src/lib/emailjs.ts to the new template ID.
+  Variables: name, company, phone, email, product, product_url, quantity, request_type, intended_use,
+             delivery_location, need_by, notes
+-->
+<div style="background:#000000;padding:24px 12px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#000000;border:1px solid #333333;border-radius:14px;">
+
+    <!-- Header -->
+    <tr><td style="padding:28px 32px;border-bottom:1px solid #333333;">
+      <div style="font-family:Menlo,Consolas,'Courier New',monospace;font-size:11px;letter-spacing:0.18em;color:#999999;text-transform:uppercase;">New Hardware Order Request</div>
+      <div style="margin-top:10px;font-size:26px;font-weight:300;letter-spacing:-0.02em;color:#ffffff;">Torch<span style="color:#ffffff;">.</span></div>
+    </td></tr>
+
+    <!-- Intro -->
+    <tr><td style="padding:28px 32px 8px;">
+      <p style="margin:0;color:#cccccc;font-size:15px;line-height:1.7;">
+        <strong style="color:#ffffff;">{{name}}</strong> asked about <strong style="color:#ffffff;">{{product}}</strong>.
+      </p>
+    </td></tr>
+
+    <!-- Order -->
+    <tr><td style="padding:12px 32px 0;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;border-collapse:collapse;">
+        <tr>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;width:36%;font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;">Product</td>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;color:#ffffff;font-weight:bold;"><a href="{{product_url}}" style="color:#ffffff;text-decoration:underline;">{{product}}</a></td>
+        </tr>
+        <tr>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;width:36%;font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;">Quantity</td>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;color:#ffffff;">{{quantity}} unit(s)</td>
+        </tr>
+        <tr>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;width:36%;font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;">Request</td>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;color:#ffffff;">{{request_type}}</td>
+        </tr>
+        <tr>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;width:36%;font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;">Intended use</td>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;color:#ffffff;">{{intended_use}}</td>
+        </tr>
+        <tr>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;width:36%;font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;">Delivery</td>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;color:#ffffff;">{{delivery_location}}</td>
+        </tr>
+        <tr>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;width:36%;font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;">Needed by</td>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;color:#ffffff;">{{need_by}}</td>
+        </tr>
+      </table>
+    </td></tr>
+
+    <!-- Contact -->
+    <tr><td style="padding:24px 32px 0;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;border-collapse:collapse;">
+        <tr>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;width:36%;font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;">Full Name</td>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;color:#ffffff;font-weight:bold;">{{name}}</td>
+        </tr>
+        <tr>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;width:36%;font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;">Company</td>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;color:#ffffff;">{{company}}</td>
+        </tr>
+        <tr>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;width:36%;font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;">Phone</td>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;color:#ffffff;">{{phone}}</td>
+        </tr>
+        <tr>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;width:36%;font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;">Email</td>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;color:#ffffff;"><a href="mailto:{{email}}" style="color:#ffffff;text-decoration:underline;">{{email}}</a></td>
+        </tr>
+      </table>
+    </td></tr>
+
+    <!-- Notes -->
+    <tr><td style="padding:28px 32px 8px;">
+      <div style="font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;margin-bottom:12px;">Additional Requirements</div>
+      <div style="border:1px solid #444444;border-radius:10px;background:#0d0d0d;padding:18px 20px;color:#e6e6e6;font-size:14px;line-height:1.75;white-space:pre-wrap;">{{notes}}</div>
+    </td></tr>
+
+    <!-- Reply button -->
+    <tr><td style="padding:24px 32px 32px;">
+      <a href="mailto:{{email}}?subject=Re: Your hardware order request ({{product_model}})" style="display:inline-block;background:#ffffff;color:#000000;text-decoration:none;font-size:13px;font-weight:bold;padding:12px 22px;border-radius:999px;">Reply to {{name}} &rarr;</a>
+    </td></tr>
+
+    <!-- Footer -->
+    <tr><td style="padding:16px 32px;border-top:1px solid #333333;text-align:center;font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.08em;color:#777777;">
+      Sent via torchengineer.com/hardware/order &middot; Reply directly to {{email}}
+    </td></tr>
+
+  </table>
+</div>

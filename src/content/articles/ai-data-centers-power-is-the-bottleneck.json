@@ -1,0 +1,47 @@
+{
+  "seq": 9,
+  "slug": "ai-data-centers-power-is-the-bottleneck",
+  "date": "2026-10-14",
+  "readMin": 5,
+  "image": "/articles/datacenter.webp",
+  "imageAlt": {
+    "en": "Monochrome rows of server racks with power lines running into the facility",
+    "id": "Deretan rak server monokrom dengan jalur listrik yang masuk ke fasilitas"
+  },
+  "en": {
+    "topic": "Data Center",
+    "title": "AI has made electricity the bottleneck of the data center",
+    "dek": "Analysts now expect data center power demand to grow by roughly a quarter this year. The scarce resource in cloud computing is shifting from chips to grid access.",
+    "body": [
+      "Gartner's 2026 forecast puts worldwide data center power demand at 132 gigawatts this year, up 27 percent from 104 gigawatts in 2025, and at 290 gigawatts by 2030. Electricity consumption is forecast to grow 26 percent in 2026 to 565 terawatt hours. The driver is generative AI, which runs on servers that draw far more power than conventional ones.",
+      "Gartner estimates that AI-optimised servers will account for about 31 percent of data center power consumption in 2026 and will pass conventional servers in 2027. Other analysts give different totals: TrendForce projects 161 gigawatts of demand in 2026, a 31 percent increase on its 2025 estimate, with AI servers near a third of the load. The baselines differ, but the direction is the same in every forecast.",
+      "The consequence is that power, not hardware, sets the pace. Gartner expects consumption to exceed 1,200 terawatt hours by 2030 and warns that grid supply will not keep up with planned construction, which affects every data center customer and not only the largest AI labs. Its analyst describes power security as the new battleground for scaling AI and protecting margins.",
+      "Gartner's advice to infrastructure leaders is to prioritise efficiency upgrades and secure grid access early, and to invest in high-efficiency cooling and edge computing to ease the constraint. For teams that rent capacity instead of building it, the equivalent is to treat compute as a metered, physical resource: right-size workloads, avoid idle GPU time, and expect energy cost to show up in cloud pricing over time.",
+      "For developers there is a quieter lesson. Efficient code, smaller models where they are good enough, caching and batching used to be cost optimisations. As power becomes the limiting factor they are also a way to get more work out of the capacity that exists."
+    ],
+    "takeaways": [
+      "Gartner expects data center power demand to reach 132 GW in 2026, up 27 percent, and 290 GW by 2030.",
+      "AI-optimised servers are about 31 percent of consumption this year and pass conventional servers in 2027.",
+      "Forecasts differ in totals but agree that grid access is becoming the main constraint.",
+      "Efficiency, right-sizing and early capacity planning are now strategic, not just cost-saving."
+    ]
+  },
+  "id": {
+    "topic": "Pusat Data",
+    "title": "AI menjadikan listrik sebagai leher botol pusat data",
+    "dek": "Analis kini memperkirakan kebutuhan listrik pusat data tumbuh sekitar seperempat tahun ini. Sumber daya yang langka dalam komputasi awan bergeser dari chip ke akses jaringan listrik.",
+    "body": [
+      "Prakiraan Gartner untuk 2026 menempatkan kebutuhan daya pusat data dunia di 132 gigawatt tahun ini, naik 27 persen dari 104 gigawatt pada 2025, dan mencapai 290 gigawatt pada 2030. Konsumsi listrik diperkirakan tumbuh 26 persen pada 2026 menjadi 565 terawatt jam. Pendorongnya adalah AI generatif, yang berjalan di server dengan konsumsi daya jauh lebih besar daripada server konvensional.",
+      "Gartner memperkirakan server yang dioptimalkan untuk AI akan menyumbang sekitar 31 persen konsumsi daya pusat data pada 2026 dan melampaui server konvensional pada 2027. Analis lain memberi total yang berbeda: TrendForce memproyeksikan kebutuhan 161 gigawatt pada 2026, naik 31 persen dari estimasi 2025-nya, dengan server AI mendekati sepertiga beban. Titik awalnya berbeda, tetapi arahnya sama di semua prakiraan.",
+      "Akibatnya, daya listrik, bukan perangkat keras, yang menentukan lajunya. Gartner memperkirakan konsumsi melampaui 1.200 terawatt jam pada 2030 dan memperingatkan bahwa pasokan jaringan listrik tidak akan mengejar rencana pembangunan, yang berdampak pada semua pelanggan pusat data, bukan hanya laboratorium AI terbesar. Analisnya menyebut keamanan daya sebagai medan pertempuran baru untuk menskalakan AI dan menjaga margin.",
+      "Saran Gartner kepada para pemimpin infrastruktur adalah memprioritaskan peningkatan efisiensi dan mengamankan akses listrik sejak dini, serta berinvestasi pada pendinginan berefisiensi tinggi dan edge computing untuk meredam kendala ini. Bagi tim yang menyewa kapasitas alih-alih membangunnya, padanannya adalah memperlakukan komputasi sebagai sumber daya fisik yang terukur: sesuaikan ukuran beban kerja, hindari waktu GPU yang menganggur, dan harapkan biaya energi muncul dalam harga cloud seiring waktu.",
+      "Bagi pengembang ada pelajaran yang lebih sunyi. Kode yang efisien, model yang lebih kecil bila sudah cukup baik, caching, dan batching dulu merupakan optimasi biaya. Saat daya menjadi faktor pembatas, semuanya juga menjadi cara untuk mendapatkan lebih banyak hasil dari kapasitas yang ada."
+    ],
+    "takeaways": [
+      "Gartner memperkirakan kebutuhan daya pusat data mencapai 132 GW pada 2026, naik 27 persen, dan 290 GW pada 2030.",
+      "Server yang dioptimalkan untuk AI sekitar 31 persen konsumsi tahun ini dan melampaui server konvensional pada 2027.",
+      "Total prakiraan berbeda, tetapi sepakat bahwa akses listrik menjadi kendala utama.",
+      "Efisiensi, penyesuaian ukuran, dan perencanaan kapasitas dini kini bersifat strategis, bukan sekadar penghematan biaya."
+    ]
+  }
+}

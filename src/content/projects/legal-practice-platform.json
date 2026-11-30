@@ -1,0 +1,131 @@
+{
+  "seq": 3,
+  "slug": "legal-practice-platform",
+  "name": "Legal Practice Platform",
+  "year": "2026",
+  "date": "2026-07-01",
+  "en": {
+    "category": "Professional Services Web Platform",
+    "summary": "A multilingual, installable web presence for a law firm, with content, appointments, and a mobile-native feel.",
+    "overview": [
+      "A progressive web application for a professional-services firm, presenting its partners, publications, and appointment channel in several languages.",
+      "The scope includes distinct mobile and desktop experiences, installability on phones, and a content workflow for regular article publishing."
+    ],
+    "concept": {
+      "vision": "Give a traditional practice a calm, credible digital presence that feels native on a phone.",
+      "problems": [
+        "A desktop-style site that is awkward on mobile",
+        "Clients from different language backgrounds",
+        "Publishing content without a heavy workflow"
+      ],
+      "approach": "Separate the mobile and desktop experiences deliberately: mobile uses focused, route-based screens with bottom navigation, while desktop presents the full story inline."
+    },
+    "structure": {
+      "caption": "High-level view. Components and relationships only.",
+      "layers": [
+        {
+          "label": "Experience",
+          "items": [
+            "Mobile app-like screens",
+            "Desktop inline layout",
+            "Installable PWA"
+          ]
+        },
+        {
+          "label": "Application",
+          "items": [
+            "Localized content",
+            "Appointment channel",
+            "Article publishing"
+          ]
+        },
+        {
+          "label": "Backend",
+          "items": [
+            "API service",
+            "Search & assistance services",
+            "Database"
+          ]
+        }
+      ]
+    },
+    "approach": {
+      "intro": "Restraint and polish guided the interface; reliability guided delivery.",
+      "principles": [
+        "Mobile and desktop treated as separate experiences",
+        "Restrained, elegant motion over ornament",
+        "Localization built into content from the start",
+        "Git-based continuous deployment"
+      ],
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL"
+      ]
+    }
+  },
+  "id": {
+    "category": "Platform Web Jasa Profesional",
+    "summary": "Kehadiran web multibahasa yang dapat diinstal untuk firma hukum, dengan konten, janji temu, dan nuansa native di ponsel.",
+    "overview": [
+      "Aplikasi web progresif untuk firma jasa profesional yang menampilkan para mitra, publikasi, dan kanal janji temu dalam beberapa bahasa.",
+      "Cakupannya meliputi pengalaman mobile dan desktop yang berbeda, kemampuan diinstal di ponsel, serta alur konten untuk publikasi artikel rutin."
+    ],
+    "concept": {
+      "vision": "Memberi praktik tradisional kehadiran digital yang tenang dan kredibel serta terasa native di ponsel.",
+      "problems": [
+        "Situs bergaya desktop yang canggung di ponsel",
+        "Klien dengan latar belakang bahasa yang berbeda",
+        "Publikasi konten tanpa alur kerja yang berat"
+      ],
+      "approach": "Memisahkan pengalaman mobile dan desktop secara sengaja: mobile memakai layar berbasis rute yang fokus dengan navigasi bawah, sedangkan desktop menampilkan keseluruhan cerita secara inline."
+    },
+    "structure": {
+      "caption": "Gambaran tingkat tinggi. Hanya komponen dan relasi.",
+      "layers": [
+        {
+          "label": "Pengalaman",
+          "items": [
+            "Layar mobile ala aplikasi",
+            "Tata letak desktop inline",
+            "PWA yang dapat diinstal"
+          ]
+        },
+        {
+          "label": "Aplikasi",
+          "items": [
+            "Konten terlokalisasi",
+            "Kanal janji temu",
+            "Publikasi artikel"
+          ]
+        },
+        {
+          "label": "Backend",
+          "items": [
+            "Layanan API",
+            "Layanan pencarian & bantuan",
+            "Database"
+          ]
+        }
+      ]
+    },
+    "approach": {
+      "intro": "Antarmuka dipandu oleh kesederhanaan dan kehalusan; pengiriman dipandu oleh keandalan.",
+      "principles": [
+        "Mobile dan desktop diperlakukan sebagai pengalaman terpisah",
+        "Gerak yang terukur dan elegan, bukan hiasan",
+        "Lokalisasi tertanam pada konten sejak awal",
+        "Deployment berkelanjutan berbasis Git"
+      ],
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL"
+      ]
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "seq": 7,
+  "slug": "signaldesk",
+  "name": "SignalDesk",
+  "year": "2026",
+  "date": "2026-10-11",
+  "illustration": "signaldesk",
+  "en": {
+    "category": "AI Incident Response",
+    "summary": "An operations hub that groups noisy system events into prioritized incidents with an accountable, human-led response path.",
+    "overview": [
+      "SignalDesk is a system concept for teams managing services, applications, and security signals across multiple tools.",
+      "It brings event intake, correlation, prioritization, assignment, and response history into one workflow without allowing automated severity scores to replace operator judgment."
+    ],
+    "concept": {
+      "vision": "Turn noisy system events into a clear, accountable response.",
+      "problems": [
+        "Duplicate alerts create noise and hide meaningful incidents",
+        "Context is split across logs, uptime monitors, and security tools",
+        "Ownership and response history are difficult to follow"
+      ],
+      "approach": "Normalize incoming events, connect signals that may belong to the same incident, attach context and priority, then route a reviewable incident brief to a named owner."
+    },
+    "structure": {
+      "caption": "Illustrative mechanism with simulated events. Components and relationships only.",
+      "layers": [
+        {
+          "label": "Signals",
+          "items": [
+            "Service logs",
+            "Health checks",
+            "Security events"
+          ]
+        },
+        {
+          "label": "Correlation",
+          "items": [
+            "Event normalization",
+            "Related-signal grouping",
+            "Priority and context"
+          ]
+        },
+        {
+          "label": "Response",
+          "items": [
+            "Incident queue",
+            "Owner and runbook",
+            "Audit trail"
+          ]
+        }
+      ],
+      "flow": [
+        {
+          "title": "Collect",
+          "text": "Events arrive from connected services and monitoring sources."
+        },
+        {
+          "title": "Normalize",
+          "text": "Different event formats are converted into a consistent record."
+        },
+        {
+          "title": "Correlate",
+          "text": "Related signals are grouped and enriched with operational context."
+        },
+        {
+          "title": "Prioritize",
+          "text": "Rules rank urgency while preserving the reasons behind the ranking."
+        },
+        {
+          "title": "Route & review",
+          "text": "A named owner receives the incident and confirms the response."
+        }
+      ]
+    },
+    "approach": {
+      "intro": "The design puts explainability and response ownership ahead of unattended automation.",
+      "principles": [
+        "Deduplicate before escalating",
+        "Keep the reasons behind each priority visible",
+        "Require human acknowledgement for consequential actions",
+        "Retain an auditable event and response timeline"
+      ],
+      "stack": [
+        "TypeScript",
+        "Event-driven API",
+        "Rules Engine",
+        "PostgreSQL",
+        "Observability"
+      ]
+    }
+  },
+  "id": {
+    "category": "Respons Insiden Berbasis AI",
+    "summary": "Pusat operasional yang mengelompokkan peristiwa sistem menjadi insiden berprioritas dengan alur respons yang jelas dan tetap dikendalikan manusia.",
+    "overview": [
+      "SignalDesk adalah konsep sistem untuk tim yang mengelola layanan, aplikasi, dan sinyal keamanan dari berbagai perangkat.",
+      "Sistem ini menyatukan penerimaan peristiwa, korelasi, penentuan prioritas, penugasan, dan riwayat respons dalam satu alur tanpa membiarkan skor otomatis menggantikan keputusan operator."
+    ],
+    "concept": {
+      "vision": "Mengubah peristiwa sistem yang bising menjadi respons yang jelas dan akuntabel.",
+      "problems": [
+        "Peringatan duplikat menciptakan kebisingan dan menutupi insiden penting",
+        "Konteks tersebar di log, pemantau uptime, dan alat keamanan",
+        "Penanggung jawab dan riwayat respons sulit ditelusuri"
+      ],
+      "approach": "Normalisasi peristiwa masuk, hubungkan sinyal yang mungkin berasal dari insiden sama, sertakan konteks dan prioritas, lalu teruskan ringkasan insiden yang dapat ditinjau kepada penanggung jawab."
+    },
+    "structure": {
+      "caption": "Mekanisme ilustratif dengan peristiwa simulasi. Hanya komponen dan relasi.",
+      "layers": [
+        {
+          "label": "Sinyal",
+          "items": [
+            "Log layanan",
+            "Pemeriksaan kesehatan",
+            "Peristiwa keamanan"
+          ]
+        },
+        {
+          "label": "Korelasi",
+          "items": [
+            "Normalisasi peristiwa",
+            "Pengelompokan sinyal terkait",
+            "Prioritas dan konteks"
+          ]
+        },
+        {
+          "label": "Respons",
+          "items": [
+            "Antrean insiden",
+            "PIC dan panduan",
+            "Jejak audit"
+          ]
+        }
+      ],
+      "flow": [
+        {
+          "title": "Kumpulkan",
+          "text": "Peristiwa masuk dari layanan dan sumber pemantauan yang terhubung."
+        },
+        {
+          "title": "Normalisasi",
+          "text": "Format peristiwa yang berbeda diubah menjadi catatan yang konsisten."
+        },
+        {
+          "title": "Korelasikan",
+          "text": "Sinyal terkait dikelompokkan dan diberi konteks operasional."
+        },
+        {
+          "title": "Prioritaskan",
+          "text": "Aturan mengurutkan urgensi sambil menampilkan alasan penilaian."
+        },
+        {
+          "title": "Arahkan & tinjau",
+          "text": "PIC menerima insiden dan mengonfirmasi respons."
+        }
+      ]
+    },
+    "approach": {
+      "intro": "Desain mengutamakan keterjelasan dan kepemilikan respons dibanding otomasi tanpa pengawasan.",
+      "principles": [
+        "Hilangkan duplikasi sebelum eskalasi",
+        "Tampilkan alasan di balik setiap prioritas",
+        "Wajibkan konfirmasi manusia untuk tindakan penting",
+        "Simpan linimasa peristiwa dan respons yang dapat diaudit"
+      ],
+      "stack": [
+        "TypeScript",
+        "API berbasis peristiwa",
+        "Mesin Aturan",
+        "PostgreSQL",
+        "Observabilitas"
+      ]
+    }
+  }
+}

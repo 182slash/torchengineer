@@ -1,0 +1,16 @@
+{
+  "_readme": "The ONE place that says where torch-content lives. Change contentOrigin, then run `npm run zones:apply` (rewrites the destinations in vercel.json). `npm run build` fails if vercel.json is out of step with this file.",
+  "contentOrigin": "https://torch-engine.vercel.app",
+  "contentPrefixes": [
+    "/articles",
+    "/archive",
+    "/hardware",
+    "/tools",
+    "/vendor/pdfjs"
+  ],
+  "contentFiles": [
+    "/reads-seeds.json",
+    "/sitemap-content.xml"
+  ],
+  "assetNamespace": "/zone-content"
+}

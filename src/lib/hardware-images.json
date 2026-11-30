@@ -1,0 +1,42 @@
+{
+  "_note": "Source of truth for product photos. `file` is saved to public/hardware/<slug>/<file>. `src` is where `npm run fetch:hardware` downloads it from; `alt` URLs are tried if `src` fails. Remove an entry (or leave the file missing) and the page falls back to a placeholder.",
+  "mgu12": {
+    "hero":  { "file": "hero.png",  "src": "https://ureach-dataeraser.id/files/data-eraser/mgu12-data-wiper.png" },
+    "front": { "file": "front.webp", "src": "https://ureach-dataeraser.id/files/other/mgu12-front.webp" },
+    "back":  { "file": "back.webp",  "src": "https://ureach-dataeraser.id/files/other/mgu12-back.webp" }
+  },
+  "mge6": {
+    "hero":    { "file": "hero.jpg",    "src": "https://ureach-dataeraser.id/files/data-eraser/mge6-data-wiper.jpg" },
+    "front":   { "file": "front.webp",  "src": "https://ureach-dataeraser.id/files/data-eraser/mge6-front.webp" },
+    "drawing": { "file": "size.webp",   "src": "https://ureach-dataeraser.id/files/data-eraser/mge6-size.webp" }
+  },
+  "ns600d": {
+    "hero":  { "file": "hero.webp",  "src": "https://ureach-dataeraser.id/files/data-eraser/NS600D-data-wiper.webp" },
+    "front": { "file": "front.webp", "src": "https://ureach-dataeraser.id/files/data-eraser/ns600d-front.webp" },
+    "back":  { "file": "back.webp",  "src": "https://ureach-dataeraser.id/files/data-eraser/ns600d-back.webp" }
+  },
+  "nus02d": {
+    "hero": { "file": "hero.webp", "src": "https://ureach-dataeraser.id/files/data-eraser/nuso2d-1.webp", "alt": ["https://ureach-dataeraser.id/_/media/static/files/data-eraser/NUS02D-data-wiper.jpg?w=1200&h=630&fit=crop&s=f63c4a7763a068e405933d7149d552b0"] }
+  },
+  "meg4": {
+    "hero":    { "file": "hero.png",   "src": "https://ureach-dataeraser.id/files/other/meg4-1.webp", "alt": ["https://ureach-dataeraser.id/_/media/static/files/data-eraser/MEG4-1.png?w=1200&h=630&fit=crop&s=180dfad409dec9a678d82059c752892c"] },
+    "front":   { "file": "front.webp", "src": "https://ureach-dataeraser.id/files/other/mge4-front.webp", "alt": ["https://ureach-dataeraser.id/files/other/meg4-front.webp"] },
+    "back":    { "file": "back.webp",  "src": "https://ureach-dataeraser.id/files/other/meg4-back.webp" }
+  },
+  "meg8": {
+    "hero":    { "file": "hero.png",   "src": "https://ureach-dataeraser.id/files/other/meg8-1.png" },
+    "front":   { "file": "front.webp", "src": "https://ureach-dataeraser.id/files/other/meg8-front.webp" },
+    "back":    { "file": "back.webp",  "src": "https://ureach-dataeraser.id/files/other/meg8-back.webp" }
+  },
+  "meg16": {
+    "hero":    { "file": "hero.webp",  "src": "https://ureach-dataeraser.id/files/other/meg16-1.webp" },
+    "front":   { "file": "front.webp", "src": "https://ureach-dataeraser.id/files/other/meg16-front.webp" },
+    "back":    { "file": "back.webp",  "src": "https://ureach-dataeraser.id/files/other/meg16-back.webp" }
+  },
+  "um304": {
+    "hero": { "file": "hero.png", "src": "https://ureach-dataeraser.id/files/other/um304-1.png" }
+  },
+  "cs02": {
+    "hero": { "file": "hero.png", "src": "https://ureach-dataeraser.id/files/other/cso2-1.png" }
+  }
+}

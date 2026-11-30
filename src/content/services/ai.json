@@ -1,0 +1,95 @@
+{
+  "slug": "ai",
+  "group": "think",
+  "related": ["data", "software", "consulting"],
+  "en": {
+    "name": "AI solutions",
+    "tagline": "Automation, prediction and assistants built on your own workflows.",
+    "summary": "Practical AI for business: workflow automation, document processing, forecasting and internal assistants, built with human review, evaluation and your data kept yours.",
+    "overview": [
+      "Most useful AI work is not a grand transformation. It is one repetitive task done faster, one question answered from your own documents, one forecast that is a little less of a guess. We look for those places in your workflows, build the smallest thing that helps, and prove it works before widening it.",
+      "We are honest about limits. Models make mistakes, so every solution is designed around that: a person reviews what matters, confidence is shown rather than hidden, and the system can say it does not know. We measure results against a baseline you agree up front, so improvement is visible rather than assumed.",
+      "Your data stays yours. We keep sensitive information inside your boundary where required, choose models and hosting to match your privacy needs, and document what is sent where, so you can explain it to your own customers and auditors."
+    ],
+    "audience": ["Teams buried in repetitive admin", "Businesses with many documents or emails", "Operations that need forecasts", "Support teams answering the same questions"],
+    "deliverables": [
+      { "title": "Opportunity assessment", "text": "A short, ranked list of tasks worth automating, with the effort, risk and expected benefit of each, so you start where it pays." },
+      { "title": "Working pilot", "text": "A real, small deployment on your own data and tools, not a slide deck, scoped to one workflow and one group of users." },
+      { "title": "Human-in-the-loop design", "text": "Review steps, approval queues and confidence thresholds, so people stay in control of anything that matters." },
+      { "title": "Evaluation and baseline", "text": "A test set from your real cases and agreed measures, so accuracy and time saved are checked rather than claimed." },
+      { "title": "Integration with your tools", "text": "Connections to the email, forms, spreadsheets, CRM or ERP your team already uses, so nothing new has to be learned." },
+      { "title": "Monitoring and handover", "text": "Quality tracking, cost visibility, runbooks and training, so the solution keeps working after we step back." }
+    ],
+    "process": [
+      { "title": "Find the work", "text": "Map repetitive tasks and see where time actually goes." },
+      { "title": "Pick one", "text": "Choose a high-value, low-risk workflow and agree how success is measured." },
+      { "title": "Build with review", "text": "Shape the assistant or model and add a human approval step." },
+      { "title": "Pilot", "text": "Run it with a small group on real work and collect feedback." },
+      { "title": "Measure and scale", "text": "Compare against the baseline, then widen what works." }
+    ],
+    "engagement": [
+      { "title": "Discovery workshop", "text": "A focused session to find and rank opportunities and decide whether AI is even the right tool." },
+      { "title": "Pilot project", "text": "A fixed-scope build of one workflow with evaluation, ending in a clear go or no-go decision." },
+      { "title": "Embedded partner", "text": "Ongoing development and tuning as your use grows, with regular reviews of quality and cost." }
+    ],
+    "useCases": [
+      "Reading incoming invoices, forms or emails, extracting the fields and queuing exceptions for a person.",
+      "An internal assistant that answers staff questions from your own policies and manuals, with links to the source.",
+      "Drafting first replies for common customer questions that an agent reviews before sending.",
+      "Forecasting demand or stock needs from past sales to plan purchasing with fewer surprises."
+    ],
+    "stack": ["Python", "LLM APIs", "Retrieval (RAG)", "Vector search", "OCR", "scikit-learn", "n8n", "REST / webhooks", "PostgreSQL", "Docker", "Evaluation sets"],
+    "faq": [
+      { "q": "Will AI replace my team?", "a": "Our focus is removing repetitive work so people spend time on judgement and customers. We design for people to review and decide, not to be bypassed." },
+      { "q": "Is our data used to train public models?", "a": "Not by us. We choose providers and settings that do not train on your data, can run models inside your own environment when needed, and document the data flow." },
+      { "q": "How do you know it is accurate?", "a": "We build a test set from your real cases and measure against it before and after launch. Where the system is unsure, it flags the case for a person." },
+      { "q": "What if AI is not the right answer?", "a": "We will say so. Sometimes a rule, a better form or a small script does the job more cheaply and reliably, and we would rather recommend that." },
+      { "q": "Do we need lots of data first?", "a": "Often not. Many useful assistants work from your existing documents. Prediction does need history, and we check whether you have enough before building." }
+    ]
+  },
+  "id": {
+    "name": "Solusi AI",
+    "tagline": "Otomasi, prediksi, dan asisten yang dibangun dari alur kerja Anda.",
+    "summary": "AI praktis untuk bisnis: otomasi alur kerja, pemrosesan dokumen, prakiraan, dan asisten internal, dibangun dengan tinjauan manusia, evaluasi, dan data tetap milik Anda.",
+    "overview": [
+      "Kebanyakan pekerjaan AI yang berguna bukanlah transformasi besar. Ia adalah satu tugas berulang yang selesai lebih cepat, satu pertanyaan yang terjawab dari dokumen Anda sendiri, satu prakiraan yang sedikit lebih akurat. Kami mencari titik-titik itu di alur kerja Anda, membangun hal terkecil yang membantu, dan membuktikan hasilnya sebelum memperluasnya.",
+      "Kami jujur soal batasan. Model bisa salah, jadi setiap solusi dirancang dengan itu dalam benak: orang meninjau hal yang penting, tingkat keyakinan ditampilkan, dan sistem boleh mengatakan tidak tahu. Kami mengukur hasil terhadap acuan yang disepakati di awal, sehingga peningkatannya terlihat, bukan sekadar diasumsikan.",
+      "Data tetap milik Anda. Informasi sensitif kami jaga di dalam batas Anda bila diperlukan, model dan hosting dipilih sesuai kebutuhan privasi, dan kami mendokumentasikan apa yang dikirim ke mana, agar Anda dapat menjelaskannya kepada pelanggan dan auditor."
+    ],
+    "audience": ["Tim yang tenggelam dalam administrasi berulang", "Bisnis dengan banyak dokumen atau email", "Operasional yang butuh prakiraan", "Tim dukungan yang menjawab pertanyaan serupa"],
+    "deliverables": [
+      { "title": "Penilaian peluang", "text": "Daftar singkat tugas yang layak diotomasi, berurutan, lengkap dengan usaha, risiko, dan manfaat yang diharapkan, agar Anda mulai dari yang paling berdampak." },
+      { "title": "Pilot yang berjalan", "text": "Penerapan kecil yang nyata pada data dan alat Anda, bukan sekadar slide, dibatasi pada satu alur kerja dan satu kelompok pengguna." },
+      { "title": "Desain dengan tinjauan manusia", "text": "Langkah tinjauan, antrean persetujuan, dan ambang keyakinan, agar orang tetap memegang kendali atas hal yang penting." },
+      { "title": "Evaluasi dan acuan awal", "text": "Kumpulan uji dari kasus nyata Anda dan ukuran yang disepakati, sehingga akurasi dan waktu yang dihemat diperiksa, bukan diklaim." },
+      { "title": "Integrasi dengan alat Anda", "text": "Koneksi ke email, formulir, spreadsheet, CRM, atau ERP yang sudah dipakai tim, jadi tidak ada yang harus dipelajari dari nol." },
+      { "title": "Pemantauan dan serah terima", "text": "Pelacakan kualitas, visibilitas biaya, runbook, dan pelatihan, agar solusi tetap berjalan setelah kami mundur." }
+    ],
+    "process": [
+      { "title": "Temukan pekerjaannya", "text": "Petakan tugas berulang dan lihat ke mana waktu sebenarnya terpakai." },
+      { "title": "Pilih satu", "text": "Pilih alur kerja bernilai tinggi dan berisiko rendah, lalu sepakati ukuran keberhasilan." },
+      { "title": "Bangun dengan tinjauan", "text": "Bentuk asisten atau model dan tambahkan langkah persetujuan manusia." },
+      { "title": "Pilot", "text": "Jalankan bersama kelompok kecil pada pekerjaan nyata dan kumpulkan umpan balik." },
+      { "title": "Ukur dan perluas", "text": "Bandingkan dengan acuan awal, lalu perluas yang berhasil." }
+    ],
+    "engagement": [
+      { "title": "Workshop penemuan", "text": "Sesi terfokus untuk menemukan dan mengurutkan peluang, serta memutuskan apakah AI memang alat yang tepat." },
+      { "title": "Proyek pilot", "text": "Pembangunan satu alur kerja dengan lingkup tetap dan evaluasi, berakhir pada keputusan lanjut atau tidak yang jelas." },
+      { "title": "Mitra tertanam", "text": "Pengembangan dan penyetelan berkelanjutan seiring penggunaan tumbuh, dengan tinjauan kualitas dan biaya secara berkala." }
+    ],
+    "useCases": [
+      "Membaca faktur, formulir, atau email masuk, mengekstrak bidangnya, dan memasukkan pengecualian ke antrean untuk ditinjau orang.",
+      "Asisten internal yang menjawab pertanyaan staf dari kebijakan dan panduan Anda sendiri, lengkap dengan tautan ke sumbernya.",
+      "Menyusun balasan pertama untuk pertanyaan pelanggan yang umum, yang ditinjau agen sebelum dikirim.",
+      "Memprakirakan permintaan atau kebutuhan stok dari penjualan lalu untuk merencanakan pembelian dengan lebih sedikit kejutan."
+    ],
+    "stack": ["Python", "API LLM", "Retrieval (RAG)", "Pencarian vektor", "OCR", "scikit-learn", "n8n", "REST / webhook", "PostgreSQL", "Docker", "Kumpulan evaluasi"],
+    "faq": [
+      { "q": "Apakah AI akan menggantikan tim saya?", "a": "Fokus kami adalah menghilangkan pekerjaan berulang agar orang bisa mencurahkan waktu pada pertimbangan dan pelanggan. Kami merancang agar orang meninjau dan memutuskan, bukan dilewati." },
+      { "q": "Apakah data kami dipakai melatih model publik?", "a": "Tidak oleh kami. Kami memilih penyedia dan pengaturan yang tidak melatih dari data Anda, dapat menjalankan model di lingkungan Anda bila perlu, dan mendokumentasikan aliran datanya." },
+      { "q": "Bagaimana kami tahu hasilnya akurat?", "a": "Kami membuat kumpulan uji dari kasus nyata Anda dan mengukurnya sebelum dan sesudah peluncuran. Saat sistem ragu, ia menandai kasus itu untuk ditinjau orang." },
+      { "q": "Bagaimana kalau AI bukan jawabannya?", "a": "Kami akan mengatakannya. Kadang sebuah aturan, formulir yang lebih baik, atau skrip kecil menyelesaikan masalah lebih murah dan andal, dan itu yang akan kami sarankan." },
+      { "q": "Apakah kami perlu banyak data dulu?", "a": "Sering kali tidak. Banyak asisten yang berguna bekerja dari dokumen yang sudah ada. Prediksi memang butuh riwayat, dan kami memeriksa apakah datanya cukup sebelum membangun." }
+    ]
+  }
+}

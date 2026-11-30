@@ -1,0 +1,198 @@
+{
+  "seq": 12,
+  "slug": "ai-investigation-system",
+  "name": "AI-Powered Investigation",
+  "year": "2026",
+  "date": "2026-10-19",
+  "illustration": "intelgraph",
+  "en": {
+    "category": "Investigative Intelligence Platform",
+    "summary": "An investigative workspace that combines lawful public-source collection, a connected case vault, interactive relationship graphs and AI-assisted analysis, so every finding stays traceable to its source.",
+    "overview": [
+      "The AI-Powered Investigation is a platform concept for authorized investigators who need to organize information, work cases and connect evidence from many sources in one secure place.",
+      "It brings source collection, entity profiling, a connected case vault, timeline reconstruction and report generation into a single workflow. The platform supports investigators; it does not determine guilt."
+    ],
+    "concept": {
+      "vision": "Turn scattered public information and case records into structured, traceable and actionable intelligence.",
+      "problems": [
+        "Information is spread across documents, notes, tools and personal files",
+        "Relationships between people, organizations, places and events are hard to see",
+        "Facts, allegations and hypotheses get mixed together without clear provenance",
+        "Rebuilding timelines and writing reports by hand is slow and error-prone"
+      ],
+      "approach": "Collect from lawful, publicly accessible sources and authorized records, organize them as profiled entities and linked notes, draw the relationships as an interactive graph, and let AI assistance summarize, extract and cross-check, always with traceable sources, before an analyst reviews the findings."
+    },
+    "structure": {
+      "caption": "Illustrative mechanism with simulated nodes. Hover a node to see its connections. Components and relationships only.",
+      "layers": [
+        {
+          "label": "Sources",
+          "items": [
+            "Public records",
+            "Authorized case files",
+            "Reference documents"
+          ]
+        },
+        {
+          "label": "Case vault",
+          "items": [
+            "Entity profiles",
+            "Linked notes",
+            "Evidence and provenance"
+          ]
+        },
+        {
+          "label": "Analysis",
+          "items": [
+            "Relationship graph",
+            "Timeline reconstruction",
+            "AI research assistant"
+          ]
+        },
+        {
+          "label": "Output",
+          "items": [
+            "Structured reports",
+            "Relationship diagrams",
+            "Source references"
+          ]
+        }
+      ],
+      "flow": [
+        {
+          "title": "Collect",
+          "text": "Relevant information is gathered from lawful public sources and authorized records, each logged with its origin."
+        },
+        {
+          "title": "Organize",
+          "text": "Persons, organizations, companies, locations, digital identities and events become structured profiles."
+        },
+        {
+          "title": "Connect",
+          "text": "Entities, evidence and events are linked into an interactive graph, with each link rated verified, alleged or hypothesis."
+        },
+        {
+          "title": "Analyze",
+          "text": "Events are sequenced on a timeline; AI assistance flags gaps, conflicts and suggests next research, citing sources."
+        },
+        {
+          "title": "Report",
+          "text": "Findings, diagrams, timelines and source references are compiled for analyst review."
+        }
+      ]
+    },
+    "approach": {
+      "intro": "Every conclusion must be traceable to its source, and the platform keeps the line between evidence and inference visible.",
+      "principles": [
+        "Distinguish verified facts, allegations, hypotheses and unverified associations",
+        "Preserve provenance, file integrity and access history for every item",
+        "Keep AI output source-grounded and subject to human review",
+        "Support the investigator; never determine guilt",
+        "Restrict use to authorized users and lawful sources"
+      ],
+      "stack": [
+        "Next.js",
+        "Python FastAPI",
+        "PostgreSQL",
+        "Graph visualization",
+        "Private object storage",
+        "AI-assisted retrieval"
+      ]
+    }
+  },
+  "id": {
+    "category": "Platform Intelijen Investigatif",
+    "summary": "Ruang kerja investigasi yang menggabungkan pengumpulan sumber publik yang sah, brankas kasus yang saling terhubung, graf relasi interaktif, dan analisis berbantuan AI, sehingga setiap temuan tetap dapat ditelusuri ke sumbernya.",
+    "overview": [
+      "Sistem Investigasi Berbasis AI adalah konsep platform bagi penyelidik berwenang yang perlu mengorganisasi informasi, menangani kasus, dan menghubungkan bukti dari banyak sumber di satu tempat yang aman.",
+      "Platform ini menyatukan pengumpulan sumber, pemrofilan entitas, brankas kasus yang terhubung, rekonstruksi linimasa, dan pembuatan laporan dalam satu alur. Platform mendukung penyelidik; platform tidak menentukan kesalahan seseorang."
+    ],
+    "concept": {
+      "vision": "Mengubah informasi publik dan catatan kasus yang tersebar menjadi intelijen yang terstruktur, dapat ditelusuri, dan dapat ditindaklanjuti.",
+      "problems": [
+        "Informasi tersebar di dokumen, catatan, alat, dan berkas pribadi",
+        "Relasi antara orang, organisasi, lokasi, dan peristiwa sulit terlihat",
+        "Fakta, tuduhan, dan hipotesis bercampur tanpa asal-usul yang jelas",
+        "Menyusun linimasa dan laporan secara manual lambat dan rawan salah"
+      ],
+      "approach": "Kumpulkan dari sumber publik yang sah dan catatan resmi, susun sebagai profil entitas dan catatan yang saling terhubung, gambarkan relasinya sebagai graf interaktif, lalu biarkan bantuan AI merangkum, mengekstrak, dan memeriksa silang dengan sumber yang dapat ditelusuri, sebelum analis meninjau temuan."
+    },
+    "structure": {
+      "caption": "Mekanisme ilustratif dengan simpul simulasi. Arahkan kursor ke simpul untuk melihat koneksinya. Hanya komponen dan relasi.",
+      "layers": [
+        {
+          "label": "Sumber",
+          "items": [
+            "Catatan publik",
+            "Berkas kasus resmi",
+            "Dokumen rujukan"
+          ]
+        },
+        {
+          "label": "Brankas kasus",
+          "items": [
+            "Profil entitas",
+            "Catatan terhubung",
+            "Bukti dan asal-usul"
+          ]
+        },
+        {
+          "label": "Analisis",
+          "items": [
+            "Graf relasi",
+            "Rekonstruksi linimasa",
+            "Asisten riset AI"
+          ]
+        },
+        {
+          "label": "Keluaran",
+          "items": [
+            "Laporan terstruktur",
+            "Diagram relasi",
+            "Rujukan sumber"
+          ]
+        }
+      ],
+      "flow": [
+        {
+          "title": "Kumpulkan",
+          "text": "Informasi relevan dikumpulkan dari sumber publik yang sah dan catatan resmi, masing-masing dicatat asalnya."
+        },
+        {
+          "title": "Organisasi",
+          "text": "Orang, organisasi, perusahaan, lokasi, identitas digital, dan peristiwa menjadi profil terstruktur."
+        },
+        {
+          "title": "Hubungkan",
+          "text": "Entitas, bukti, dan peristiwa ditautkan dalam graf interaktif, tiap tautan dinilai fakta, klaim, atau hipotesis."
+        },
+        {
+          "title": "Analisis",
+          "text": "Peristiwa diurutkan pada linimasa; AI menandai celah dan konflik serta menyarankan riset lanjutan dengan sumber."
+        },
+        {
+          "title": "Laporkan",
+          "text": "Temuan, diagram, linimasa, dan rujukan sumber disusun untuk ditinjau analis."
+        }
+      ]
+    },
+    "approach": {
+      "intro": "Setiap kesimpulan harus dapat ditelusuri ke sumbernya, dan platform menjaga batas antara bukti dan inferensi tetap terlihat.",
+      "principles": [
+        "Bedakan fakta terverifikasi, tuduhan, hipotesis, dan asosiasi yang belum diverifikasi",
+        "Simpan asal-usul, integritas berkas, dan riwayat akses setiap item",
+        "Jaga keluaran AI berbasis sumber dan tunduk pada tinjauan manusia",
+        "Mendukung penyelidik; tidak pernah menentukan kesalahan",
+        "Batasi penggunaan untuk pengguna berwenang dan sumber yang sah"
+      ],
+      "stack": [
+        "Next.js",
+        "Python FastAPI",
+        "PostgreSQL",
+        "Visualisasi graf",
+        "Penyimpanan objek privat",
+        "Pencarian berbantuan AI"
+      ]
+    }
+  }
+}

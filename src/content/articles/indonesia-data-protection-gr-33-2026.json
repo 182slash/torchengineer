@@ -1,0 +1,47 @@
+{
+  "seq": 8,
+  "slug": "indonesia-data-protection-gr-33-2026",
+  "date": "2026-10-14",
+  "readMin": 5,
+  "image": "/articles/politics.webp",
+  "imageAlt": {
+    "en": "Monochrome civic building with columns linked to a stamped legal document",
+    "id": "Gedung sipil monokrom berpilar yang terhubung ke dokumen hukum bersegel"
+  },
+  "en": {
+    "topic": "Politics",
+    "title": "Indonesia's data protection law gets its rulebook",
+    "dek": "Government Regulation 33 of 2026 turns the 2022 data protection law into specific duties for any organisation that handles personal data. It takes effect in January 2027.",
+    "body": [
+      "Indonesia passed its Personal Data Protection Law in 2022, and its two-year transition ended in October 2024 without detailed rules behind it. Government Regulation 33 of 2026, promulgated on 16 July 2026 and circulated in late summer, now supplies them. It takes effect on 16 January 2027, six months after promulgation.",
+      "The regulation is concrete about daily practice. Consent must be free, specific and unambiguous, and it must be preceded by clear information on purpose, data types and retention. Consent is not the only lawful basis, since contract performance and legitimate interests are also covered, the latter with a documented assessment. Organisations must keep records of their processing activities and a written retention policy, run an impact assessment before high-risk processing, and appoint a data protection officer who reports to top management and acts independently. The explanatory notes name AI, machine learning and IoT as examples of new technology that can trigger an assessment.",
+      "Two areas matter most to IT teams. Breaches must be notified to the people affected and to the authority within three days, and processors must report incidents to the controller as soon as possible. For transfers abroad, which includes most cloud services, organisations must assess the risk and inform the people concerned, then rely on an adequacy decision, binding safeguards such as standard contractual clauses, or limited, non-repetitive consent.",
+      "Several pieces are still missing. The supervisory authority has not yet been established, and the list of countries considered adequate and the standard clauses do not exist yet. The 2022 law allows warnings, suspension of processing, deletion of data and administrative fines of up to 2 percent of annual revenue, so the stakes are real even while enforcement machinery is being built.",
+      "The sensible response is to start now. Map where personal data lives, record the legal basis for each use, review cloud and vendor contracts for cross-border transfers, rehearse a 72-hour breach response, and run an impact assessment before launching any AI tool that touches personal data. This is a summary of public analysis, not legal advice, so check the official text for your situation."
+    ],
+    "takeaways": [
+      "GR 33/2026 takes effect on 16 January 2027 and fills the gap left by the 2022 law.",
+      "Expect records of processing, consent rules, impact assessments and a data protection officer.",
+      "Breach notification within three days, and rules for transfers abroad, affect cloud use directly.",
+      "The authority and the adequacy list are not in place yet; prepare anyway."
+    ]
+  },
+  "id": {
+    "topic": "Politik",
+    "title": "UU Pelindungan Data Pribadi Indonesia mendapat aturan pelaksananya",
+    "dek": "Peraturan Pemerintah 33 Tahun 2026 mengubah undang-undang pelindungan data 2022 menjadi kewajiban yang konkret bagi setiap organisasi yang mengelola data pribadi. Berlaku Januari 2027.",
+    "body": [
+      "Indonesia mengesahkan Undang-Undang Pelindungan Data Pribadi pada 2022, dan masa transisi dua tahunnya berakhir pada Oktober 2024 tanpa aturan pelaksana yang rinci. Peraturan Pemerintah 33 Tahun 2026, yang ditetapkan pada 16 Juli 2026 dan beredar pada akhir musim panas, kini menyediakannya. Peraturan ini berlaku mulai 16 Januari 2027, enam bulan setelah ditetapkan.",
+      "Peraturan ini konkret soal praktik sehari-hari. Persetujuan harus bebas, spesifik, dan tidak ambigu, serta didahului informasi yang jelas tentang tujuan, jenis data, dan masa retensi. Persetujuan bukan satu-satunya dasar hukum, karena pelaksanaan perjanjian dan kepentingan yang sah juga diatur, yang terakhir dengan penilaian yang terdokumentasi. Organisasi wajib menyimpan catatan kegiatan pemrosesan dan kebijakan retensi tertulis, melakukan penilaian dampak sebelum pemrosesan berisiko tinggi, dan menunjuk pejabat pelindungan data yang melapor kepada manajemen puncak dan bertindak independen. Penjelasannya menyebut AI, pembelajaran mesin, dan IoT sebagai contoh teknologi baru yang dapat memicu penilaian tersebut.",
+      "Dua area paling penting bagi tim IT. Kebocoran data harus diberitahukan kepada pihak yang terdampak dan kepada otoritas dalam tiga hari, dan prosesor harus melaporkan insiden kepada pengendali secepat mungkin. Untuk transfer ke luar negeri, yang mencakup sebagian besar layanan cloud, organisasi harus menilai risiko dan memberi tahu pihak yang bersangkutan, lalu mengandalkan keputusan kecukupan, perlindungan yang mengikat seperti klausul kontrak standar, atau persetujuan yang terbatas dan tidak berulang.",
+      "Beberapa bagian masih belum ada. Otoritas pengawas belum dibentuk, serta daftar negara yang dianggap memadai dan klausul standar belum tersedia. UU 2022 memungkinkan peringatan, penghentian sementara pemrosesan, penghapusan data, dan denda administratif hingga 2 persen dari pendapatan tahunan, sehingga taruhannya nyata meskipun perangkat penegakannya masih dibangun.",
+      "Respons yang masuk akal adalah mulai sekarang. Petakan di mana data pribadi berada, catat dasar hukum untuk setiap penggunaan, tinjau kontrak cloud dan vendor terkait transfer lintas negara, latih respons kebocoran 72 jam, dan lakukan penilaian dampak sebelum meluncurkan alat AI yang menyentuh data pribadi. Ini adalah ringkasan analisis publik, bukan nasihat hukum, jadi periksa teks resminya sesuai kondisi Anda."
+    ],
+    "takeaways": [
+      "PP 33/2026 berlaku 16 Januari 2027 dan mengisi kekosongan yang ditinggalkan UU 2022.",
+      "Siapkan catatan pemrosesan, aturan persetujuan, penilaian dampak, dan pejabat pelindungan data.",
+      "Pemberitahuan kebocoran dalam tiga hari dan aturan transfer ke luar negeri berdampak langsung pada pemakaian cloud.",
+      "Otoritas dan daftar kecukupan belum ada; tetap bersiap."
+    ]
+  }
+}

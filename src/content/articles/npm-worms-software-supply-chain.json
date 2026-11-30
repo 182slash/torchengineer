@@ -1,0 +1,47 @@
+{
+  "seq": 11,
+  "slug": "npm-worms-software-supply-chain",
+  "date": "2026-10-14",
+  "readMin": 5,
+  "image": "/articles/supplychain.webp",
+  "imageAlt": {
+    "en": "Monochrome cube network with one compromised node flagged by a warning triangle",
+    "id": "Jaringan kubus monokrom dengan satu node yang disusupi ditandai segitiga peringatan"
+  },
+  "en": {
+    "topic": "Supply Chain",
+    "title": "Your dependencies are now an attack surface",
+    "dek": "Self-spreading malware in npm has changed how seriously developers have to treat third-party packages. The defenses are boring, cheap and worth setting up this week.",
+    "body": [
+      "Palo Alto Networks' Unit 42 describes the Shai-Hulud worm, a self-replicating piece of malware that automated the compromise and republishing of malicious packages, as the end of the nuisance era of npm attacks and the start of a high-consequence one. Its running timeline for 2026 lists campaigns in March, April, May, June and July.",
+      "The pattern is consistent. Malicious code steals npm tokens and GitHub personal access tokens from whoever installs it, then uses them to infect and republish legitimate packages, so each victim becomes a distributor. The March 2026 compromise of the popular Axios library followed this model, and on 1 June at least 32 packages under the @redhat-cloud-services namespace were compromised.",
+      "The wider data agrees. ReversingLabs' 2026 report found a 73 percent surge in malicious open-source packages in 2025, driven largely by npm compromises and takeovers of trusted maintainers, with attackers moving past simple typosquatting to exploit build automation and AI development platforms.",
+      "The weakest link is often a credential, not a bug. A long-lived token on a laptop or in a CI secret is enough to publish a poisoned version, and a typical Node.js app pulls in hundreds or thousands of transitive dependencies it never audits by hand.",
+      "The practical response is layered. Commit lockfiles and install with npm ci so builds are reproducible. Run installs with scripts disabled where possible, since many payloads execute at install time. Wait a few days before adopting brand-new versions of critical packages. Use short-lived, scoped tokens with multi-factor authentication, keep secrets out of developer machines, and enable provenance for packages you publish. Add a scanner that blocks known-bad packages in CI, and keep a software bill of materials so you can answer quickly which projects contain an affected version."
+    ],
+    "takeaways": [
+      "Self-replicating npm malware steals tokens and uses them to republish legitimate packages.",
+      "2026 incidents include Axios in March and 32 Red Hat namespace packages on 1 June.",
+      "Malicious open-source packages rose 73 percent in 2025, according to ReversingLabs.",
+      "Lockfiles, disabled install scripts, delayed upgrades and short-lived tokens cut most of the risk."
+    ]
+  },
+  "id": {
+    "topic": "Rantai Pasok",
+    "title": "Dependensi Anda kini menjadi permukaan serangan",
+    "dek": "Malware yang menyebar sendiri di npm mengubah seberapa serius pengembang harus memperlakukan paket pihak ketiga. Pertahanannya sederhana, murah, dan layak disiapkan minggu ini.",
+    "body": [
+      "Unit 42 dari Palo Alto Networks menggambarkan worm Shai-Hulud, malware yang mereplikasi diri dan mengotomatiskan penyusupan serta penerbitan ulang paket berbahaya, sebagai akhir dari era serangan npm yang sekadar mengganggu dan awal era yang berdampak besar. Lini masa 2026 mereka mencantumkan kampanye pada Maret, April, Mei, Juni, dan Juli.",
+      "Polanya konsisten. Kode berbahaya mencuri token npm dan personal access token GitHub dari siapa pun yang memasangnya, lalu memakainya untuk menginfeksi dan menerbitkan ulang paket yang sah, sehingga setiap korban menjadi penyebar. Penyusupan pustaka populer Axios pada Maret 2026 mengikuti model ini, dan pada 1 Juni sedikitnya 32 paket di namespace @redhat-cloud-services disusupi.",
+      "Data yang lebih luas sejalan. Laporan 2026 dari ReversingLabs menemukan lonjakan 73 persen paket sumber terbuka berbahaya pada 2025, sebagian besar didorong oleh penyusupan npm dan pengambilalihan pengelola tepercaya, dengan penyerang bergerak melampaui typosquatting sederhana ke otomatisasi build dan platform pengembangan AI.",
+      "Titik terlemah sering kali berupa kredensial, bukan bug. Token berumur panjang di laptop atau rahasia CI sudah cukup untuk menerbitkan versi beracun, dan aplikasi Node.js biasa menarik ratusan hingga ribuan dependensi transitif yang tidak pernah diaudit manual.",
+      "Responsnya berlapis. Commit lockfile dan pasang dengan npm ci agar build dapat direproduksi. Jalankan instalasi dengan skrip dinonaktifkan bila memungkinkan, karena banyak muatan berbahaya berjalan saat instalasi. Tunggu beberapa hari sebelum mengadopsi versi baru dari paket penting. Gunakan token berumur pendek dan terbatas dengan autentikasi multi-faktor, jauhkan rahasia dari mesin pengembang, dan aktifkan provenance untuk paket yang Anda terbitkan. Tambahkan pemindai yang memblokir paket berbahaya yang sudah diketahui di CI, dan simpan software bill of materials agar Anda dapat cepat menjawab proyek mana yang memuat versi terdampak."
+    ],
+    "takeaways": [
+      "Malware npm yang mereplikasi diri mencuri token dan memakainya untuk menerbitkan ulang paket yang sah.",
+      "Insiden 2026 mencakup Axios pada Maret dan 32 paket namespace Red Hat pada 1 Juni.",
+      "Paket sumber terbuka berbahaya naik 73 persen pada 2025, menurut ReversingLabs.",
+      "Lockfile, skrip instalasi dinonaktifkan, peningkatan versi yang ditunda, dan token berumur pendek memangkas sebagian besar risiko."
+    ]
+  }
+}

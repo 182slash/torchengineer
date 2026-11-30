@@ -1,0 +1,47 @@
+{
+  "seq": 15,
+  "slug": "patch-apocalypse-973-cves-triage",
+  "date": "2026-10-13",
+  "readMin": 4,
+  "image": "/articles/patching.webp",
+  "imageAlt": {
+    "en": "Monochrome grid of nearly a thousand dots with two highlighted ones",
+    "id": "Kisi monokrom hampir seribu titik dengan dua titik yang disorot"
+  },
+  "en": {
+    "topic": "Security",
+    "title": "973 fixes in one month: patching now means triage",
+    "dek": "September 2026 set a Patch Tuesday record, yet only two of the flaws were known to be exploited. The skill is no longer patching everything first, it is knowing which fixes come first.",
+    "body": [
+      "Microsoft's September 2026 Patch Tuesday addressed 973 CVEs, an all-time record. Commentators have started calling this stretch the Patch Apocalypse, linking the surge to AI-assisted vulnerability discovery. Yet only two of those flaws, CVE-2026-85880 and CVE-2026-81963, were reported as known exploited, and none were publicly disclosed before the fix.",
+      "That gap is the practical lesson. Ivanti's Todd Schell writes that for most organisations it is still business as usual: patch the systems at highest risk first, and be ready for large reports that show how many vulnerabilities were addressed. A scanner that reports hundreds of open findings is not the same as hundreds of emergencies.",
+      "Old software adds its own risk. Office 2016 and Office 2019 reached end of support in October 2025, but Microsoft kept issuing occasional updates. One of them, KB5002907, aimed at out-of-date Microsoft 365 apps, led to reports of those older Office versions being removed or deactivated, and Microsoft paused it. Updates for products outside mainstream support are less likely to have been tested against everything else Microsoft ships.",
+      "The calendar is also crowded. Windows 11 26H2 arrived on 29 September and can be installed on 24H2 and 25H2 machines through an enablement package because they share a kernel. October's Patch Tuesday on 13 October was scheduled to carry the final updates for Windows 11 24H2 Home and Pro, extended security updates for Windows Server 2012 and 2012 R2, and the end of extended updates for Exchange Server 2016 and 2019.",
+      "A workable routine is short: patch anything on the known-exploited list and anything internet-facing first, stage the rest in rings, keep an inventory of what is past end of support, and set a date to migrate it before the next cut-off date sets one for you."
+    ],
+    "takeaways": [
+      "September 2026 set a Patch Tuesday record of 973 CVEs, but only two were known exploited.",
+      "Triage by exploitation and exposure instead of by total count.",
+      "Office 2016 and 2019 updates are untested edge cases, and KB5002907 was paused after causing removals and deactivation.",
+      "Exchange Server 2016 and 2019 extended updates end with October's release, so plan migrations now."
+    ]
+  },
+  "id": {
+    "topic": "Keamanan",
+    "title": "973 perbaikan dalam sebulan: menambal kini berarti memilah prioritas",
+    "dek": "September 2026 memecahkan rekor Patch Tuesday, tetapi hanya dua celah yang diketahui dieksploitasi. Kuncinya bukan lagi menambal semuanya, melainkan tahu perbaikan mana yang didahulukan.",
+    "body": [
+      "Patch Tuesday September 2026 dari Microsoft menangani 973 CVE, rekor sepanjang masa. Para pengamat mulai menyebut periode ini Patch Apocalypse dan mengaitkan lonjakannya dengan penemuan kerentanan berbantuan AI. Namun hanya dua celah, CVE-2026-85880 dan CVE-2026-81963, yang dilaporkan sudah dieksploitasi, dan tidak ada yang diungkap ke publik sebelum perbaikannya dirilis.",
+      "Kesenjangan itulah pelajaran praktisnya. Todd Schell dari Ivanti menulis bahwa bagi sebagian besar organisasi keadaan masih berjalan seperti biasa: tambal dulu sistem dengan risiko tertinggi, dan bersiap menghadapi laporan besar yang menunjukkan berapa banyak kerentanan yang ditangani. Pemindai yang melaporkan ratusan temuan terbuka tidak sama dengan ratusan keadaan darurat.",
+      "Perangkat lunak lama membawa risikonya sendiri. Office 2016 dan Office 2019 mencapai akhir dukungan pada Oktober 2025, tetapi Microsoft tetap merilis pembaruan sesekali. Salah satunya, KB5002907, yang ditujukan untuk aplikasi Microsoft 365 yang usang, memicu laporan bahwa Office versi lama itu terhapus atau dinonaktifkan, dan Microsoft menghentikan sementara pembaruan tersebut. Pembaruan untuk produk di luar dukungan utama lebih kecil kemungkinannya diuji terhadap semua produk Microsoft lainnya.",
+      "Kalendernya juga padat. Windows 11 26H2 dirilis pada 29 September dan dapat dipasang di mesin 24H2 dan 25H2 lewat enablement package karena kernelnya sama. Patch Tuesday Oktober pada 13 Oktober dijadwalkan membawa pembaruan terakhir untuk Windows 11 24H2 Home dan Pro, pembaruan keamanan lanjutan untuk Windows Server 2012 dan 2012 R2, serta berakhirnya pembaruan lanjutan untuk Exchange Server 2016 dan 2019.",
+      "Rutinitas yang layak itu singkat: tambal dulu apa pun yang masuk daftar sudah-dieksploitasi dan yang terhubung ke internet, pasang sisanya bertahap dalam beberapa gelombang, simpan inventaris perangkat lunak yang sudah melewati akhir dukungan, dan tetapkan tanggal migrasinya sebelum tenggat berikutnya yang menentukannya untuk Anda."
+    ],
+    "takeaways": [
+      "September 2026 memecahkan rekor Patch Tuesday dengan 973 CVE, tetapi hanya dua yang diketahui dieksploitasi.",
+      "Pilah prioritas berdasarkan eksploitasi dan keterpaparan, bukan jumlah total.",
+      "Pembaruan Office 2016 dan 2019 adalah kasus tepi yang kurang teruji, dan KB5002907 dihentikan sementara setelah menyebabkan penghapusan dan penonaktifan.",
+      "Pembaruan lanjutan Exchange Server 2016 dan 2019 berakhir bersama rilis Oktober, jadi rencanakan migrasi sekarang."
+    ]
+  }
+}

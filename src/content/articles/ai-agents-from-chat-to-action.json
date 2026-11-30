@@ -1,0 +1,45 @@
+{
+  "seq": 1,
+  "slug": "ai-agents-from-chat-to-action",
+  "date": "2026-10-09",
+  "readMin": 4,
+  "image": "/articles/ai.webp",
+  "imageAlt": {
+    "en": "Monochrome neural network with glowing nodes",
+    "id": "Jaringan saraf monokrom dengan node bercahaya"
+  },
+  "en": {
+    "topic": "AI",
+    "title": "AI agents move from answering to acting",
+    "dek": "The conversation around AI has shifted from chatbots that reply to agents that do: browse, click, call APIs and finish tasks on a person’s behalf.",
+    "body": [
+      "Across 2026 the dominant theme in AI product releases has been agents: systems that plan a multi-step task, use tools, and carry it through with limited supervision. Major labs and platforms are shipping agents that operate browsers, spreadsheets and business software directly.",
+      "A second trend is interoperability. Industry groups and large platforms are pushing shared protocols so an agent can talk to many services in a consistent way, much as web standards let any browser open any site. This lowers the cost of integration but also widens the surface that has to be secured.",
+      "For companies the value is real but uneven. Agents work best on bounded, well-documented processes such as ticket triage, data entry, reporting and QA, where success is easy to check. They struggle when goals are vague, data is messy or a wrong action is expensive to undo.",
+      "The sensible adoption path is incremental: start with read-only or reversible actions, log everything an agent does, keep a human approval step for anything that spends money or touches customers, and measure results against the manual baseline before expanding."
+    ],
+    "takeaways": [
+      "Agents plan and execute tasks, not just generate text.",
+      "Shared protocols are making it easier to connect agents to business tools.",
+      "Best fit: bounded, checkable processes with clean data.",
+      "Roll out gradually with logging and human approval for high-impact steps."
+    ]
+  },
+  "id": {
+    "topic": "AI",
+    "title": "Agen AI beralih dari menjawab menjadi bertindak",
+    "dek": "Perbincangan tentang AI bergeser dari chatbot yang membalas ke agen yang bekerja: menjelajah, mengeklik, memanggil API, dan menyelesaikan tugas atas nama pengguna.",
+    "body": [
+      "Sepanjang 2026, tema utama rilis produk AI adalah agen: sistem yang merencanakan tugas multilangkah, memakai alat, dan menuntaskannya dengan pengawasan terbatas. Lab dan platform besar merilis agen yang mengoperasikan peramban, spreadsheet, dan perangkat lunak bisnis secara langsung.",
+      "Tren kedua adalah interoperabilitas. Kelompok industri dan platform besar mendorong protokol bersama agar satu agen dapat berbicara dengan banyak layanan secara konsisten, mirip standar web yang memungkinkan peramban apa pun membuka situs apa pun. Ini menurunkan biaya integrasi, tetapi juga memperluas permukaan yang harus diamankan.",
+      "Bagi perusahaan, nilainya nyata namun tidak merata. Agen paling cocok untuk proses yang terbatas dan terdokumentasi dengan baik seperti triase tiket, entri data, pelaporan, dan QA, di mana keberhasilan mudah diperiksa. Agen kesulitan saat tujuan kabur, data berantakan, atau tindakan yang salah mahal untuk dibatalkan.",
+      "Jalur adopsi yang masuk akal bersifat bertahap: mulai dari aksi baca-saja atau yang dapat dibatalkan, catat semua yang dilakukan agen, pertahankan persetujuan manusia untuk hal yang menyangkut uang atau pelanggan, dan ukur hasilnya terhadap proses manual sebelum diperluas."
+    ],
+    "takeaways": [
+      "Agen merencanakan dan menjalankan tugas, bukan sekadar menghasilkan teks.",
+      "Protokol bersama mempermudah penghubungan agen ke alat bisnis.",
+      "Paling cocok: proses terbatas, mudah diperiksa, dengan data bersih.",
+      "Terapkan bertahap dengan pencatatan dan persetujuan manusia untuk langkah berdampak besar."
+    ]
+  }
+}

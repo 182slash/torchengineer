@@ -1,0 +1,95 @@
+{
+  "slug": "data",
+  "group": "think",
+  "related": ["ai", "software", "cloud"],
+  "en": {
+    "name": "Data and BI",
+    "tagline": "One reliable source of truth, and dashboards people actually read.",
+    "summary": "Data integration, warehousing and business intelligence: connect scattered systems, clean and model the data, and deliver dashboards and reports your team trusts.",
+    "overview": [
+      "In many businesses the same number lives in three spreadsheets, two systems and someone's head, and each version is slightly different. We bring the data from those places into one organised store, agree what each measure means, and build the views people use to run the business.",
+      "Good business intelligence is mostly careful plumbing and clear definitions. We document where every figure comes from, check it against the source, and make the pipeline repeat itself, so reports are ready when people need them instead of when someone has time.",
+      "Dashboards are designed for the question being asked, not for decoration. We start from the decisions your team makes each week and build the smallest set of views that answers them, with enough drill-down to trust the answer."
+    ],
+    "audience": ["Teams reconciling spreadsheets by hand", "Multi-site or multi-system operations", "Managers who wait days for a report", "Finance and sales teams needing one set of numbers"],
+    "deliverables": [
+      { "title": "Source and metric inventory", "text": "A clear map of where data lives, who owns it, and an agreed definition for every measure that matters." },
+      { "title": "Automated data pipelines", "text": "Scheduled extraction and loading from your systems, with checks, retries and alerts when something looks wrong." },
+      { "title": "Central data store", "text": "A clean, documented warehouse or database modelled around your business, not around each tool's quirks." },
+      { "title": "Dashboards and reports", "text": "Interactive views for managers and teams, plus scheduled reports delivered by email or chat." },
+      { "title": "Data quality rules", "text": "Validation, reconciliation against source totals and a visible log of corrections, so numbers can be trusted." },
+      { "title": "Documentation and training", "text": "A data dictionary, lineage notes and a working session so your team can use and extend what we build." }
+    ],
+    "process": [
+      { "title": "Inventory", "text": "Find every source, owner and definition, and note where they disagree." },
+      { "title": "Connect", "text": "Build pipelines that bring each source into one store on a schedule." },
+      { "title": "Clean and model", "text": "Standardise, de-duplicate and shape the data around business questions." },
+      { "title": "Visualise", "text": "Design dashboards and reports around the decisions people make." },
+      { "title": "Alert and refine", "text": "Add thresholds and alerts, then improve views from real usage." }
+    ],
+    "engagement": [
+      { "title": "Data audit", "text": "A short review of your sources, quality and reporting pain points, ending with a prioritised plan." },
+      { "title": "Dashboard or pipeline project", "text": "A fixed-scope build for one domain, such as sales, operations or finance, delivered end to end." },
+      { "title": "Ongoing analytics support", "text": "Maintenance, new reports and improvements as your questions change, on a recurring plan." }
+    ],
+    "useCases": [
+      "A multi-branch retailer that wants daily sales, stock and margin in one view instead of branch spreadsheets.",
+      "A production business that needs stage-level output and downtime visible to head office as it happens.",
+      "A finance team that closes the month faster because bank, sales and billing data reconcile automatically.",
+      "A service company that tracks response times and customer satisfaction against targets by team."
+    ],
+    "stack": ["PostgreSQL", "BigQuery", "dbt", "Airbyte", "Python / pandas", "Metabase", "Power BI", "Looker Studio", "Apache Superset", "Airflow", "Google Sheets / Excel"],
+    "faq": [
+      { "q": "Do we need a data warehouse?", "a": "Not always. For a small business a well-organised database and a few pipelines can be enough. We recommend the lightest setup that meets your reporting needs and can grow." },
+      { "q": "Can you work with our existing tools?", "a": "Yes. We connect to accounting software, ERPs, CRMs, spreadsheets, databases and APIs, and can often keep the BI tool your team already knows." },
+      { "q": "How do you make sure the numbers are right?", "a": "We reconcile pipeline totals against the source systems, write validation rules for known problems and keep a log of every correction, so a figure can always be traced." },
+      { "q": "Will the dashboards update automatically?", "a": "Yes. Refresh schedules are set to match how fresh the decisions need to be, from near real time to daily, and failures raise an alert rather than failing silently." },
+      { "q": "Who can see what?", "a": "We set access by role, so teams see their own data and managers see the wider picture. Sensitive fields can be masked or excluded entirely." }
+    ]
+  },
+  "id": {
+    "name": "Data dan BI",
+    "tagline": "Satu sumber data yang andal, dengan dasbor yang benar-benar dibaca.",
+    "summary": "Integrasi data, gudang data, dan business intelligence: hubungkan sistem yang tersebar, bersihkan dan modelkan data, lalu sajikan dasbor dan laporan yang dipercaya tim Anda.",
+    "overview": [
+      "Di banyak bisnis, angka yang sama ada di tiga spreadsheet, dua sistem, dan di kepala seseorang, dan setiap versinya sedikit berbeda. Kami membawa data dari tempat-tempat itu ke satu penyimpanan yang tertata, menyepakati arti setiap ukuran, dan membangun tampilan yang dipakai untuk menjalankan bisnis.",
+      "Business intelligence yang baik sebagian besar adalah pemipaan yang cermat dan definisi yang jelas. Kami mendokumentasikan asal setiap angka, memeriksanya terhadap sumber, dan membuat pipeline berjalan berulang, sehingga laporan siap saat dibutuhkan, bukan saat ada yang sempat membuatnya.",
+      "Dasbor dirancang untuk pertanyaan yang diajukan, bukan sebagai hiasan. Kami mulai dari keputusan yang diambil tim Anda tiap minggu dan membangun tampilan sesedikit mungkin yang menjawabnya, dengan drill-down secukupnya agar jawabannya bisa dipercaya."
+    ],
+    "audience": ["Tim yang merekonsiliasi spreadsheet secara manual", "Operasional multi-lokasi atau multi-sistem", "Manajer yang menunggu berhari-hari untuk laporan", "Tim keuangan dan penjualan yang butuh satu set angka"],
+    "deliverables": [
+      { "title": "Inventaris sumber dan metrik", "text": "Peta yang jelas tentang di mana data berada, siapa pemiliknya, dan definisi yang disepakati untuk setiap ukuran penting." },
+      { "title": "Pipeline data otomatis", "text": "Ekstraksi dan pemuatan terjadwal dari sistem Anda, dengan pemeriksaan, percobaan ulang, dan peringatan saat ada yang janggal." },
+      { "title": "Penyimpanan data pusat", "text": "Gudang data atau basis data yang bersih dan terdokumentasi, dimodelkan menurut bisnis Anda, bukan menurut keunikan tiap aplikasi." },
+      { "title": "Dasbor dan laporan", "text": "Tampilan interaktif untuk manajer dan tim, plus laporan terjadwal yang dikirim lewat email atau chat." },
+      { "title": "Aturan kualitas data", "text": "Validasi, rekonsiliasi dengan total sumber, dan log koreksi yang terlihat, agar angka dapat dipercaya." },
+      { "title": "Dokumentasi dan pelatihan", "text": "Kamus data, catatan lineage, dan sesi kerja agar tim Anda dapat memakai dan mengembangkan hasilnya." }
+    ],
+    "process": [
+      { "title": "Inventarisasi", "text": "Temukan setiap sumber, pemilik, dan definisi, lalu catat di mana mereka berbeda." },
+      { "title": "Hubungkan", "text": "Bangun pipeline yang membawa tiap sumber ke satu penyimpanan secara terjadwal." },
+      { "title": "Bersihkan dan modelkan", "text": "Standarkan, hapus duplikat, dan bentuk data sesuai pertanyaan bisnis." },
+      { "title": "Visualisasikan", "text": "Rancang dasbor dan laporan sesuai keputusan yang diambil orang." },
+      { "title": "Peringatan dan penyempurnaan", "text": "Tambahkan ambang batas dan peringatan, lalu perbaiki tampilan dari penggunaan nyata." }
+    ],
+    "engagement": [
+      { "title": "Audit data", "text": "Tinjauan singkat atas sumber, kualitas, dan kendala pelaporan Anda, berakhir dengan rencana berprioritas." },
+      { "title": "Proyek dasbor atau pipeline", "text": "Pembangunan lingkup tetap untuk satu ranah, seperti penjualan, operasional, atau keuangan, dari awal hingga akhir." },
+      { "title": "Dukungan analitik berkelanjutan", "text": "Pemeliharaan, laporan baru, dan penyempurnaan seiring berubahnya pertanyaan Anda, dengan paket berulang." }
+    ],
+    "useCases": [
+      "Peritel multi-cabang yang ingin penjualan, stok, dan margin harian dalam satu tampilan, bukan spreadsheet per cabang.",
+      "Bisnis produksi yang membutuhkan keluaran dan downtime tiap tahap terlihat oleh kantor pusat saat terjadi.",
+      "Tim keuangan yang menutup bulan lebih cepat karena data bank, penjualan, dan penagihan terekonsiliasi otomatis.",
+      "Perusahaan jasa yang melacak waktu respons dan kepuasan pelanggan terhadap target per tim."
+    ],
+    "stack": ["PostgreSQL", "BigQuery", "dbt", "Airbyte", "Python / pandas", "Metabase", "Power BI", "Looker Studio", "Apache Superset", "Airflow", "Google Sheets / Excel"],
+    "faq": [
+      { "q": "Apakah kami butuh data warehouse?", "a": "Tidak selalu. Untuk bisnis kecil, basis data yang tertata dan beberapa pipeline bisa cukup. Kami menyarankan pengaturan teringan yang memenuhi kebutuhan laporan dan bisa tumbuh." },
+      { "q": "Bisakah memakai alat yang sudah kami punya?", "a": "Bisa. Kami terhubung ke perangkat lunak akuntansi, ERP, CRM, spreadsheet, basis data, dan API, dan sering kali dapat mempertahankan alat BI yang sudah dikenal tim Anda." },
+      { "q": "Bagaimana memastikan angkanya benar?", "a": "Kami merekonsiliasi total pipeline dengan sistem sumber, menulis aturan validasi untuk masalah yang diketahui, dan menyimpan log setiap koreksi, sehingga angka selalu dapat ditelusuri." },
+      { "q": "Apakah dasbor diperbarui otomatis?", "a": "Ya. Jadwal penyegaran disesuaikan dengan seberapa baru data yang dibutuhkan keputusan, dari hampir real time hingga harian, dan kegagalan memicu peringatan, bukan gagal diam-diam." },
+      { "q": "Siapa boleh melihat apa?", "a": "Akses kami atur berdasarkan peran, sehingga tim melihat datanya sendiri dan manajer melihat gambaran lebih luas. Bidang sensitif dapat disamarkan atau dikecualikan sepenuhnya." }
+    ]
+  }
+}

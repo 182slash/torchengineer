@@ -1,0 +1,95 @@
+{
+  "slug": "website",
+  "group": "build",
+  "related": ["seo", "ecommerce", "software"],
+  "en": {
+    "name": "Website",
+    "tagline": "Fast, responsive sites that look like your business.",
+    "summary": "Website design and development for businesses: clear structure, responsive layouts, fast load times, built-in SEO basics and ongoing care after launch.",
+    "overview": [
+      "Your website is often the first thing a customer sees, and it has about a few seconds to answer three questions: what do you do, can I trust you, and what should I do next. We design and build sites that answer those clearly, look like your business rather than a template, and load quickly on the phone in someone's hand.",
+      "We start from content and structure, not decoration. What do visitors need to find, in what order, and what should they do when they find it? Layout, typography and colour then serve that structure, and the same design adapts cleanly from a large desktop screen down to a small phone.",
+      "Speed, accessibility and search basics are built in, not bolted on. After launch we keep the site updated, backed up and secure, and make it easy for your own team to change text and images without calling a developer."
+    ],
+    "audience": ["Companies without a proper site yet", "Businesses with an outdated or slow site", "Service firms that win work through trust", "Teams who want to edit content themselves"],
+    "deliverables": [
+      { "title": "Sitemap and wireframes", "text": "A page structure and low-fidelity layouts that settle what goes where before any visual design begins." },
+      { "title": "Custom design", "text": "Layout, typography and colour built around your brand, with designs for desktop, tablet and phone." },
+      { "title": "Responsive build", "text": "A clean, accessible front end that adapts across screen sizes and works in current browsers." },
+      { "title": "Content management", "text": "An editing setup your team can use for pages, posts and images, with clear permissions and a short training session." },
+      { "title": "Performance and SEO basics", "text": "Optimised images, fast loading, sensible metadata, a sitemap and clean URLs, ready for search engines from day one." },
+      { "title": "Launch and ongoing care", "text": "Hosting, SSL, backups, uptime checks and updates, so the site stays fast and secure after the launch day." }
+    ],
+    "process": [
+      { "title": "Plan", "text": "Define goals and audience, then map the pages and sketch wireframes." },
+      { "title": "Design", "text": "Turn the structure into a branded layout: type, colour, imagery and components." },
+      { "title": "Build", "text": "Develop the responsive site so it adapts from desktop to tablet to phone." },
+      { "title": "Optimise", "text": "Tune speed, accessibility and search basics, then test across devices." },
+      { "title": "Launch", "text": "Go live, monitor uptime and keep the site updated and backed up." }
+    ],
+    "engagement": [
+      { "title": "New website", "text": "A full project from planning to launch, with a defined page list and design rounds." },
+      { "title": "Redesign and speed-up", "text": "Refresh an existing site's look, structure and performance without losing the content and rankings you already have." },
+      { "title": "Care plan", "text": "Monthly updates, backups, security patches and small content changes handled for you." }
+    ],
+    "useCases": [
+      "A consulting or engineering firm that needs a credible, clearly structured site to support proposals.",
+      "A clinic or school whose visitors mostly arrive on phones and need hours, contact and services at a glance.",
+      "A company with a slow, dated site that loses enquiries before the page even finishes loading.",
+      "A business launching a new brand that needs a polished site with room to add a shop or blog later."
+    ],
+    "stack": ["Next.js", "React", "Tailwind CSS", "WordPress", "Headless CMS", "Figma", "Cloudflare", "Lighthouse", "Google Search Console", "Analytics"],
+    "faq": [
+      { "q": "Will I be able to edit the site myself?", "a": "Yes. We set up a content system suited to your team, from simple page editing to structured content, and walk you through it. You only need us for bigger changes." },
+      { "q": "Will it work well on phones?", "a": "Yes. We design and test for phones, tablets and desktops together, because most visitors to business sites now arrive on mobile." },
+      { "q": "Can you keep our current search rankings during a redesign?", "a": "We map existing pages and set up redirects so valuable URLs carry over, and check the result in Search Console after launch. We cannot promise rankings, but we avoid the mistakes that lose them." },
+      { "q": "Do you provide hosting and a domain?", "a": "We can set up and manage hosting, SSL and domain records, or work with the provider you already use. Either way, you stay the owner of your domain and content." },
+      { "q": "Can the site grow later into a shop or web app?", "a": "Yes. We pick a foundation that can take an online store, a customer portal or integrations later without starting again." }
+    ]
+  },
+  "id": {
+    "name": "Website",
+    "tagline": "Website cepat dan responsif yang mencerminkan bisnis Anda.",
+    "summary": "Desain dan pengembangan website bisnis: struktur jelas, tampilan responsif, memuat cepat, dasar SEO bawaan, dan perawatan berkelanjutan setelah peluncuran.",
+    "overview": [
+      "Website sering menjadi hal pertama yang dilihat pelanggan, dan ia hanya punya beberapa detik untuk menjawab tiga pertanyaan: apa yang Anda kerjakan, apakah saya bisa percaya, dan apa yang harus saya lakukan selanjutnya. Kami merancang dan membangun situs yang menjawabnya dengan jelas, terlihat seperti bisnis Anda dan bukan template, serta memuat cepat di ponsel yang sedang digenggam pengunjung.",
+      "Kami mulai dari konten dan struktur, bukan hiasan. Apa yang perlu ditemukan pengunjung, dalam urutan apa, dan apa yang harus mereka lakukan setelah menemukannya? Tata letak, tipografi, dan warna kemudian melayani struktur itu, dan desain yang sama beradaptasi rapi dari layar desktop besar hingga ponsel kecil.",
+      "Kecepatan, aksesibilitas, dan dasar-dasar SEO dibangun sejak awal, bukan ditempel belakangan. Setelah peluncuran kami menjaga situs tetap mutakhir, tercadangkan, dan aman, serta memudahkan tim Anda mengubah teks dan gambar tanpa memanggil developer."
+    ],
+    "audience": ["Perusahaan yang belum punya situs layak", "Bisnis dengan situs usang atau lambat", "Firma jasa yang menang lewat kepercayaan", "Tim yang ingin mengelola kontennya sendiri"],
+    "deliverables": [
+      { "title": "Sitemap dan wireframe", "text": "Struktur halaman dan tata letak sederhana yang menentukan apa diletakkan di mana sebelum desain visual dimulai." },
+      { "title": "Desain khusus", "text": "Tata letak, tipografi, dan warna yang dibangun di sekitar merek Anda, dengan desain untuk desktop, tablet, dan ponsel." },
+      { "title": "Pembangunan responsif", "text": "Front end yang bersih dan mudah diakses, beradaptasi di berbagai ukuran layar dan berjalan di browser terkini." },
+      { "title": "Manajemen konten", "text": "Sistem penyuntingan yang bisa dipakai tim Anda untuk halaman, artikel, dan gambar, dengan hak akses jelas dan sesi pelatihan singkat." },
+      { "title": "Dasar performa dan SEO", "text": "Gambar teroptimasi, pemuatan cepat, metadata yang wajar, sitemap, dan URL bersih, siap untuk mesin pencari sejak hari pertama." },
+      { "title": "Peluncuran dan perawatan", "text": "Hosting, SSL, cadangan, pemeriksaan uptime, dan pembaruan, sehingga situs tetap cepat dan aman setelah hari peluncuran." }
+    ],
+    "process": [
+      { "title": "Rencanakan", "text": "Tetapkan tujuan dan audiens, lalu petakan halaman dan sketsa wireframe." },
+      { "title": "Desain", "text": "Ubah struktur menjadi tata letak bermerek: huruf, warna, gambar, dan komponen." },
+      { "title": "Bangun", "text": "Kembangkan situs responsif yang beradaptasi dari desktop ke tablet hingga ponsel." },
+      { "title": "Optimalkan", "text": "Setel kecepatan, aksesibilitas, dan dasar pencarian, lalu uji di berbagai perangkat." },
+      { "title": "Luncurkan", "text": "Tayang, pantau uptime, dan jaga situs tetap mutakhir dan tercadangkan." }
+    ],
+    "engagement": [
+      { "title": "Website baru", "text": "Proyek penuh dari perencanaan hingga peluncuran, dengan daftar halaman yang jelas dan putaran desain." },
+      { "title": "Desain ulang dan percepatan", "text": "Segarkan tampilan, struktur, dan performa situs yang ada tanpa kehilangan konten dan peringkat yang sudah dimiliki." },
+      { "title": "Paket perawatan", "text": "Pembaruan bulanan, cadangan, patch keamanan, dan perubahan konten kecil kami tangani untuk Anda." }
+    ],
+    "useCases": [
+      "Firma konsultan atau teknik yang butuh situs kredibel dan terstruktur jelas untuk mendukung proposal.",
+      "Klinik atau sekolah yang pengunjungnya kebanyakan datang lewat ponsel dan butuh jam, kontak, dan layanan sekilas pandang.",
+      "Perusahaan dengan situs lambat dan usang yang kehilangan pertanyaan calon pelanggan bahkan sebelum halaman selesai dimuat.",
+      "Bisnis yang meluncurkan merek baru dan butuh situs rapi dengan ruang untuk menambah toko atau blog nanti."
+    ],
+    "stack": ["Next.js", "React", "Tailwind CSS", "WordPress", "Headless CMS", "Figma", "Cloudflare", "Lighthouse", "Google Search Console", "Analytics"],
+    "faq": [
+      { "q": "Apakah saya bisa menyunting situs sendiri?", "a": "Bisa. Kami menyiapkan sistem konten yang sesuai tim Anda, dari penyuntingan halaman sederhana hingga konten terstruktur, dan memandu Anda memakainya. Anda hanya perlu kami untuk perubahan besar." },
+      { "q": "Apakah situs akan nyaman di ponsel?", "a": "Ya. Kami merancang dan menguji untuk ponsel, tablet, dan desktop sekaligus, karena kebanyakan pengunjung situs bisnis kini datang lewat seluler." },
+      { "q": "Bisakah peringkat pencarian kami dipertahankan saat desain ulang?", "a": "Kami memetakan halaman yang ada dan menyiapkan pengalihan agar URL bernilai tetap terbawa, lalu memeriksa hasilnya di Search Console setelah peluncuran. Kami tidak bisa menjanjikan peringkat, tetapi kami menghindari kesalahan yang menghilangkannya." },
+      { "q": "Apakah kalian menyediakan hosting dan domain?", "a": "Kami bisa menyiapkan dan mengelola hosting, SSL, dan catatan domain, atau bekerja dengan penyedia yang sudah Anda pakai. Keduanya, domain dan konten tetap milik Anda." },
+      { "q": "Apakah situs bisa berkembang menjadi toko atau aplikasi web nanti?", "a": "Bisa. Kami memilih fondasi yang dapat menampung toko online, portal pelanggan, atau integrasi di kemudian hari tanpa mulai dari awal." }
+    ]
+  }
+}

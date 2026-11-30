@@ -1,0 +1,132 @@
+{
+  "published": true,
+  "featured": false,
+  "order": 5,
+  "slug": "sales-dashboard",
+  "year": "2025",
+  "category": "data",
+  "client": "[Client Name]",
+  "url": "",
+  "cover": "cover",
+  "screenshots": [
+    {
+      "file": "shot-1",
+      "en": "Executive overview",
+      "id": "Ringkasan eksekutif"
+    },
+    {
+      "file": "shot-2",
+      "en": "Sales by region",
+      "id": "Penjualan per wilayah"
+    },
+    {
+      "file": "shot-3",
+      "en": "Product performance",
+      "id": "Kinerja produk"
+    },
+    {
+      "file": "shot-4",
+      "en": "Data pipeline",
+      "id": "Pipeline data"
+    }
+  ],
+  "stack": [
+    "PostgreSQL",
+    "Python",
+    "Metabase",
+    "Airflow",
+    "Docker"
+  ],
+  "en": {
+    "title": "Sales Analytics Dashboard",
+    "tagline": "One trusted source of numbers, and dashboards people actually open.",
+    "summary": "Placeholder case study: a sales analytics dashboard with an automated data pipeline.",
+    "industry": "Manufacturing",
+    "role": "Data modelling, pipeline, dashboards",
+    "duration": "7 weeks",
+    "overview": [
+      "Replace this with the client story: where the data lived and who needed answers.",
+      "Add the scope: data sources, refresh frequency, dashboards and users."
+    ],
+    "challenge": "Describe the problem: reports built by hand each month, numbers that differ between teams.",
+    "solution": "Describe the solution: automated pipeline into one warehouse, with agreed definitions and self-service dashboards.",
+    "features": [
+      {
+        "title": "Automated pipeline",
+        "text": "Data refreshed on a schedule, no manual exports."
+      },
+      {
+        "title": "Single source of truth",
+        "text": "Agreed definitions for revenue, margin and targets."
+      },
+      {
+        "title": "Self-service dashboards",
+        "text": "Managers filter and drill down on their own."
+      },
+      {
+        "title": "Scheduled reports",
+        "text": "Reports delivered by email every Monday."
+      }
+    ],
+    "results": [
+      {
+        "value": "00 h",
+        "label": "Reporting time saved monthly"
+      },
+      {
+        "value": "0",
+        "label": "Data sources unified"
+      },
+      {
+        "value": "00",
+        "label": "Active dashboard users"
+      }
+    ]
+  },
+  "id": {
+    "title": "Dasbor Analitik Penjualan",
+    "tagline": "Satu sumber angka yang tepercaya, dan dasbor yang benar-benar dibuka.",
+    "summary": "Contoh studi kasus: dasbor analitik penjualan dengan pipeline data otomatis.",
+    "industry": "Manufaktur",
+    "role": "Pemodelan data, pipeline, dasbor",
+    "duration": "7 minggu",
+    "overview": [
+      "Ganti dengan cerita klien: di mana data berada dan siapa yang butuh jawaban.",
+      "Tambahkan cakupan: sumber data, frekuensi pembaruan, dasbor, dan pengguna."
+    ],
+    "challenge": "Jelaskan masalahnya: laporan dibuat manual tiap bulan, angka berbeda antar tim.",
+    "solution": "Jelaskan solusinya: pipeline otomatis ke satu gudang data, dengan definisi yang disepakati dan dasbor swalayan.",
+    "features": [
+      {
+        "title": "Pipeline otomatis",
+        "text": "Data diperbarui terjadwal, tanpa ekspor manual."
+      },
+      {
+        "title": "Satu sumber kebenaran",
+        "text": "Definisi disepakati untuk pendapatan, margin, dan target."
+      },
+      {
+        "title": "Dasbor swalayan",
+        "text": "Manajer menyaring dan menelusuri sendiri."
+      },
+      {
+        "title": "Laporan terjadwal",
+        "text": "Laporan dikirim lewat email setiap Senin."
+      }
+    ],
+    "results": [
+      {
+        "value": "00 jam",
+        "label": "Waktu pelaporan hemat per bulan"
+      },
+      {
+        "value": "0",
+        "label": "Sumber data disatukan"
+      },
+      {
+        "value": "00",
+        "label": "Pengguna dasbor aktif"
+      }
+    ]
+  }
+}

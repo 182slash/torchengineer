@@ -1,0 +1,47 @@
+{
+  "seq": 10,
+  "slug": "quantum-advantage-needs-trust-and-gpus",
+  "date": "2026-10-14",
+  "readMin": 5,
+  "image": "/articles/quantum.webp",
+  "imageAlt": {
+    "en": "Monochrome quantum processor with orbiting qubit paths and connection lines",
+    "id": "Prosesor kuantum monokrom dengan lintasan qubit yang mengorbit dan garis koneksi"
+  },
+  "en": {
+    "topic": "Quantum",
+    "title": "Quantum advantage now has to prove its answers are right",
+    "dek": "This year's quantum announcements are less about qubit counts and more about two practical questions: can the result be trusted, and how does the machine plug into ordinary computing?",
+    "body": [
+      "On 30 July, IBM and researchers from the University of Chicago announced a demonstration that, in their words, meets the basic criteria for quantum advantage: a computation beyond the reach of leading classical simulation methods, together with grounds to trust that the result is accurate. IBM published related studies the same day with Qedma and Algorithmiq, both focused on error-mitigated simulation of quantum materials and on a framework for trusting results when classical verification is not possible.",
+      "The emphasis on trust matters. If a quantum computer solves a problem that no classical machine can check, then the answer needs another kind of evidence. Error mitigation, logical circuits and statistical validation are the tools being offered. These are company and university announcements, so independent replication and peer review are what will settle how far the claims hold.",
+      "The second theme is integration. At IEEE Quantum Week 2026 in Toronto, Quantum Machines demonstrated a live program written with NVIDIA CUDA-Q running across a physical quantum processor, classical GPUs and a pulse controller, linked through NVIDIA NVQLink. The link carries measurement data between qubit readout and GPU nodes within microseconds, which is what real-time error correction and hybrid algorithms require.",
+      "Put together, the picture is of quantum processors as specialised accelerators inside a classical stack, in the same way GPUs sit next to CPUs. Most of the engineering effort is classical: control electronics, low-latency interconnects, decoders and software tooling.",
+      "For most organisations the sensible stance is to watch, not buy. Quantum access will arrive through cloud services and familiar programming tools, so teams can learn the concepts now, identify one or two problems in materials, optimisation or chemistry that fit, and keep the separate task of migrating to post-quantum cryptography on its own schedule."
+    ],
+    "takeaways": [
+      "IBM and partners announced advantage demonstrations on 30 July that stress trusted, verifiable results.",
+      "Independent replication will decide how strong these claims are.",
+      "Quantum Machines showed a live CUDA-Q workflow across a QPU, GPUs and a pulse controller via NVQLink.",
+      "Quantum is becoming an accelerator inside classical systems; plan to learn and watch, not buy."
+    ]
+  },
+  "id": {
+    "topic": "Kuantum",
+    "title": "Keunggulan kuantum kini harus membuktikan jawabannya benar",
+    "dek": "Pengumuman kuantum tahun ini kurang soal jumlah qubit dan lebih soal dua pertanyaan praktis: apakah hasilnya dapat dipercaya, dan bagaimana mesinnya terhubung ke komputasi biasa?",
+    "body": [
+      "Pada 30 Juli, IBM dan peneliti University of Chicago mengumumkan demonstrasi yang menurut mereka memenuhi kriteria dasar keunggulan kuantum: komputasi di luar jangkauan metode simulasi klasik terdepan, disertai dasar untuk memercayai bahwa hasilnya akurat. IBM menerbitkan studi terkait pada hari yang sama bersama Qedma dan Algorithmiq, keduanya berfokus pada simulasi material kuantum dengan mitigasi galat dan pada kerangka untuk memercayai hasil ketika verifikasi klasik tidak mungkin dilakukan.",
+      "Penekanan pada kepercayaan itu penting. Jika komputer kuantum menyelesaikan masalah yang tidak dapat diperiksa mesin klasik mana pun, jawabannya memerlukan jenis bukti lain. Mitigasi galat, sirkuit logis, dan validasi statistik adalah alat yang ditawarkan. Ini adalah pengumuman perusahaan dan universitas, sehingga replikasi independen dan tinjauan sejawat yang akan menentukan seberapa kuat klaim tersebut.",
+      "Tema kedua adalah integrasi. Di IEEE Quantum Week 2026 di Toronto, Quantum Machines mendemonstrasikan program langsung yang ditulis dengan NVIDIA CUDA-Q berjalan di prosesor kuantum fisik, GPU klasik, dan pengendali pulsa, yang dihubungkan lewat NVIDIA NVQLink. Tautan itu membawa data pengukuran antara pembacaan qubit dan node GPU dalam hitungan mikrodetik, yang dibutuhkan untuk koreksi galat waktu nyata dan algoritma hibrida.",
+      "Jika digabungkan, gambarannya adalah prosesor kuantum sebagai akselerator khusus di dalam tumpukan klasik, seperti GPU yang berdampingan dengan CPU. Sebagian besar upaya rekayasanya bersifat klasik: elektronik kendali, interkoneksi berlatensi rendah, dekoder, dan perangkat lunak.",
+      "Bagi kebanyakan organisasi, sikap yang masuk akal adalah mengamati, bukan membeli. Akses kuantum akan datang lewat layanan cloud dan alat pemrograman yang familier, sehingga tim dapat mempelajari konsepnya sekarang, menentukan satu atau dua masalah di bidang material, optimasi, atau kimia yang cocok, dan menjalankan migrasi ke kriptografi pasca-kuantum sebagai pekerjaan terpisah dengan jadwalnya sendiri."
+    ],
+    "takeaways": [
+      "IBM dan mitra mengumumkan demonstrasi keunggulan pada 30 Juli yang menekankan hasil yang tepercaya dan dapat diverifikasi.",
+      "Replikasi independen akan menentukan kuat tidaknya klaim ini.",
+      "Quantum Machines menunjukkan alur kerja CUDA-Q langsung lintas QPU, GPU, dan pengendali pulsa lewat NVQLink.",
+      "Kuantum menjadi akselerator di dalam sistem klasik; rencanakan untuk belajar dan mengamati, bukan membeli."
+    ]
+  }
+}

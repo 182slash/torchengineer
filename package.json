@@ -1,0 +1,45 @@
+{
+  "name": "torch-website",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "npx serve out",
+    "type-check": "tsc --noEmit",
+    "fetch:hardware": "node scripts/fetch-hardware-images.mjs",
+    "thumbs": "node scripts/make-thumbs.mjs",
+    "check:articles": "node scripts/check-articles.mjs",
+    "check:projects": "node scripts/check-projects.mjs"
+  },
+  "dependencies": {
+    "@emailjs/browser": "^4.4.1",
+    "docx": "^9.16.0",
+    "docx-preview": "^0.4.1",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^0.379.0",
+    "next": "^14.2.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^3.11.174",
+    "qrcode-generator": "^2.0.4",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "socket.io-client": "^4.7.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@types/uuid": "^9.0.0",
+    "autoprefixer": "^10.4.0",
+    "postcss": "^8.4.0",
+    "sharp": "^0.33.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

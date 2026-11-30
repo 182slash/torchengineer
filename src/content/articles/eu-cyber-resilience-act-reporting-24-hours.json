@@ -1,0 +1,47 @@
+{
+  "seq": 16,
+  "slug": "eu-cyber-resilience-act-reporting-24-hours",
+  "date": "2026-10-14",
+  "readMin": 5,
+  "image": "/articles/cra-law.webp",
+  "imageAlt": {
+    "en": "Monochrome legal document beside a stopwatch",
+    "id": "Dokumen hukum monokrom di samping stopwatch"
+  },
+  "en": {
+    "topic": "Law & IT",
+    "title": "The EU Cyber Resilience Act starts its 24-hour clock",
+    "dek": "Since 11 September 2026, anyone who sells connected hardware or software into the EU must report actively exploited vulnerabilities and severe incidents within 24 hours. Most other duties follow in December 2027.",
+    "body": [
+      "The EU Cyber Resilience Act (CRA, Regulation 2024/2847) sets cybersecurity rules for \"products with digital elements\", which means almost anything with software or a network connection, from routers and cameras to apps and operating systems. Most of its obligations apply from 11 December 2027, but the reporting duties switched on early, on 11 September 2026.",
+      "The duty falls on the manufacturer. That can include an importer or distributor that sells a product under its own name or substantially modifies it. Two kinds of event must be reported: a vulnerability with reliable evidence that a malicious actor is exploiting it, and a severe incident that affects, or could affect, the product's ability to protect sensitive data or functions, including malicious code being introduced into it.",
+      "The timetable has three steps. An early warning is due within 24 hours of becoming aware. A fuller notification follows within 72 hours unless the information was already given. The final report is due within 14 days after a fix or mitigation is available for a vulnerability, or within one month of the incident notification for a severe incident. Manufacturers file once through the Single Reporting Platform run by ENISA, the EU cybersecurity agency, which routes the report to the national CSIRT where the company has its main establishment.",
+      "The penalties are meaningful. Breaches of the manufacturer and reporting obligations can draw fines of up to 15 million euros or 2.5 percent of worldwide annual turnover, whichever is higher. Micro and small enterprises are exempt from fines for missing the 24-hour and 72-hour deadlines, and open-source stewards are exempt from these fines altogether; their own reporting duties start only in December 2027.",
+      "The reach is not limited to Europe. An Indonesian company that exports devices, firmware or software to EU customers is treated as a manufacturer for those sales. A practical response is to name who decides that a vulnerability is being exploited, keep an on-call route to your security team, rehearse filing the early warning within hours, and build a software bill of materials so you know which of your products contain an affected component. This is a summary of public analysis, not legal advice."
+    ],
+    "takeaways": [
+      "CRA reporting duties have applied since 11 September 2026; most other duties apply from 11 December 2027.",
+      "Report actively exploited vulnerabilities and severe incidents: 24-hour early warning, 72-hour notification, then a final report.",
+      "File once through ENISA's Single Reporting Platform; fines can reach 15 million euros or 2.5 percent of turnover.",
+      "Exporters outside the EU are covered when they place products on the EU market."
+    ]
+  },
+  "id": {
+    "topic": "Hukum & IT",
+    "title": "Cyber Resilience Act Uni Eropa mulai menghitung 24 jam",
+    "dek": "Sejak 11 September 2026, siapa pun yang menjual perangkat keras atau perangkat lunak terhubung ke pasar UE wajib melaporkan kerentanan yang sedang dieksploitasi dan insiden berat dalam 24 jam. Kewajiban lainnya menyusul pada Desember 2027.",
+    "body": [
+      "Cyber Resilience Act Uni Eropa (CRA, Regulasi 2024/2847) menetapkan aturan keamanan siber untuk \"produk dengan elemen digital\", yaitu hampir semua hal yang memiliki perangkat lunak atau koneksi jaringan, dari router dan kamera hingga aplikasi dan sistem operasi. Sebagian besar kewajibannya berlaku mulai 11 Desember 2027, tetapi kewajiban pelaporan sudah aktif lebih awal, pada 11 September 2026.",
+      "Kewajiban ini dibebankan kepada produsen. Importir atau distributor dapat termasuk di dalamnya bila menjual produk dengan nama sendiri atau memodifikasinya secara substansial. Ada dua jenis kejadian yang harus dilaporkan: kerentanan dengan bukti andal bahwa pelaku jahat sedang mengeksploitasinya, dan insiden berat yang memengaruhi, atau dapat memengaruhi, kemampuan produk melindungi data atau fungsi sensitif, termasuk masuknya kode berbahaya ke dalam produk.",
+      "Jadwalnya terdiri dari tiga tahap. Peringatan dini harus disampaikan dalam 24 jam sejak produsen mengetahuinya. Notifikasi lengkap menyusul dalam 72 jam, kecuali informasinya sudah diberikan. Laporan akhir jatuh tempo paling lambat 14 hari setelah perbaikan atau mitigasi tersedia untuk kerentanan, atau satu bulan setelah notifikasi insiden untuk insiden berat. Produsen cukup melapor sekali melalui Single Reporting Platform yang dikelola ENISA, badan keamanan siber UE, yang meneruskan laporan ke CSIRT nasional di negara tempat perusahaan berkedudukan utama.",
+      "Sanksinya serius. Pelanggaran atas kewajiban produsen dan pelaporan dapat dikenai denda hingga 15 juta euro atau 2,5 persen dari omzet tahunan global, mana yang lebih tinggi. Usaha mikro dan kecil dikecualikan dari denda atas keterlambatan tenggat 24 jam dan 72 jam, dan pengelola open source dikecualikan dari denda ini sepenuhnya; kewajiban pelaporan mereka baru mulai pada Desember 2027.",
+      "Jangkauannya tidak terbatas di Eropa. Perusahaan Indonesia yang mengekspor perangkat, firmware, atau perangkat lunak ke pelanggan di UE diperlakukan sebagai produsen untuk penjualan tersebut. Respons yang praktis: tetapkan siapa yang memutuskan bahwa sebuah kerentanan sedang dieksploitasi, siapkan jalur siaga ke tim keamanan, latih pengiriman peringatan dini dalam hitungan jam, dan susun software bill of materials agar Anda tahu produk mana yang memuat komponen terdampak. Ini adalah ringkasan analisis publik, bukan nasihat hukum."
+    ],
+    "takeaways": [
+      "Kewajiban pelaporan CRA berlaku sejak 11 September 2026; kewajiban lainnya berlaku mulai 11 Desember 2027.",
+      "Laporkan kerentanan yang sedang dieksploitasi dan insiden berat: peringatan dini 24 jam, notifikasi 72 jam, lalu laporan akhir.",
+      "Lapor sekali lewat Single Reporting Platform ENISA; denda dapat mencapai 15 juta euro atau 2,5 persen omzet.",
+      "Eksportir di luar UE tercakup ketika menempatkan produk di pasar UE."
+    ]
+  }
+}

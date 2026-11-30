@@ -1,0 +1,125 @@
+{
+  "seq": 0,
+  "slug": "storesync",
+  "name": "StoreSync",
+  "year": "2026",
+  "date": "2026-07-25",
+  "en": {
+    "category": "Inventory & Sales System",
+    "summary": "An offline-tolerant inventory management platform that keeps stock, sales, and reporting in step across devices.",
+    "overview": [
+      "StoreSync is a full-stack inventory management system built for small and mid-sized retail operations that need accurate stock visibility without heavy infrastructure.",
+      "The scope covers item and category management, stock movement, sales reporting, and multi-device access with a language-aware interface and light/dark themes."
+    ],
+    "concept": {
+      "vision": "Make stock records trustworthy at the counter, even when the network is not.",
+      "problems": [
+        "Stock counts drifting out of date between devices",
+        "Staff unable to work during unstable connectivity",
+        "Reports that are slow to read and hard to act on"
+      ],
+      "approach": "Treat the device as a first-class participant: changes are captured locally, reconciled safely in the background, and summarized into dashboards that load quickly."
+    },
+    "structure": {
+      "caption": "High-level view. Components and relationships only.",
+      "layers": [
+        {
+          "label": "Client",
+          "items": [
+            "Responsive web app",
+            "Local change queue"
+          ]
+        },
+        {
+          "label": "Service",
+          "items": [
+            "Typed API layer",
+            "Authentication",
+            "Reporting & caching"
+          ]
+        },
+        {
+          "label": "Data",
+          "items": [
+            "Relational store",
+            "Media storage"
+          ]
+        }
+      ]
+    },
+    "approach": {
+      "intro": "Choices were driven by reliability and maintainability over novelty.",
+      "principles": [
+        "Offline-first capture with safe reconciliation",
+        "End-to-end type safety between client and server",
+        "Short-lived caching for dashboard reads",
+        "Simple, dependency-light authentication"
+      ],
+      "stack": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL"
+      ]
+    }
+  },
+  "id": {
+    "category": "Sistem Inventori & Penjualan",
+    "summary": "Platform manajemen inventori yang tahan offline dan menjaga stok, penjualan, serta laporan tetap selaras di berbagai perangkat.",
+    "overview": [
+      "StoreSync adalah sistem manajemen inventori full-stack untuk usaha ritel kecil dan menengah yang membutuhkan visibilitas stok akurat tanpa infrastruktur berat.",
+      "Cakupannya meliputi manajemen barang dan kategori, pergerakan stok, laporan penjualan, serta akses multi-perangkat dengan antarmuka multibahasa dan tema terang/gelap."
+    ],
+    "concept": {
+      "vision": "Membuat catatan stok tetap dapat dipercaya di kasir, bahkan saat jaringan tidak stabil.",
+      "problems": [
+        "Jumlah stok yang tidak sinkron antar perangkat",
+        "Staf tidak dapat bekerja saat koneksi tidak stabil",
+        "Laporan yang lambat dibaca dan sulit ditindaklanjuti"
+      ],
+      "approach": "Perangkat diperlakukan sebagai peserta utama: perubahan dicatat secara lokal, direkonsiliasi dengan aman di latar belakang, lalu diringkas menjadi dasbor yang dimuat cepat."
+    },
+    "structure": {
+      "caption": "Gambaran tingkat tinggi. Hanya komponen dan relasi.",
+      "layers": [
+        {
+          "label": "Klien",
+          "items": [
+            "Aplikasi web responsif",
+            "Antrean perubahan lokal"
+          ]
+        },
+        {
+          "label": "Layanan",
+          "items": [
+            "Lapisan API bertipe",
+            "Autentikasi",
+            "Pelaporan & caching"
+          ]
+        },
+        {
+          "label": "Data",
+          "items": [
+            "Penyimpanan relasional",
+            "Penyimpanan media"
+          ]
+        }
+      ]
+    },
+    "approach": {
+      "intro": "Pilihan teknis didorong oleh keandalan dan kemudahan pemeliharaan, bukan kebaruan.",
+      "principles": [
+        "Pencatatan offline-first dengan rekonsiliasi aman",
+        "Keamanan tipe end-to-end antara klien dan server",
+        "Caching singkat untuk pembacaan dasbor",
+        "Autentikasi sederhana dengan dependensi minimal"
+      ],
+      "stack": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL"
+      ]
+    }
+  }
+}

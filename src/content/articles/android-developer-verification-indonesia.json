@@ -1,0 +1,47 @@
+{
+  "seq": 12,
+  "slug": "android-developer-verification-indonesia",
+  "date": "2026-10-14",
+  "readMin": 4,
+  "image": "/articles/mobile.webp",
+  "imageAlt": {
+    "en": "Monochrome smartphone with a shield and verified app icons",
+    "id": "Ponsel monokrom dengan perisai dan ikon aplikasi terverifikasi"
+  },
+  "en": {
+    "topic": "Mobile",
+    "title": "Android now checks who built your app, starting in Indonesia",
+    "dek": "Since 30 September, certified Android phones in Indonesia have been enforcing Google's developer verification. Anyone shipping an Android app to Indonesian users should check their registration now.",
+    "body": [
+      "Google's Android developer verification went live on 30 September 2026 in four launch markets: Brazil, Indonesia, Singapore and Thailand. On certified devices there, apps must now be linked to a developer who has registered an identity with Google and claimed the app's package name. Google's own guide says the requirement expands to all certified Android devices in 2027.",
+      "The scope is wider than Google Play. According to reporting on the rollout, the first enforcement phase covers installs from Google Play and the stores run by Samsung, Xiaomi, Honor, OPPO, vivo and Transsion, and Google says the capability will later extend to other third-party stores. Enforcement applies to installing and updating apps, not to apps already on a phone.",
+      "Sideloading is not banned. Google says the ADB workflow used by developers is unchanged, and it has added an advanced flow for installing apps from unregistered developers with extra safeguards, which reports describe as involving developer mode, a restart and a waiting period of about a day. Limited distribution accounts are meant for small-scale sharing, such as classroom or family devices.",
+      "The change is contested. The Keep Android Open campaign, backed by more than 70 organisations, argues that the rule hands one company control over which software may run on Android and has asked Google to withdraw it. Google's position is that verification makes it harder for malware authors to reappear under new names.",
+      "For agencies and product teams the action list is short: confirm your developer account is verified, register every package name you ship, check the Developer ID status for each app, and test how your direct-download or enterprise APK installs behave on a real Indonesian device before a client reports it."
+    ],
+    "takeaways": [
+      "Enforcement began on 30 September 2026 in Brazil, Indonesia, Singapore and Thailand, with a global rollout planned for 2027.",
+      "Apps must be tied to a verified developer and a registered package name.",
+      "Sideloading still works through ADB or the advanced flow, but with more friction.",
+      "Verify your account and register your packages before clients or users hit an install error."
+    ]
+  },
+  "id": {
+    "topic": "Mobile",
+    "title": "Android kini memeriksa siapa pembuat aplikasi Anda, dimulai dari Indonesia",
+    "dek": "Sejak 30 September, ponsel Android bersertifikat di Indonesia menerapkan verifikasi pengembang dari Google. Siapa pun yang merilis aplikasi Android untuk pengguna Indonesia perlu memeriksa registrasinya sekarang.",
+    "body": [
+      "Verifikasi pengembang Android dari Google mulai berlaku pada 30 September 2026 di empat pasar awal: Brasil, Indonesia, Singapura, dan Thailand. Pada perangkat bersertifikat di sana, aplikasi kini harus terhubung dengan pengembang yang telah mendaftarkan identitasnya ke Google dan mengklaim nama paket aplikasinya. Panduan resmi Google menyebut persyaratan ini akan diperluas ke semua perangkat Android bersertifikat pada 2027.",
+      "Cakupannya lebih luas daripada Google Play. Menurut pemberitaan tentang peluncurannya, fase penerapan pertama mencakup instalasi dari Google Play dan toko aplikasi milik Samsung, Xiaomi, Honor, OPPO, vivo, dan Transsion, dan Google menyatakan kemampuan ini nantinya akan diperluas ke toko pihak ketiga lainnya. Penerapannya berlaku untuk memasang dan memperbarui aplikasi, bukan untuk aplikasi yang sudah ada di ponsel.",
+      "Sideloading tidak dilarang. Google menyatakan alur ADB yang dipakai pengembang tidak berubah, dan menambahkan advanced flow untuk memasang aplikasi dari pengembang yang belum terdaftar dengan pengaman tambahan, yang menurut laporan melibatkan mode pengembang, restart, dan masa tunggu sekitar satu hari. Akun distribusi terbatas ditujukan untuk berbagi skala kecil, misalnya perangkat kelas atau keluarga.",
+      "Kebijakan ini diperdebatkan. Kampanye Keep Android Open, yang didukung lebih dari 70 organisasi, berpendapat aturan ini memberi satu perusahaan kendali atas perangkat lunak yang boleh berjalan di Android dan meminta Google menariknya. Sikap Google adalah bahwa verifikasi mempersulit pembuat malware muncul kembali dengan nama baru.",
+      "Bagi agensi dan tim produk, daftar tindakannya singkat: pastikan akun pengembang Anda terverifikasi, daftarkan setiap nama paket yang dirilis, periksa status Developer ID tiap aplikasi, dan uji perilaku instalasi APK unduhan langsung atau APK internal perusahaan di perangkat Indonesia yang nyata sebelum klien melaporkannya."
+    ],
+    "takeaways": [
+      "Penerapan dimulai 30 September 2026 di Brasil, Indonesia, Singapura, dan Thailand, dengan peluncuran global direncanakan pada 2027.",
+      "Aplikasi harus terkait dengan pengembang terverifikasi dan nama paket yang terdaftar.",
+      "Sideloading tetap bisa lewat ADB atau advanced flow, tetapi dengan lebih banyak hambatan.",
+      "Verifikasi akun dan daftarkan paket Anda sebelum klien atau pengguna menemui galat instalasi."
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "seq": 0,
+  "slug": "wifi-8-reliability-over-speed",
+  "date": "2026-10-12",
+  "readMin": 4,
+  "image": "/articles/network.webp",
+  "imageAlt": {
+    "en": "Monochrome globe of connected network nodes",
+    "id": "Globe monokrom dari node jaringan yang terhubung"
+  },
+  "en": {
+    "topic": "Network",
+    "title": "Wi-Fi 8 is here, and it is not about speed",
+    "dek": "The first Wi-Fi 8 routers are reaching shelves this month. The headline feature is not a bigger number, it is a connection that stops dropping.",
+    "body": [
+      "Wi-Fi 8, built on the IEEE 802.11bn standard, is branded Ultra High Reliability. Unlike previous generations, it keeps the same channel widths and modulation as Wi-Fi 7 and focuses on how access points behave around each other and around moving devices.",
+      "The key change is coordination. Neighbouring access points can share scheduling and spatial information instead of competing for the same airtime, which is exactly where offices, warehouses and apartment blocks lose performance today. Early targets point to noticeably lower tail latency and fewer lost packets rather than higher peak throughput.",
+      "The market is moving ahead of the paper. Chipmakers such as Qualcomm, Broadcom and MediaTek have announced Wi-Fi 8 silicon, and router makers including ASUS and TP-Link are launching first-generation products from this autumn, while the IEEE standard itself is not expected to be ratified until around 2028. Early devices are built on draft specifications, so features and interoperability may still shift.",
+      "For businesses the practical lesson is that a good Wi-Fi network is increasingly a design problem, not a purchasing problem. Channel planning, access point placement, roaming settings and a solid wired backbone decide real-world results long before the logo on the box does."
+    ],
+    "takeaways": [
+      "Peak speed stays at Wi-Fi 7 levels; consistency and latency are the targets.",
+      "Multi-access-point coordination is the headline technique.",
+      "Final ratification is expected around 2028, so early products are draft-based.",
+      "Network design and wired backhaul still matter more than the generation label."
+    ]
+  },
+  "id": {
+    "topic": "Jaringan",
+    "title": "Wi-Fi 8 telah hadir, dan bukan soal kecepatan",
+    "dek": "Router Wi-Fi 8 pertama mulai masuk pasar bulan ini. Fitur utamanya bukan angka yang lebih besar, melainkan koneksi yang tidak lagi sering putus.",
+    "body": [
+      "Wi-Fi 8, yang berbasis standar IEEE 802.11bn, diusung dengan label Ultra High Reliability. Berbeda dari generasi sebelumnya, lebar kanal dan modulasinya tetap sama dengan Wi-Fi 7, dan fokusnya ada pada cara access point berperilaku terhadap satu sama lain serta terhadap perangkat yang bergerak.",
+      "Perubahan kuncinya adalah koordinasi. Access point yang bersebelahan dapat berbagi informasi penjadwalan dan spasial alih-alih berebut waktu siar yang sama, yaitu titik di mana kantor, gudang, dan apartemen paling sering kehilangan performa. Target awalnya mengarah pada latensi ekor yang lebih rendah dan paket hilang yang lebih sedikit, bukan throughput puncak yang lebih tinggi.",
+      "Pasar bergerak lebih cepat dari standarnya. Produsen chip seperti Qualcomm, Broadcom, dan MediaTek sudah mengumumkan silikon Wi-Fi 8, dan produsen router termasuk ASUS dan TP-Link meluncurkan produk generasi pertama mulai musim gugur ini, sementara standar IEEE-nya sendiri baru diperkirakan disahkan sekitar 2028. Perangkat awal dibangun dari spesifikasi draf, sehingga fitur dan interoperabilitas masih dapat berubah.",
+      "Bagi bisnis, pelajaran praktisnya: jaringan Wi-Fi yang baik semakin menjadi soal desain, bukan soal pembelian. Perencanaan kanal, penempatan access point, pengaturan roaming, dan backbone kabel yang solid menentukan hasil nyata jauh sebelum logo di kotak perangkat."
+    ],
+    "takeaways": [
+      "Kecepatan puncak tetap di level Wi-Fi 7; targetnya adalah konsistensi dan latensi.",
+      "Koordinasi antar-access point adalah teknik utamanya.",
+      "Pengesahan final diperkirakan sekitar 2028, sehingga produk awal berbasis draf.",
+      "Desain jaringan dan backhaul kabel tetap lebih penting daripada label generasi."
+    ]
+  }
+}

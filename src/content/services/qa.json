@@ -1,0 +1,95 @@
+{
+  "slug": "qa",
+  "group": "build",
+  "related": ["software", "website", "security"],
+  "en": {
+    "name": "Testing and QA",
+    "tagline": "Defects found in testing, not by your customers.",
+    "summary": "Manual and automated software testing: test planning, functional and regression testing, API and mobile testing, performance checks and release sign-off.",
+    "overview": [
+      "Every product ships with bugs; the question is who finds them first. We test your web, mobile and API products the way real users and real traffic will, so the surprises happen in a test environment where fixing them is cheap, not in production where they cost trust.",
+      "We combine careful manual testing, which is best at judging flows, usability and edge cases, with automation, which is best at repeating the same checks on every release without getting tired. The balance depends on how often you ship and how costly a failure would be.",
+      "You get findings you can act on: reproducible steps, evidence, severity and a clear view of what is covered and what is not. Testing becomes a visible part of your release process rather than a last-minute scramble."
+    ],
+    "audience": ["Startups shipping weekly", "Teams without dedicated testers", "Products handling payments or personal data", "Companies before a major launch or migration"],
+    "deliverables": [
+      { "title": "Test strategy and plan", "text": "What is tested, how deeply, on which devices and browsers, and what counts as ready to release." },
+      { "title": "Functional and regression testing", "text": "Structured test cases for new features, plus a regression pack so old behaviour is checked on every release." },
+      { "title": "Test automation", "text": "Automated UI and API checks wired into your pipeline, written to be readable and maintainable by your own team." },
+      { "title": "Mobile and cross-browser testing", "text": "Coverage across real devices, screen sizes and browsers, because a layout that works on one phone can break on another." },
+      { "title": "Performance and load checks", "text": "Realistic traffic simulation to find slow endpoints and the breaking point before customers do." },
+      { "title": "Defect reports and release sign-off", "text": "Clear bug reports with steps, evidence and severity, and a release summary stating known issues and risks." }
+    ],
+    "process": [
+      { "title": "Plan", "text": "Read the requirements, list what must work, and rank by risk." },
+      { "title": "Execute", "text": "Run manual and automated tests across devices, browsers and data cases." },
+      { "title": "Catch", "text": "Report each defect with steps and evidence, and pair with developers to fix it." },
+      { "title": "Regress", "text": "Re-run the full suite to confirm the fix broke nothing else." },
+      { "title": "Release", "text": "Sign off with a clear summary of coverage, known issues and remaining risk." }
+    ],
+    "engagement": [
+      { "title": "Pre-release test cycle", "text": "A focused testing round before a launch or major update, ending in a written release report." },
+      { "title": "Embedded QA", "text": "A tester working alongside your developers sprint by sprint, so quality is checked while features are built." },
+      { "title": "Automation setup", "text": "Build the automated suite and pipeline integration, then hand it over with training and documentation." }
+    ],
+    "useCases": [
+      "A web app about to launch that has only been tried by the developers who built it.",
+      "A mobile app whose reviews mention crashes on certain phones and operating system versions.",
+      "A checkout or booking flow where a small bug directly costs orders.",
+      "A team whose releases keep reintroducing old bugs because nothing re-checks them."
+    ],
+    "stack": ["Playwright", "Cypress", "Selenium", "Appium", "Postman", "k6", "JMeter", "Jest", "GitHub Actions", "Jira", "BrowserStack"],
+    "faq": [
+      { "q": "Do we need both manual and automated testing?", "a": "Usually a mix. Manual testing finds usability and unexpected problems; automation protects what already works. We recommend the balance based on your release pace and risk." },
+      { "q": "Can you test a product we did not build?", "a": "Yes. Fresh eyes are often an advantage. We need access to a test environment and whatever documentation exists, and we fill the gaps by exploring the product." },
+      { "q": "How do you report bugs?", "a": "In your tracker, or ours if you do not have one, with reproduction steps, expected versus actual behaviour, screenshots or recordings, and severity." },
+      { "q": "Does testing guarantee there are no bugs?", "a": "No testing can promise that. What we deliver is risk reduction and visibility: a clear picture of what was covered, what was found and what remains uncertain." },
+      { "q": "Do you also test security?", "a": "Basic security checks are part of good testing. For deeper work such as penetration testing, we pair QA with our cybersecurity service." }
+    ]
+  },
+  "id": {
+    "name": "Pengujian dan QA",
+    "tagline": "Cacat ditemukan saat pengujian, bukan oleh pelanggan.",
+    "summary": "Pengujian software manual dan otomatis: perencanaan tes, uji fungsional dan regresi, uji API dan mobile, pemeriksaan performa, serta persetujuan rilis.",
+    "overview": [
+      "Setiap produk dirilis dengan bug; pertanyaannya siapa yang menemukannya lebih dulu. Kami menguji produk web, mobile, dan API Anda seperti pengguna dan trafik sungguhan akan memakainya, sehingga kejutan terjadi di lingkungan uji tempat perbaikan murah, bukan di produksi tempat kepercayaan dipertaruhkan.",
+      "Kami menggabungkan pengujian manual yang teliti, yang terbaik untuk menilai alur, kemudahan penggunaan, dan kasus tepi, dengan otomasi yang terbaik untuk mengulang pemeriksaan yang sama di setiap rilis tanpa lelah. Keseimbangannya bergantung pada seberapa sering Anda merilis dan seberapa mahal sebuah kegagalan.",
+      "Anda mendapat temuan yang bisa ditindaklanjuti: langkah yang bisa direproduksi, bukti, tingkat keparahan, dan gambaran jelas tentang apa yang tercakup dan apa yang belum. Pengujian menjadi bagian terlihat dari proses rilis, bukan kejar-kejaran di menit terakhir."
+    ],
+    "audience": ["Startup yang merilis mingguan", "Tim tanpa penguji khusus", "Produk yang menangani pembayaran atau data pribadi", "Perusahaan menjelang peluncuran atau migrasi besar"],
+    "deliverables": [
+      { "title": "Strategi dan rencana pengujian", "text": "Apa yang diuji, seberapa dalam, di perangkat dan browser apa, dan apa arti siap dirilis." },
+      { "title": "Uji fungsional dan regresi", "text": "Test case terstruktur untuk fitur baru, plus paket regresi agar perilaku lama diperiksa di setiap rilis." },
+      { "title": "Otomasi pengujian", "text": "Pemeriksaan UI dan API otomatis yang terhubung ke pipeline Anda, ditulis agar mudah dibaca dan dirawat oleh tim Anda sendiri." },
+      { "title": "Uji mobile dan lintas browser", "text": "Cakupan di perangkat nyata, ukuran layar, dan browser, karena tata letak yang rapi di satu ponsel bisa rusak di ponsel lain." },
+      { "title": "Pemeriksaan performa dan beban", "text": "Simulasi trafik realistis untuk menemukan endpoint yang lambat dan titik jebol sebelum pelanggan menemukannya." },
+      { "title": "Laporan cacat dan persetujuan rilis", "text": "Laporan bug yang jelas dengan langkah, bukti, dan tingkat keparahan, serta ringkasan rilis yang menyebut masalah dan risiko yang diketahui." }
+    ],
+    "process": [
+      { "title": "Rencana", "text": "Baca kebutuhan, daftarkan apa yang harus berfungsi, dan urutkan berdasarkan risiko." },
+      { "title": "Eksekusi", "text": "Jalankan tes manual dan otomatis di berbagai perangkat, browser, dan kasus data." },
+      { "title": "Tangkap", "text": "Laporkan tiap cacat dengan langkah dan bukti, lalu bekerja bersama developer untuk memperbaikinya." },
+      { "title": "Regresi", "text": "Jalankan ulang seluruh rangkaian tes untuk memastikan perbaikan tidak merusak hal lain." },
+      { "title": "Rilis", "text": "Beri persetujuan dengan ringkasan jelas tentang cakupan, masalah yang diketahui, dan risiko tersisa." }
+    ],
+    "engagement": [
+      { "title": "Siklus uji pra-rilis", "text": "Putaran pengujian terfokus sebelum peluncuran atau pembaruan besar, diakhiri laporan rilis tertulis." },
+      { "title": "QA tertanam", "text": "Seorang penguji bekerja bersama developer Anda sprint demi sprint, sehingga kualitas diperiksa saat fitur dibangun." },
+      { "title": "Penyiapan otomasi", "text": "Membangun rangkaian tes otomatis dan integrasi pipeline, lalu menyerahkannya dengan pelatihan dan dokumentasi." }
+    ],
+    "useCases": [
+      "Aplikasi web yang akan diluncurkan tetapi baru dicoba oleh developer yang membuatnya.",
+      "Aplikasi mobile yang ulasannya menyebut crash di ponsel dan versi sistem operasi tertentu.",
+      "Alur checkout atau pemesanan di mana bug kecil langsung mengurangi pesanan.",
+      "Tim yang rilisnya terus memunculkan kembali bug lama karena tidak ada yang memeriksanya ulang."
+    ],
+    "stack": ["Playwright", "Cypress", "Selenium", "Appium", "Postman", "k6", "JMeter", "Jest", "GitHub Actions", "Jira", "BrowserStack"],
+    "faq": [
+      { "q": "Apakah kami perlu pengujian manual sekaligus otomatis?", "a": "Biasanya perpaduan. Pengujian manual menemukan masalah kemudahan penggunaan dan hal tak terduga; otomasi melindungi apa yang sudah berfungsi. Kami menyarankan keseimbangan berdasarkan kecepatan rilis dan risiko Anda." },
+      { "q": "Bisakah menguji produk yang bukan kami buat?", "a": "Bisa. Mata yang segar sering menjadi keuntungan. Kami butuh akses ke lingkungan uji dan dokumentasi yang ada, dan celahnya kami isi dengan menjelajahi produk." },
+      { "q": "Bagaimana bug dilaporkan?", "a": "Di tracker Anda, atau milik kami bila Anda belum punya, dengan langkah reproduksi, perilaku yang diharapkan versus aktual, tangkapan layar atau rekaman, dan tingkat keparahan." },
+      { "q": "Apakah pengujian menjamin tidak ada bug?", "a": "Tidak ada pengujian yang bisa menjanjikan itu. Yang kami berikan adalah pengurangan risiko dan visibilitas: gambaran jelas tentang apa yang tercakup, apa yang ditemukan, dan apa yang masih belum pasti." },
+      { "q": "Apakah Anda juga menguji keamanan?", "a": "Pemeriksaan keamanan dasar adalah bagian dari pengujian yang baik. Untuk pekerjaan lebih dalam seperti penetration testing, kami memadukan QA dengan layanan keamanan siber kami." }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "seq": 6,
+  "slug": "offline-card-payments-and-wero",
+  "date": "2026-10-13",
+  "readMin": 4,
+  "image": "/articles/finance.webp",
+  "imageAlt": {
+    "en": "Monochrome payment card with contactless waves linked to terminals by dashed lines",
+    "id": "Kartu pembayaran monokrom dengan gelombang contactless yang terhubung ke terminal lewat garis putus-putus"
+  },
+  "en": {
+    "topic": "Finance",
+    "title": "Payments that keep working when the network does not",
+    "dek": "Europe is building card and wallet payments that survive an outage. For any business that takes payments, resilience is becoming a feature of the system, not an afterthought.",
+    "body": [
+      "Mastercard has set new requirements for offline card payments in Europe. The issuing bank stores spending rules and limits on the card chip, so a terminal can approve an eligible purchase locally, up to 200 euros per transaction, and settle it once connectivity returns. Banks can set lower limits of their own.",
+      "The timeline is firm. Newly issued Mastercard cards in Europe are to support the feature from February 2027, and new or replacement terminals face matching requirements from May 2027. Denmark, Sweden, Estonia and Latvia already run offline payments. The push follows the April 2025 power outage in Spain and Portugal, which showed how quickly a few hours without a network can stop ordinary shops from taking money.",
+      "Offline mode has limits by design. The chip keeps a running total since its last bank connection and asks for an online check once a threshold is reached, and the terminal still needs local power to work at all. It is aimed at everyday essentials such as groceries, fuel and pharmacies, not at large purchases.",
+      "In parallel, the European Payments Initiative, the scheme behind the Wero wallet, has joined the nexo standards body, whose open specifications are based on ISO 20022. Wero reports about 60 million users, mostly for account-to-account payments, and plans an in-store rollout across markets in 2027 so that merchants can accept it through familiar terminal software. The proposed digital euro is also exploring an offline mode of its own, one that moves central bank money directly between devices.",
+      "The lesson for any business that takes payments is practical. Continuity now depends on terminal firmware and certification, a backup connection and backup power, and a clear process for reconciling transactions that were approved offline. Those are infrastructure decisions, and they are cheaper to make before the next outage than during it."
+    ],
+    "takeaways": [
+      "Offline card payments of up to 200 euros per transaction are coming to Europe, starting with cards in February 2027.",
+      "New and replacement terminals face matching requirements from May 2027.",
+      "Wero has about 60 million users and plans an in-store rollout in 2027.",
+      "Check terminals, backup connectivity and power now, and plan how offline sales are reconciled."
+    ]
+  },
+  "id": {
+    "topic": "Keuangan",
+    "title": "Pembayaran yang tetap jalan saat jaringan mati",
+    "dek": "Eropa sedang membangun pembayaran kartu dan dompet digital yang tahan gangguan. Bagi bisnis mana pun yang menerima pembayaran, ketahanan kini menjadi bagian dari sistem, bukan sekadar pelengkap.",
+    "body": [
+      "Mastercard menetapkan persyaratan baru untuk pembayaran kartu offline di Eropa. Bank penerbit menyimpan aturan dan batas belanja di chip kartu, sehingga terminal dapat menyetujui pembelian yang memenuhi syarat secara lokal, hingga 200 euro per transaksi, lalu menyelesaikannya saat koneksi pulih. Bank dapat menetapkan batas yang lebih rendah.",
+      "Jadwalnya tegas. Kartu Mastercard yang baru diterbitkan di Eropa harus mendukung fitur ini mulai Februari 2027, dan terminal baru atau pengganti menghadapi persyaratan serupa mulai Mei 2027. Denmark, Swedia, Estonia, dan Latvia sudah menjalankan pembayaran offline. Dorongan ini mengikuti pemadaman listrik April 2025 di Spanyol dan Portugal, yang menunjukkan betapa cepat beberapa jam tanpa jaringan dapat menghentikan toko biasa menerima uang.",
+      "Mode offline memang dibatasi secara desain. Chip mencatat total transaksi sejak koneksi terakhir ke bank dan meminta pengecekan online begitu mencapai ambang batas, dan terminal tetap membutuhkan listrik lokal agar bisa bekerja. Fitur ini ditujukan untuk kebutuhan sehari-hari seperti belanja bahan makanan, bahan bakar, dan apotek, bukan pembelian besar.",
+      "Secara paralel, European Payments Initiative, skema di balik dompet Wero, telah bergabung dengan badan standar nexo, yang spesifikasi terbukanya berbasis ISO 20022. Wero melaporkan sekitar 60 juta pengguna, sebagian besar untuk pembayaran antarrekening, dan berencana meluncurkan penggunaan di toko di berbagai pasar pada 2027 agar pedagang dapat menerimanya lewat perangkat lunak terminal yang sudah familier. Euro digital yang diusulkan juga menjajaki mode offline tersendiri, yang memindahkan uang bank sentral langsung antarperangkat.",
+      "Pelajaran praktisnya bagi bisnis mana pun yang menerima pembayaran: kesinambungan kini bergantung pada firmware dan sertifikasi terminal, koneksi dan daya cadangan, serta proses yang jelas untuk merekonsiliasi transaksi yang disetujui secara offline. Semua itu adalah keputusan infrastruktur, dan lebih murah diambil sebelum pemadaman berikutnya daripada saat terjadi."
+    ],
+    "takeaways": [
+      "Pembayaran kartu offline hingga 200 euro per transaksi akan hadir di Eropa, dimulai dari kartu pada Februari 2027.",
+      "Terminal baru dan pengganti menghadapi persyaratan serupa mulai Mei 2027.",
+      "Wero memiliki sekitar 60 juta pengguna dan berencana meluncur di toko pada 2027.",
+      "Periksa terminal, koneksi cadangan, dan daya sekarang, serta rencanakan rekonsiliasi penjualan offline."
+    ]
+  }
+}

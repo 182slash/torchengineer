@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="Placeholder: SCREENSHOT 1">
+<defs><pattern id="d" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#232327"/></pattern></defs>
+<rect width="1600" height="1000" fill="#0d0d0f"/><rect width="1600" height="1000" fill="url(#d)"/>
+<rect width="1600" height="56" fill="#151518"/><circle cx="30" cy="28" r="7" fill="#3a3a40"/><circle cx="54" cy="28" r="7" fill="#3a3a40"/><circle cx="78" cy="28" r="7" fill="#3a3a40"/>
+<rect x="400" y="14" width="800" height="28" rx="14" fill="#232327"/>
+<rect x="120" y="160" width="620" height="38" rx="6" fill="#2a2a2e"/><rect x="120" y="214" width="420" height="20" rx="5" fill="#222226"/><rect x="120" y="276" width="170" height="46" rx="23" fill="#e8e8ea"/><rect x="120" y="700" width="430" height="190" rx="12" fill="#18181b" stroke="#2a2a2e"/><rect x="590" y="700" width="430" height="190" rx="12" fill="#18181b" stroke="#2a2a2e"/><rect x="1060" y="700" width="430" height="190" rx="12" fill="#18181b" stroke="#2a2a2e"/><rect x="900" y="150" width="580" height="400" rx="14" fill="#18181b" stroke="#2a2a2e"/>
+<rect x="470.0" y="420.0" width="660" height="160" rx="16" fill="#0d0d0f" fill-opacity=".92" stroke="#5a5a62" stroke-dasharray="8 8"/>
+<text x="800.0" y="482.0" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="30" letter-spacing="6" fill="#f2f2f4">SCREENSHOT 1</text>
+<text x="800.0" y="528.0" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="22" fill="#9a9aa2">REPLACE WITH shot-1.png (1600 x 1000 px)</text>
+<text x="800.0" y="560.0" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="18" fill="#6e6e76">placeholder image</text>
+</svg>

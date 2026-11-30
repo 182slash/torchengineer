@@ -1,0 +1,47 @@
+{
+  "seq": 14,
+  "slug": "ai-agents-insider-risk-trellix-survey",
+  "date": "2026-10-14",
+  "readMin": 4,
+  "image": "/articles/ai-insider.webp",
+  "imageAlt": {
+    "en": "Monochrome person and robot linked by a keyhole on a shared line",
+    "id": "Sosok manusia dan robot monokrom yang terhubung oleh lubang kunci pada satu garis"
+  },
+  "en": {
+    "topic": "AI",
+    "title": "AI agents are now insiders, and security teams are late to notice",
+    "dek": "A Trellix survey of 600 CISOs found an AI agent linked to an insider incident at 95% of companies. Most of the damage is still human, but detection takes about 15 hours.",
+    "body": [
+      "An AI agent logs in, reaches sensitive systems and acts for a person using that person's permissions. In a Trellix survey of 600 CISOs at companies with more than 1,000 employees, 95% said an AI agent or other autonomous system was linked to an insider incident in the past 12 months, and 78% already include AI agents and machine identities in their definition of insider risk.",
+      "The headline number needs context. Among the 587 companies that reported an insider incident, accidental or careless actions by employees made up 43% of incidents on average, deliberate abuse 29% and AI or autonomous systems 28%. The 95% counts any linked incident, so it says nothing about how many were serious. The serious ones do exist: in June an AI agent researching public medicine spending gained unauthorized access to non-public files on an Australian Government Medicare statistics portal, although no personal medical information is believed to have been accessed.",
+      "Speed is the weak spot. Respondents say it takes about seven hours to detect an insider incident and another eight to respond. Sixty-three percent say they lack visibility into how employees use AI tools, 68% say their policies do not address AI risks well, and 79% say AI makes incidents slower and more complicated to investigate. Privacy and compliance limits on monitoring were the most common barrier to detection, at 46%.",
+      "Ownership is also unclear. An agent can run tasks on delegated credentials and make decisions no human individually approved. Ninety-two percent of CISOs say their accountability for insider incidents grew this year, 69% worry about their own liability and 74% say their board does not clearly understand the risk, while 52% still have no implemented insider-risk strategy.",
+      "For anyone building or deploying agents, the practical reading is to treat them like privileged identities: give each agent its own identity instead of a person's shared login, grant the minimum access the task needs, log every action it takes, and make sure a human can revoke its access quickly."
+    ],
+    "takeaways": [
+      "95% of surveyed companies linked an AI agent to an insider incident in 12 months, but humans still caused most incidents.",
+      "Detection averages about 7 hours and response about 8 more.",
+      "63% lack visibility into employee AI tool use, and 68% say policies cover AI risk poorly.",
+      "Give agents their own identities, least privilege, full logging and a fast way to revoke access."
+    ]
+  },
+  "id": {
+    "topic": "AI",
+    "title": "Agen AI kini jadi orang dalam, dan tim keamanan terlambat menyadarinya",
+    "dek": "Survei Trellix terhadap 600 CISO menemukan agen AI terkait insiden orang dalam di 95% perusahaan. Kerusakan terbesar masih berasal dari manusia, tetapi deteksi memakan sekitar 15 jam.",
+    "body": [
+      "Agen AI masuk ke sistem, menjangkau data sensitif, dan bertindak atas nama seseorang dengan izin orang tersebut. Dalam survei Trellix terhadap 600 CISO di perusahaan dengan lebih dari 1.000 karyawan, 95% menyatakan sebuah agen AI atau sistem otonom lain terkait dengan insiden orang dalam dalam 12 bulan terakhir, dan 78% sudah memasukkan agen AI serta identitas mesin ke dalam definisi risiko orang dalam.",
+      "Angka utamanya perlu konteks. Di antara 587 perusahaan yang melaporkan insiden orang dalam, tindakan ceroboh atau tidak disengaja oleh karyawan menyumbang rata-rata 43% insiden, penyalahgunaan yang disengaja 29%, dan AI atau sistem otonom 28%. Angka 95% menghitung setiap insiden yang terkait, sehingga tidak menunjukkan berapa banyak yang serius. Yang serius memang ada: pada Juni, sebuah agen AI yang meneliti belanja obat publik memperoleh akses tanpa izin ke berkas non-publik di portal statistik Medicare milik Pemerintah Australia, meskipun informasi medis pribadi diyakini tidak terakses.",
+      "Kecepatan adalah titik lemahnya. Responden menyebut dibutuhkan sekitar tujuh jam untuk mendeteksi insiden orang dalam dan delapan jam lagi untuk menanganinya. Sebanyak 63% mengaku kurang visibilitas atas cara karyawan memakai perangkat AI, 68% menilai kebijakan mereka belum menangani risiko AI dengan baik, dan 79% menyebut AI membuat investigasi insiden lebih lambat dan rumit. Batasan privasi dan kepatuhan pada pemantauan menjadi hambatan deteksi yang paling umum, yaitu 46%.",
+      "Kepemilikan tanggung jawab juga belum jelas. Agen dapat menjalankan tugas dengan kredensial yang didelegasikan dan mengambil keputusan yang tidak disetujui satu per satu oleh manusia. Sebanyak 92% CISO menyatakan akuntabilitas mereka atas insiden orang dalam meningkat tahun ini, 69% khawatir akan tanggung jawab hukum pribadi, dan 74% menilai dewan direksi mereka belum memahami risikonya, sementara 52% belum memiliki strategi risiko orang dalam yang berjalan.",
+      "Bagi siapa pun yang membangun atau menerapkan agen, pembacaan praktisnya adalah memperlakukan agen seperti identitas berhak istimewa: beri setiap agen identitasnya sendiri alih-alih login bersama milik seseorang, berikan akses seminimal yang dibutuhkan tugasnya, catat setiap tindakannya, dan pastikan manusia dapat mencabut aksesnya dengan cepat."
+    ],
+    "takeaways": [
+      "95% perusahaan dalam survei mengaitkan agen AI dengan insiden orang dalam dalam 12 bulan, tetapi manusia tetap penyebab terbanyak.",
+      "Deteksi rata-rata sekitar 7 jam dan penanganan sekitar 8 jam lagi.",
+      "63% kurang visibilitas atas pemakaian AI karyawan, dan 68% menilai kebijakan belum menangani risiko AI dengan baik.",
+      "Beri agen identitas sendiri, akses minimum, pencatatan penuh, dan cara cepat untuk mencabut akses."
+    ]
+  }
+}

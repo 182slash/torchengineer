@@ -1,0 +1,188 @@
+{
+  "seq": 5,
+  "slug": "ai-automation",
+  "name": "AI Automation",
+  "year": "2026",
+  "date": "2026-10-05",
+  "illustration": "ai-automation",
+  "en": {
+    "category": "AI Report Automation",
+    "summary": "An AI agent that reads user-uploaded reference documents, analyzes them, and drafts structured reports.",
+    "overview": [
+      "AI Automation is a platform where users upload reference documents and an AI agent turns them into analyzed, structured reports, replacing hours of manual reading and drafting.",
+      "The scope covers document intake, an agent-driven analysis workflow, report generation, and a review step so people stay in control of the final output."
+    ],
+    "concept": {
+      "vision": "Let people spend their time judging reports, not assembling them.",
+      "problems": [
+        "Large volumes of reference material to read and cross-check by hand",
+        "Reports that vary in structure and quality from author to author",
+        "Analysis that is hard to trace back to its source documents"
+      ],
+      "approach": "Ground every analysis in the documents the user provides, let the agent work through the material in clear stages, and present a draft that people can review, correct, and approve."
+    },
+    "structure": {
+      "caption": "Illustrative simulation with fictional data. Components and relationships only.",
+      "layers": [
+        {
+          "label": "Users",
+          "items": [
+            "Document uploaders",
+            "Reviewers & approvers"
+          ]
+        },
+        {
+          "label": "Interface",
+          "items": [
+            "Document upload",
+            "Staged workflow",
+            "Report review & export"
+          ]
+        },
+        {
+          "label": "Intelligence",
+          "items": [
+            "Document ingestion",
+            "AI agent: analysis & drafting",
+            "Reference grounding"
+          ]
+        },
+        {
+          "label": "Foundation",
+          "items": [
+            "Document store",
+            "Job processing",
+            "Access control"
+          ]
+        }
+      ],
+      "flow": [
+        {
+          "title": "Upload",
+          "text": "Users add the reference documents."
+        },
+        {
+          "title": "Ingest",
+          "text": "Files are parsed, split into chunks, and indexed."
+        },
+        {
+          "title": "Analyze",
+          "text": "The agent retrieves passages and cross-checks them in stages."
+        },
+        {
+          "title": "Draft",
+          "text": "Findings are written into a structured report with source citations."
+        },
+        {
+          "title": "Review & approve",
+          "text": "A reviewer checks, corrects, and approves before export."
+        }
+      ]
+    },
+    "approach": {
+      "intro": "Accuracy and accountability mattered more than raw automation.",
+      "principles": [
+        "Analysis grounded in the uploaded references",
+        "Work split into clear, inspectable stages",
+        "Human review before a report is finalized",
+        "Source traceability for statements in the output"
+      ],
+      "stack": [
+        "LLM Agents",
+        "Document Parsing",
+        "Retrieval",
+        "Web Application"
+      ]
+    }
+  },
+  "id": {
+    "category": "Otomasi Laporan Berbasis AI",
+    "summary": "Agen AI yang membaca dokumen referensi unggahan pengguna, menganalisisnya, dan menyusun laporan terstruktur.",
+    "overview": [
+      "AI Automation adalah platform tempat pengguna mengunggah dokumen referensi dan agen AI mengubahnya menjadi laporan terstruktur yang telah dianalisis, menggantikan berjam-jam membaca dan menyusun secara manual.",
+      "Cakupannya meliputi penerimaan dokumen, alur analisis yang digerakkan agen, pembuatan laporan, serta tahap peninjauan agar manusia tetap mengendalikan hasil akhir."
+    ],
+    "concept": {
+      "vision": "Membiarkan orang menggunakan waktunya untuk menilai laporan, bukan menyusunnya.",
+      "problems": [
+        "Materi referensi dalam jumlah besar yang harus dibaca dan dicek silang secara manual",
+        "Laporan yang strukturnya dan kualitasnya berbeda-beda antar penulis",
+        "Analisis yang sulit ditelusuri kembali ke dokumen sumbernya"
+      ],
+      "approach": "Mendasarkan setiap analisis pada dokumen yang diberikan pengguna, membiarkan agen mengerjakan materi dalam tahapan yang jelas, lalu menyajikan draf yang dapat ditinjau, dikoreksi, dan disetujui."
+    },
+    "structure": {
+      "caption": "Simulasi ilustratif dengan data fiktif. Hanya komponen dan relasi.",
+      "layers": [
+        {
+          "label": "Pengguna",
+          "items": [
+            "Pengunggah dokumen",
+            "Peninjau & pemberi persetujuan"
+          ]
+        },
+        {
+          "label": "Antarmuka",
+          "items": [
+            "Unggah dokumen",
+            "Alur kerja bertahap",
+            "Tinjauan & ekspor laporan"
+          ]
+        },
+        {
+          "label": "Kecerdasan",
+          "items": [
+            "Penerimaan dokumen",
+            "Agen AI: analisis & penyusunan",
+            "Pendasaran pada referensi"
+          ]
+        },
+        {
+          "label": "Fondasi",
+          "items": [
+            "Penyimpanan dokumen",
+            "Pemrosesan tugas",
+            "Kontrol akses"
+          ]
+        }
+      ],
+      "flow": [
+        {
+          "title": "Unggah",
+          "text": "Pengguna menambahkan dokumen referensi."
+        },
+        {
+          "title": "Serap",
+          "text": "Berkas diurai, dipecah menjadi potongan, dan diindeks."
+        },
+        {
+          "title": "Analisis",
+          "text": "Agen mengambil bagian relevan dan mencocokkannya secara bertahap."
+        },
+        {
+          "title": "Susun",
+          "text": "Temuan ditulis menjadi laporan terstruktur dengan kutipan sumber."
+        },
+        {
+          "title": "Tinjau & setujui",
+          "text": "Peninjau memeriksa, mengoreksi, dan menyetujui sebelum diekspor."
+        }
+      ]
+    },
+    "approach": {
+      "intro": "Akurasi dan akuntabilitas lebih penting daripada otomasi semata.",
+      "principles": [
+        "Analisis didasarkan pada referensi yang diunggah",
+        "Pekerjaan dibagi menjadi tahapan yang jelas dan dapat diperiksa",
+        "Peninjauan manusia sebelum laporan difinalkan",
+        "Keterlacakan sumber untuk pernyataan dalam hasil"
+      ],
+      "stack": [
+        "LLM Agents",
+        "Document Parsing",
+        "Retrieval",
+        "Aplikasi Web"
+      ]
+    }
+  }
+}

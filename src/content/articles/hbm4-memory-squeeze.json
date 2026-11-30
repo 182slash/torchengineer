@@ -1,0 +1,45 @@
+{
+  "seq": 2,
+  "slug": "hbm4-memory-squeeze",
+  "date": "2026-10-07",
+  "readMin": 4,
+  "image": "/articles/hardware.webp",
+  "imageAlt": {
+    "en": "Monochrome microchip on a circuit board",
+    "id": "Mikrocip monokrom di atas papan sirkuit"
+  },
+  "en": {
+    "topic": "Hardware",
+    "title": "HBM4 and the great memory squeeze",
+    "dek": "AI accelerators are soaking up the world’s advanced memory. The knock-on effect is higher prices for ordinary servers, PCs and phones.",
+    "body": [
+      "High-bandwidth memory is the stacked DRAM that sits next to AI processors, and its newest generation, HBM4, is now shipping in volume. Samsung, SK hynix and Micron are all positioned to supply Nvidia’s next-generation Rubin platform, ending a period where supply was concentrated in fewer hands.",
+      "HBM is far more complex to produce than conventional DRAM and consumes more wafer capacity per bit. As makers shift lines toward it, less capacity is left for the memory used in general-purpose hardware. Market researchers have reported steep memory price increases through 2026, and industry groups have warned that sectors such as automotive and industrial electronics are feeling the squeeze.",
+      "Alongside memory, leading-edge 2 nm chip production is ramping but remains constrained and expensive, mostly serving premium customers first. Packaging capacity is another bottleneck that decides how many AI accelerators actually ship.",
+      "If you are planning hardware purchases, assume tighter supply and firmer prices. Buy earlier for critical refreshes, right-size memory configurations instead of over-provisioning, and consider extending the life of well-maintained equipment where the workload allows."
+    ],
+    "takeaways": [
+      "HBM4 is entering volume production from several suppliers.",
+      "AI demand is pulling capacity away from standard DRAM, lifting prices.",
+      "Advanced nodes and packaging remain bottlenecks.",
+      "Plan procurement early and right-size configurations."
+    ]
+  },
+  "id": {
+    "topic": "Perangkat Keras",
+    "title": "HBM4 dan himpitan memori global",
+    "dek": "Akselerator AI menyerap memori canggih dunia. Dampak lanjutannya adalah harga yang lebih tinggi untuk server, PC, dan ponsel biasa.",
+    "body": [
+      "High-bandwidth memory adalah DRAM bertumpuk yang ditempatkan di samping prosesor AI, dan generasi terbarunya, HBM4, kini dikirim dalam volume. Samsung, SK hynix, dan Micron sama-sama diposisikan memasok platform Rubin generasi berikutnya dari Nvidia, mengakhiri masa ketika pasokan terkonsentrasi pada lebih sedikit pemain.",
+      "HBM jauh lebih rumit diproduksi dibanding DRAM biasa dan memakai lebih banyak kapasitas wafer per bit. Saat produsen memindahkan lini ke HBM, kapasitas untuk memori perangkat serbaguna menyusut. Lembaga riset pasar melaporkan kenaikan harga memori yang tajam sepanjang 2026, dan asosiasi industri memperingatkan sektor seperti otomotif dan elektronik industri ikut tertekan.",
+      "Selain memori, produksi chip 2 nm terkini terus meningkat tetapi masih terbatas dan mahal, terutama melayani pelanggan premium lebih dulu. Kapasitas packaging menjadi hambatan lain yang menentukan berapa banyak akselerator AI yang benar-benar terkirim.",
+      "Jika Anda merencanakan pembelian perangkat keras, asumsikan pasokan lebih ketat dan harga lebih teguh. Beli lebih awal untuk peremajaan kritis, sesuaikan konfigurasi memori secukupnya alih-alih berlebihan, dan pertimbangkan memperpanjang usia perangkat yang terawat jika beban kerja memungkinkan."
+    ],
+    "takeaways": [
+      "HBM4 memasuki produksi volume dari beberapa pemasok.",
+      "Permintaan AI menarik kapasitas dari DRAM standar dan menaikkan harga.",
+      "Node canggih dan packaging tetap menjadi hambatan.",
+      "Rencanakan pengadaan lebih awal dan sesuaikan konfigurasi."
+    ]
+  }
+}

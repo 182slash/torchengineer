@@ -1,0 +1,132 @@
+{
+  "published": true,
+  "featured": false,
+  "order": 6,
+  "slug": "support-automation",
+  "year": "2026",
+  "category": "ai",
+  "client": "[Client Name]",
+  "url": "",
+  "cover": "cover",
+  "screenshots": [
+    {
+      "file": "shot-1",
+      "en": "Chat assistant",
+      "id": "Asisten percakapan"
+    },
+    {
+      "file": "shot-2",
+      "en": "Workflow builder",
+      "id": "Penyusun alur kerja"
+    },
+    {
+      "file": "shot-3",
+      "en": "Conversation log",
+      "id": "Riwayat percakapan"
+    },
+    {
+      "file": "shot-4",
+      "en": "Analytics",
+      "id": "Analitik"
+    }
+  ],
+  "stack": [
+    "Python",
+    "LLM API",
+    "n8n",
+    "WhatsApp Business API",
+    "PostgreSQL"
+  ],
+  "en": {
+    "title": "AI Customer Support Assistant",
+    "tagline": "Answers common questions instantly and hands the rest to your team.",
+    "summary": "Placeholder case study: an AI assistant for customer support with WhatsApp integration and human handover.",
+    "industry": "Services",
+    "role": "Workflow design, AI integration",
+    "duration": "5 weeks",
+    "overview": [
+      "Replace this with the client story: how many messages a day, which questions repeat.",
+      "Add the scope: channels, knowledge sources, handover rules and reporting."
+    ],
+    "challenge": "Describe the problem: the team answers the same questions all day and replies are slow after hours.",
+    "solution": "Describe the solution: an assistant trained on the client's own documents, with clear handover to a person.",
+    "features": [
+      {
+        "title": "Instant answers",
+        "text": "Common questions answered in seconds, day and night."
+      },
+      {
+        "title": "Human handover",
+        "text": "Complex cases passed to staff with the full conversation."
+      },
+      {
+        "title": "Own knowledge",
+        "text": "Answers drawn from the client's own documents."
+      },
+      {
+        "title": "Reporting",
+        "text": "See top questions and resolution rates."
+      }
+    ],
+    "results": [
+      {
+        "value": "00%",
+        "label": "Questions answered automatically"
+      },
+      {
+        "value": "0 s",
+        "label": "Average first response"
+      },
+      {
+        "value": "00 h",
+        "label": "Staff time saved weekly"
+      }
+    ]
+  },
+  "id": {
+    "title": "Asisten AI untuk Layanan Pelanggan",
+    "tagline": "Menjawab pertanyaan umum seketika dan menyerahkan sisanya ke tim Anda.",
+    "summary": "Contoh studi kasus: asisten AI untuk layanan pelanggan dengan integrasi WhatsApp dan serah terima ke manusia.",
+    "industry": "Jasa",
+    "role": "Perancangan alur kerja, integrasi AI",
+    "duration": "5 minggu",
+    "overview": [
+      "Ganti dengan cerita klien: berapa pesan per hari, pertanyaan apa yang berulang.",
+      "Tambahkan cakupan: kanal, sumber pengetahuan, aturan serah terima, dan pelaporan."
+    ],
+    "challenge": "Jelaskan masalahnya: tim menjawab pertanyaan yang sama sepanjang hari dan balasan lambat di luar jam kerja.",
+    "solution": "Jelaskan solusinya: asisten yang dilatih dari dokumen klien sendiri, dengan serah terima jelas ke manusia.",
+    "features": [
+      {
+        "title": "Jawaban seketika",
+        "text": "Pertanyaan umum dijawab dalam hitungan detik, siang dan malam."
+      },
+      {
+        "title": "Serah terima ke manusia",
+        "text": "Kasus rumit diteruskan ke staf beserta seluruh percakapan."
+      },
+      {
+        "title": "Pengetahuan sendiri",
+        "text": "Jawaban diambil dari dokumen klien sendiri."
+      },
+      {
+        "title": "Pelaporan",
+        "text": "Lihat pertanyaan teratas dan tingkat penyelesaian."
+      }
+    ],
+    "results": [
+      {
+        "value": "00%",
+        "label": "Pertanyaan dijawab otomatis"
+      },
+      {
+        "value": "0 dtk",
+        "label": "Rata-rata respons pertama"
+      },
+      {
+        "value": "00 jam",
+        "label": "Waktu staf hemat per minggu"
+      }
+    ]
+  }
+}

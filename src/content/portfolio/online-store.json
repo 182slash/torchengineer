@@ -1,0 +1,132 @@
+{
+  "published": true,
+  "featured": true,
+  "order": 2,
+  "slug": "online-store",
+  "year": "2026",
+  "category": "ecommerce",
+  "client": "[Client Name]",
+  "url": "",
+  "cover": "cover",
+  "screenshots": [
+    {
+      "file": "shot-1",
+      "en": "Storefront",
+      "id": "Etalase toko"
+    },
+    {
+      "file": "shot-2",
+      "en": "Product page",
+      "id": "Halaman produk"
+    },
+    {
+      "file": "shot-3",
+      "en": "Checkout",
+      "id": "Checkout"
+    },
+    {
+      "file": "shot-4",
+      "en": "Admin orders",
+      "id": "Pesanan di admin"
+    }
+  ],
+  "stack": [
+    "Next.js",
+    "Node.js",
+    "PostgreSQL",
+    "Payment gateway",
+    "Courier API"
+  ],
+  "en": {
+    "title": "Online Store with Local Payments",
+    "tagline": "Orders, payments and shipping that just flow, from first click to delivery.",
+    "summary": "Placeholder case study: an online store with local payment methods, courier rates and an admin dashboard.",
+    "industry": "Retail",
+    "role": "Product design, full-stack development",
+    "duration": "10 weeks",
+    "overview": [
+      "Replace this with the client story: what they sell, how they sold before, and what they wanted online.",
+      "Add the scope: catalogue size, payment methods, couriers, admin features, and launch date."
+    ],
+    "challenge": "Describe the problem: manual order handling, payments confirmed by chat, shipping costs calculated by hand.",
+    "solution": "Describe the solution: automatic payment confirmation, live courier rates, stock sync and an order dashboard.",
+    "features": [
+      {
+        "title": "Local payments",
+        "text": "Bank transfer, e-wallet, QRIS and cards in one checkout."
+      },
+      {
+        "title": "Live shipping rates",
+        "text": "Courier prices calculated at checkout."
+      },
+      {
+        "title": "Stock sync",
+        "text": "Inventory updated on every order."
+      },
+      {
+        "title": "Order dashboard",
+        "text": "Orders, status and customers in one place."
+      }
+    ],
+    "results": [
+      {
+        "value": "00%",
+        "label": "Orders handled automatically"
+      },
+      {
+        "value": "0 min",
+        "label": "Average order processing"
+      },
+      {
+        "value": "000+",
+        "label": "Products listed"
+      }
+    ]
+  },
+  "id": {
+    "title": "Toko Online dengan Pembayaran Lokal",
+    "tagline": "Pesanan, pembayaran, dan pengiriman yang mengalir lancar, dari klik pertama sampai barang tiba.",
+    "summary": "Contoh studi kasus: toko online dengan metode pembayaran lokal, ongkos kirim kurir, dan dasbor admin.",
+    "industry": "Ritel",
+    "role": "Desain produk, pengembangan full-stack",
+    "duration": "10 minggu",
+    "overview": [
+      "Ganti dengan cerita klien: apa yang dijual, bagaimana sebelumnya berjualan, dan apa yang diinginkan secara online.",
+      "Tambahkan cakupan: jumlah katalog, metode pembayaran, kurir, fitur admin, dan tanggal peluncuran."
+    ],
+    "challenge": "Jelaskan masalahnya: pesanan diproses manual, pembayaran dikonfirmasi lewat chat, ongkos kirim dihitung manual.",
+    "solution": "Jelaskan solusinya: konfirmasi pembayaran otomatis, ongkos kirim langsung, sinkron stok, dan dasbor pesanan.",
+    "features": [
+      {
+        "title": "Pembayaran lokal",
+        "text": "Transfer bank, e-wallet, QRIS, dan kartu dalam satu checkout."
+      },
+      {
+        "title": "Ongkos kirim langsung",
+        "text": "Harga kurir dihitung saat checkout."
+      },
+      {
+        "title": "Sinkron stok",
+        "text": "Stok diperbarui di setiap pesanan."
+      },
+      {
+        "title": "Dasbor pesanan",
+        "text": "Pesanan, status, dan pelanggan di satu tempat."
+      }
+    ],
+    "results": [
+      {
+        "value": "00%",
+        "label": "Pesanan diproses otomatis"
+      },
+      {
+        "value": "0 mnt",
+        "label": "Rata-rata proses pesanan"
+      },
+      {
+        "value": "000+",
+        "label": "Produk terdaftar"
+      }
+    ]
+  }
+}

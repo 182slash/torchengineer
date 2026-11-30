@@ -1,0 +1,95 @@
+{
+  "slug": "ecommerce",
+  "group": "build",
+  "related": ["website", "seo", "data"],
+  "en": {
+    "name": "E-commerce",
+    "tagline": "Online stores where orders, payments and shipping just flow.",
+    "summary": "Online store design and build for Indonesian businesses: catalogue, checkout, local payments such as QRIS and e-wallets, courier shipping and marketplace sync.",
+    "overview": [
+      "A good online store feels simple to the customer because the hard parts are handled behind the scenes: stock that stays accurate, payments that confirm instantly, shipping rates that are correct, and orders that reach the warehouse without retyping. We build stores around that flow, not just around a nice homepage.",
+      "We design for how Indonesians actually buy: mobile first, with the payment options people trust, such as bank transfer, virtual accounts, e-wallets and QRIS, and the couriers they already use. Where you also sell on marketplaces, we look at keeping catalogue and stock in step so you stop overselling.",
+      "The store is yours. We build it on a platform or a custom stack that suits your catalogue and team, make the admin easy for non-technical staff, and connect it to the tools you use for accounting, inventory and customer messaging."
+    ],
+    "audience": ["Brands launching their first online store", "Shops outgrowing chat-based ordering", "Sellers juggling several marketplaces", "Wholesalers needing B2B ordering"],
+    "deliverables": [
+      { "title": "Storefront and product catalogue", "text": "Fast, mobile-first pages with variants, categories, search and filters, and product content that is easy to edit." },
+      { "title": "Checkout and local payments", "text": "A short checkout supporting the payment methods your customers use, through a licensed payment gateway, with automatic confirmation." },
+      { "title": "Shipping and fulfilment", "text": "Courier rate lookup, label and tracking handling, and clear order statuses so staff and customers see the same picture." },
+      { "title": "Inventory and marketplace sync", "text": "One stock count shared across channels where the platforms allow it, with alerts for low stock and failed syncs." },
+      { "title": "Admin and reporting", "text": "A back office for orders, refunds, promotions and customers, with sales reports you can export for your accountant." },
+      { "title": "Performance, SEO and tracking", "text": "Fast loading, product structured data and analytics set up correctly so you can see which channels actually sell." }
+    ],
+    "process": [
+      { "title": "Plan", "text": "Map products, customers, channels and the order flow before choosing any technology." },
+      { "title": "Build the store", "text": "Design the catalogue and pages, mobile first, around how people browse and decide." },
+      { "title": "Add to cart", "text": "Variants, stock checks and promotions that behave the same on every device." },
+      { "title": "Checkout", "text": "Connect payment methods and courier rates, and confirm each order automatically." },
+      { "title": "Fulfil", "text": "Send orders to the warehouse, track parcels and keep stock in sync across channels." }
+    ],
+    "engagement": [
+      { "title": "New store build", "text": "From planning to launch: design, development, payments, shipping and training for your team." },
+      { "title": "Improve an existing store", "text": "Fix a slow site, a leaky checkout or a messy catalogue, with measured changes rather than a full rebuild." },
+      { "title": "Care and growth plan", "text": "Updates, security patches, campaign support and monthly performance review after launch." }
+    ],
+    "useCases": [
+      "A fashion brand taking orders in chat that wants customers to check out, pay and track by themselves.",
+      "A food and beverage producer needing delivery by local couriers and pre-order batches.",
+      "A distributor offering wholesale price tiers and repeat ordering for registered business customers.",
+      "A seller on several marketplaces that wants its own store without maintaining separate stock sheets."
+    ],
+    "stack": ["WooCommerce", "Shopify", "Next.js", "Laravel", "Midtrans / Xendit", "QRIS", "Virtual account", "RajaOngkir", "PostgreSQL", "Google Analytics 4", "WhatsApp Business"],
+    "faq": [
+      { "q": "Which platform will you build on?", "a": "It depends on your catalogue size, budget and team. A hosted platform is quickest for many shops, while a custom build suits unusual pricing or integrations. We explain the trade-offs before you decide." },
+      { "q": "Can customers pay with QRIS, e-wallets and bank transfer?", "a": "Yes, through a licensed payment gateway that supports them. The exact methods available depend on the gateway and your merchant approval, which we help you apply for." },
+      { "q": "Can you sync stock with marketplaces?", "a": "Where the marketplace offers an official integration, yes. We confirm what each platform allows during planning, because capabilities and terms vary." },
+      { "q": "Who handles product photos and descriptions?", "a": "You supply them, or we can advise on structure and image sizes. We set up the catalogue so your own team can add and edit products easily." },
+      { "q": "Is the store secure for customer data?", "a": "We use HTTPS, keep card data with the payment gateway rather than on your server, restrict admin access and keep software patched." }
+    ]
+  },
+  "id": {
+    "name": "E-commerce",
+    "tagline": "Toko online dengan pesanan, pembayaran, dan pengiriman yang mengalir lancar.",
+    "summary": "Desain dan pembangunan toko online untuk bisnis Indonesia: katalog, checkout, pembayaran lokal seperti QRIS dan e-wallet, pengiriman kurir, dan sinkronisasi marketplace.",
+    "overview": [
+      "Toko online yang baik terasa sederhana bagi pelanggan karena bagian yang rumit ditangani di belakang layar: stok yang akurat, pembayaran yang langsung terkonfirmasi, ongkos kirim yang benar, dan pesanan yang sampai ke gudang tanpa diketik ulang. Kami membangun toko berdasarkan alur itu, bukan hanya tampilan beranda yang bagus.",
+      "Kami merancang sesuai cara orang Indonesia berbelanja: mengutamakan ponsel, dengan metode pembayaran yang dipercaya seperti transfer bank, virtual account, e-wallet, dan QRIS, serta kurir yang sudah biasa dipakai. Bila Anda juga berjualan di marketplace, kami meninjau cara menjaga katalog dan stok tetap selaras agar tidak terjadi penjualan melebihi stok.",
+      "Toko itu milik Anda. Kami membangunnya di platform atau stack khusus yang sesuai dengan katalog dan tim Anda, membuat admin mudah dipakai staf non-teknis, dan menghubungkannya ke alat yang Anda pakai untuk akuntansi, inventaris, dan pesan pelanggan."
+    ],
+    "audience": ["Merek yang meluncurkan toko online pertamanya", "Toko yang sudah melewati pemesanan lewat chat", "Penjual yang mengelola banyak marketplace", "Grosir yang butuh pemesanan B2B"],
+    "deliverables": [
+      { "title": "Etalase dan katalog produk", "text": "Halaman cepat yang mengutamakan ponsel dengan varian, kategori, pencarian, dan filter, serta konten produk yang mudah diedit." },
+      { "title": "Checkout dan pembayaran lokal", "text": "Checkout singkat yang mendukung metode pembayaran pelanggan Anda, lewat payment gateway berizin, dengan konfirmasi otomatis." },
+      { "title": "Pengiriman dan fulfilment", "text": "Cek ongkir kurir, pengelolaan label dan pelacakan, serta status pesanan yang jelas agar staf dan pelanggan melihat gambaran yang sama." },
+      { "title": "Inventaris dan sinkronisasi marketplace", "text": "Satu hitungan stok untuk semua kanal bila platform mengizinkan, dengan peringatan stok menipis dan sinkronisasi gagal." },
+      { "title": "Admin dan pelaporan", "text": "Back office untuk pesanan, refund, promosi, dan pelanggan, dengan laporan penjualan yang bisa diekspor untuk akuntan Anda." },
+      { "title": "Performa, SEO, dan pelacakan", "text": "Pemuatan cepat, structured data produk, dan analitik yang dipasang benar agar Anda tahu kanal mana yang benar-benar menjual." }
+    ],
+    "process": [
+      { "title": "Rencana", "text": "Petakan produk, pelanggan, kanal, dan alur pesanan sebelum memilih teknologi apa pun." },
+      { "title": "Bangun toko", "text": "Rancang katalog dan halaman, mengutamakan ponsel, sesuai cara orang menjelajah dan memutuskan." },
+      { "title": "Masuk keranjang", "text": "Varian, pengecekan stok, dan promosi yang berperilaku sama di setiap perangkat." },
+      { "title": "Checkout", "text": "Hubungkan metode pembayaran dan ongkir kurir, lalu konfirmasi tiap pesanan secara otomatis." },
+      { "title": "Penuhi pesanan", "text": "Kirim pesanan ke gudang, lacak paket, dan jaga stok tetap sinkron di semua kanal." }
+    ],
+    "engagement": [
+      { "title": "Bangun toko baru", "text": "Dari perencanaan hingga peluncuran: desain, pengembangan, pembayaran, pengiriman, dan pelatihan tim Anda." },
+      { "title": "Perbaiki toko yang ada", "text": "Perbaiki situs lambat, checkout yang bocor, atau katalog yang berantakan, dengan perubahan terukur, bukan bangun ulang total." },
+      { "title": "Paket perawatan dan pertumbuhan", "text": "Pembaruan, patch keamanan, dukungan kampanye, dan tinjauan performa bulanan setelah peluncuran." }
+    ],
+    "useCases": [
+      "Merek fesyen yang menerima pesanan lewat chat dan ingin pelanggan checkout, membayar, dan melacak sendiri.",
+      "Produsen makanan dan minuman yang butuh pengiriman via kurir lokal dan batch pre-order.",
+      "Distributor yang menawarkan tingkat harga grosir dan pemesanan berulang untuk pelanggan bisnis terdaftar.",
+      "Penjual di beberapa marketplace yang ingin punya toko sendiri tanpa mengelola lembar stok terpisah."
+    ],
+    "stack": ["WooCommerce", "Shopify", "Next.js", "Laravel", "Midtrans / Xendit", "QRIS", "Virtual account", "RajaOngkir", "PostgreSQL", "Google Analytics 4", "WhatsApp Business"],
+    "faq": [
+      { "q": "Platform apa yang akan dipakai?", "a": "Tergantung ukuran katalog, anggaran, dan tim Anda. Platform hosted paling cepat untuk banyak toko, sedangkan pembangunan khusus cocok untuk harga atau integrasi yang tidak biasa. Kami jelaskan untung ruginya sebelum Anda memutuskan." },
+      { "q": "Apakah pelanggan bisa bayar dengan QRIS, e-wallet, dan transfer bank?", "a": "Bisa, lewat payment gateway berizin yang mendukungnya. Metode yang tersedia bergantung pada gateway dan persetujuan merchant Anda, dan kami bantu proses pengajuannya." },
+      { "q": "Bisakah stok disinkronkan dengan marketplace?", "a": "Bila marketplace menyediakan integrasi resmi, bisa. Kami pastikan apa yang diizinkan tiap platform saat perencanaan, karena kemampuan dan ketentuannya berbeda-beda." },
+      { "q": "Siapa yang mengurus foto dan deskripsi produk?", "a": "Anda yang menyediakannya, atau kami bisa memberi saran tentang struktur dan ukuran gambar. Kami menyiapkan katalog agar tim Anda sendiri mudah menambah dan mengubah produk." },
+      { "q": "Apakah toko aman untuk data pelanggan?", "a": "Kami memakai HTTPS, data kartu dijaga di payment gateway dan bukan di server Anda, akses admin dibatasi, dan perangkat lunak dijaga tetap terbarui." }
+    ]
+  }
+}

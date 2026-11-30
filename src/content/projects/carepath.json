@@ -1,0 +1,176 @@
+{
+  "seq": 10,
+  "slug": "carepath",
+  "name": "CarePath",
+  "year": "2026",
+  "date": "2026-10-08",
+  "illustration": "carepath",
+  "en": {
+    "category": "Clinic Operations Platform",
+    "summary": "A clinic coordination concept for appointment scheduling, queue visibility, room availability, and administrative follow-up.",
+    "overview": [
+      "CarePath is an operations platform concept intended to reduce administrative friction between a clinic front desk and care teams.",
+      "It focuses on appointments, arrival and queue status, resource availability, worklists, and reminders. It coordinates administration only and does not diagnose conditions or recommend clinical treatment."
+    ],
+    "concept": {
+      "vision": "Help the right administrative information reach the right team at the right time.",
+      "problems": [
+        "Appointments, arrivals, and room calendars are hard to reconcile",
+        "Front-desk teams have limited visibility into the live queue",
+        "Follow-up tasks depend on manual reminders and hand-offs"
+      ],
+      "approach": "Validate appointment requests, check schedule and resource availability, update shared worklists, and queue follow-up reminders while leaving staff in control of schedule changes."
+    },
+    "structure": {
+      "caption": "Illustrative administrative workflow with simulated records. This concept does not make clinical decisions.",
+      "layers": [
+        {
+          "label": "Front desk",
+          "items": [
+            "Appointment requests",
+            "Arrival and queue status",
+            "Room and staff calendars"
+          ]
+        },
+        {
+          "label": "Coordination",
+          "items": [
+            "Slot availability",
+            "Capacity balancing",
+            "Follow-up scheduling"
+          ]
+        },
+        {
+          "label": "Care operations",
+          "items": [
+            "Patient timetable",
+            "Team worklists",
+            "Reminder queue"
+          ]
+        }
+      ],
+      "flow": [
+        {
+          "title": "Receive request",
+          "text": "A booking request or arrival update enters the administrative queue."
+        },
+        {
+          "title": "Check resources",
+          "text": "Available time slots, rooms, and team schedules are compared."
+        },
+        {
+          "title": "Coordinate",
+          "text": "The queue and shared worklists are updated for authorized staff."
+        },
+        {
+          "title": "Schedule follow-up",
+          "text": "Reminder and follow-up tasks are created from approved workflow rules."
+        },
+        {
+          "title": "Confirm with staff",
+          "text": "Clinic staff review exceptions and remain in control of changes."
+        }
+      ]
+    },
+    "approach": {
+      "intro": "The design prioritizes a clear administrative queue, controlled access, and practical staff overrides.",
+      "principles": [
+        "Separate administrative coordination from clinical decision-making",
+        "Restrict each view to role-appropriate information",
+        "Keep schedule changes attributable and reversible",
+        "Make reminder and queue states visible"
+      ],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Role-based Access",
+        "Notification API"
+      ]
+    }
+  },
+  "id": {
+    "category": "Platform Operasional Klinik",
+    "summary": "Konsep koordinasi klinik untuk penjadwalan janji, visibilitas antrean, ketersediaan ruang, dan tindak lanjut administratif.",
+    "overview": [
+      "CarePath adalah konsep platform operasional untuk mengurangi hambatan administratif antara meja depan klinik dan tim perawatan.",
+      "Fokusnya meliputi janji temu, status kedatangan dan antrean, ketersediaan sumber daya, daftar kerja, dan pengingat. Sistem hanya mengoordinasikan administrasi dan tidak mendiagnosis kondisi atau menyarankan perawatan klinis."
+    ],
+    "concept": {
+      "vision": "Membantu informasi administratif yang tepat sampai ke tim yang tepat pada waktu yang tepat.",
+      "problems": [
+        "Janji temu, kedatangan, dan kalender ruang sulit diselaraskan",
+        "Tim front desk kurang melihat kondisi antrean secara langsung",
+        "Tugas tindak lanjut bergantung pada pengingat dan serah terima manual"
+      ],
+      "approach": "Validasi permintaan janji, periksa ketersediaan jadwal dan sumber daya, perbarui daftar kerja bersama, dan antrekan pengingat tindak lanjut sambil mempertahankan kendali staf atas perubahan jadwal."
+    },
+    "structure": {
+      "caption": "Alur administratif ilustratif dengan data simulasi. Konsep ini tidak mengambil keputusan klinis.",
+      "layers": [
+        {
+          "label": "Front desk",
+          "items": [
+            "Permintaan janji",
+            "Status kedatangan dan antrean",
+            "Kalender ruang dan staf"
+          ]
+        },
+        {
+          "label": "Koordinasi",
+          "items": [
+            "Ketersediaan slot",
+            "Penyeimbangan kapasitas",
+            "Penjadwalan tindak lanjut"
+          ]
+        },
+        {
+          "label": "Operasional klinik",
+          "items": [
+            "Jadwal pasien",
+            "Daftar kerja tim",
+            "Antrean pengingat"
+          ]
+        }
+      ],
+      "flow": [
+        {
+          "title": "Terima permintaan",
+          "text": "Permintaan booking atau pembaruan kedatangan masuk ke antrean administratif."
+        },
+        {
+          "title": "Periksa sumber daya",
+          "text": "Slot waktu, ruang, dan jadwal tim yang tersedia dibandingkan."
+        },
+        {
+          "title": "Koordinasikan",
+          "text": "Antrean dan daftar kerja bersama diperbarui untuk staf berwenang."
+        },
+        {
+          "title": "Jadwalkan tindak lanjut",
+          "text": "Tugas pengingat dibuat berdasarkan aturan alur yang disetujui."
+        },
+        {
+          "title": "Konfirmasi dengan staf",
+          "text": "Staf klinik meninjau pengecualian dan tetap memegang kendali perubahan."
+        }
+      ]
+    },
+    "approach": {
+      "intro": "Desain mengutamakan antrean administratif yang jelas, akses terkontrol, dan opsi perubahan oleh staf.",
+      "principles": [
+        "Pisahkan koordinasi administratif dari keputusan klinis",
+        "Batasi tiap tampilan sesuai informasi yang diperlukan peran",
+        "Pastikan perubahan jadwal dapat ditelusuri dan dibatalkan",
+        "Tampilkan status pengingat dan antrean dengan jelas"
+      ],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Akses Berbasis Peran",
+        "API Notifikasi"
+      ]
+    }
+  }
+}

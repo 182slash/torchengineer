@@ -1,0 +1,176 @@
+{
+  "seq": 11,
+  "slug": "gridsense",
+  "name": "GridSense",
+  "year": "2026",
+  "date": "2026-10-07",
+  "illustration": "gridsense",
+  "en": {
+    "category": "Building Energy Intelligence",
+    "summary": "An energy-monitoring concept that turns meter and building telemetry into demand insights and reviewable efficiency recommendations.",
+    "overview": [
+      "GridSense is a building energy intelligence concept for facilities teams that need one view of consumption patterns, peak demand, and opportunities to adjust operating schedules.",
+      "The system normalizes meter readings and sensor context, compares usage against a baseline, and prepares recommendations for staff review rather than directly controlling safety-critical equipment."
+    ],
+    "concept": {
+      "vision": "Make energy use understandable enough for teams to choose better operating windows.",
+      "problems": [
+        "Consumption data is scattered across meters and building systems",
+        "Peak demand is noticed after a costly period has passed",
+        "Efficiency ideas are hard to compare against a consistent baseline"
+      ],
+      "approach": "Validate telemetry, calculate baseline and peak windows, compare possible schedule adjustments, and show projected impacts with the assumptions behind each recommendation."
+    },
+    "structure": {
+      "caption": "Illustrative mechanism with simulated building readings. Recommendations require human review before operational changes.",
+      "layers": [
+        {
+          "label": "Telemetry",
+          "items": [
+            "Smart meters",
+            "Building sensors",
+            "Tariff calendar"
+          ]
+        },
+        {
+          "label": "Analysis",
+          "items": [
+            "Usage normalization",
+            "Peak-demand detection",
+            "Scenario comparison"
+          ]
+        },
+        {
+          "label": "Operations",
+          "items": [
+            "Energy dashboard",
+            "Peak-load warnings",
+            "Savings tracker"
+          ]
+        }
+      ],
+      "flow": [
+        {
+          "title": "Collect readings",
+          "text": "Meter samples and related building signals enter the data pipeline."
+        },
+        {
+          "title": "Normalize",
+          "text": "Readings are aligned by time window and gaps are flagged."
+        },
+        {
+          "title": "Analyze demand",
+          "text": "The system compares consumption with baselines and peak windows."
+        },
+        {
+          "title": "Compare options",
+          "text": "Potential schedule shifts are evaluated with assumptions made visible."
+        },
+        {
+          "title": "Review recommendations",
+          "text": "Facilities staff decide whether a suggested change should be applied."
+        }
+      ]
+    },
+    "approach": {
+      "intro": "Decision support and explainable assumptions come first; equipment control stays with authorized building systems.",
+      "principles": [
+        "Show data gaps and sensor freshness",
+        "Separate observed use from projected savings",
+        "Explain each recommended schedule change",
+        "Require authorized review before changes to operations"
+      ],
+      "stack": [
+        "TypeScript",
+        "Time-series Data",
+        "PostgreSQL",
+        "Telemetry API",
+        "Analytics Dashboard"
+      ]
+    }
+  },
+  "id": {
+    "category": "Intelijen Energi Bangunan",
+    "summary": "Konsep pemantauan energi yang mengubah data meter dan telemetri bangunan menjadi wawasan kebutuhan daya serta rekomendasi efisiensi untuk ditinjau.",
+    "overview": [
+      "GridSense adalah konsep intelijen energi bangunan bagi tim fasilitas yang membutuhkan satu tampilan pola konsumsi, beban puncak, dan peluang penyesuaian jadwal operasional.",
+      "Sistem menormalisasi pembacaan meter dan konteks sensor, membandingkan penggunaan dengan baseline, lalu menyiapkan rekomendasi untuk ditinjau staf alih-alih langsung mengendalikan peralatan yang kritis terhadap keselamatan."
+    ],
+    "concept": {
+      "vision": "Membuat penggunaan energi cukup mudah dipahami agar tim dapat memilih waktu operasional yang lebih baik.",
+      "problems": [
+        "Data konsumsi tersebar di meter dan sistem bangunan",
+        "Beban puncak baru disadari setelah periode mahal berlalu",
+        "Ide efisiensi sulit dibandingkan dengan baseline yang konsisten"
+      ],
+      "approach": "Validasi telemetri, hitung baseline dan rentang puncak, bandingkan kemungkinan penyesuaian jadwal, lalu tampilkan dampak perkiraan beserta asumsi di balik setiap rekomendasi."
+    },
+    "structure": {
+      "caption": "Mekanisme ilustratif dengan pembacaan bangunan simulasi. Rekomendasi harus ditinjau manusia sebelum perubahan operasional.",
+      "layers": [
+        {
+          "label": "Telemetri",
+          "items": [
+            "Meter pintar",
+            "Sensor bangunan",
+            "Kalender tarif"
+          ]
+        },
+        {
+          "label": "Analisis",
+          "items": [
+            "Normalisasi penggunaan",
+            "Deteksi beban puncak",
+            "Perbandingan skenario"
+          ]
+        },
+        {
+          "label": "Operasional",
+          "items": [
+            "Dasbor energi",
+            "Peringatan beban puncak",
+            "Pelacak penghematan"
+          ]
+        }
+      ],
+      "flow": [
+        {
+          "title": "Kumpulkan data",
+          "text": "Sampel meter dan sinyal bangunan terkait masuk ke alur data."
+        },
+        {
+          "title": "Normalisasi",
+          "text": "Pembacaan diselaraskan menurut rentang waktu dan celah data ditandai."
+        },
+        {
+          "title": "Analisis kebutuhan",
+          "text": "Sistem membandingkan konsumsi dengan baseline dan periode beban puncak."
+        },
+        {
+          "title": "Bandingkan opsi",
+          "text": "Pergeseran jadwal potensial dievaluasi dengan asumsi yang ditampilkan."
+        },
+        {
+          "title": "Tinjau rekomendasi",
+          "text": "Staf fasilitas memutuskan apakah saran perubahan perlu diterapkan."
+        }
+      ]
+    },
+    "approach": {
+      "intro": "Dukungan keputusan dan asumsi yang dapat dijelaskan menjadi prioritas; kendali peralatan tetap berada pada sistem bangunan berwenang.",
+      "principles": [
+        "Tampilkan celah data dan kesegaran sensor",
+        "Pisahkan penggunaan terukur dari penghematan proyeksi",
+        "Jelaskan setiap saran perubahan jadwal",
+        "Wajibkan tinjauan berwenang sebelum perubahan operasional"
+      ],
+      "stack": [
+        "TypeScript",
+        "Data Deret Waktu",
+        "PostgreSQL",
+        "API Telemetri",
+        "Dasbor Analitik"
+      ]
+    }
+  }
+}

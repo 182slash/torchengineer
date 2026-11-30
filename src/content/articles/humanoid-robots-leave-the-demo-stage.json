@@ -1,0 +1,47 @@
+{
+  "seq": 5,
+  "slug": "humanoid-robots-leave-the-demo-stage",
+  "date": "2026-10-14",
+  "readMin": 5,
+  "image": "/articles/robotics.webp",
+  "imageAlt": {
+    "en": "Monochrome line drawing of a humanoid robot standing on a perspective floor grid",
+    "id": "Gambar garis monokrom robot humanoid berdiri di atas grid lantai perspektif"
+  },
+  "en": {
+    "topic": "Robotics",
+    "title": "Humanoid robots leave the demo stage, with conditions",
+    "dek": "South Korea has cleared 20 humanoids to work on live factory floors. The interesting part is not the robots, it is the safety rules and the economics around them.",
+    "body": [
+      "On 13 October, a South Korean regulatory sandbox committee approved a demonstration exemption for Robros, a maker of bipedal humanoid robots. It allows 20 AI-powered humanoids to work in real production settings: cleaning semiconductor packaging components at Nepes, placing car body parts at Sungwoo Hitech, stacking scaffolding pieces in a ship hull at HD Hyundai Samho, and moving refrigerated packaging for Delivery Lab.",
+      "The regulatory detail matters most. Existing rules treated industrial robots as fixed equipment and required fences or other barriers between robots and people. The exemption lets humanoids work in shared space on condition of risk assessments and safety measures, and the data collected is meant to feed future safety standards. Korea says it wants to find and remove bottlenecks proactively rather than review each company one by one.",
+      "The evidence so far comes from pilots. BMW ran a Figure 02 humanoid at its Spartanburg plant in the United States for about ten months. It logged roughly 1,250 operating hours, moved more than 90,000 sheet-metal parts for welding, and supported production of over 30,000 vehicles. BMW has since started a further pilot in Leipzig, Germany. Those numbers show useful work in a narrow task, not a general-purpose worker.",
+      "The economics are still open. Analysts illustrate it with a hypothetical 80,000 pound robot: over five years at 2,000 productive hours a year, that is about 8 pounds per productive hour before maintenance, energy, software, financing and integration, and double that at 1,000 hours a year. Utilisation, in other words, decides whether the maths works.",
+      "Standards are catching up. The ISO 10218 robot safety standards were updated in 2025, but neither part is a complete framework for mobile humanoids, and the EU Machinery Regulation generally applies from 20 January 2027. For businesses, the realistic path is a narrow, repetitive task in a controlled area, with the network, safety systems and factory software integrated first."
+    ],
+    "takeaways": [
+      "Korea approved 20 humanoids for live factory work under a conditional, supervised exemption.",
+      "The exemption is also a data-gathering exercise for future safety standards.",
+      "Pilots show value in narrow tasks; utilisation decides the economics.",
+      "Integration, safety and support often matter more than the robot itself."
+    ]
+  },
+  "id": {
+    "topic": "Robotika",
+    "title": "Robot humanoid keluar dari panggung demo, dengan syarat",
+    "dek": "Korea Selatan telah mengizinkan 20 robot humanoid bekerja di lantai pabrik sungguhan. Yang menarik bukan robotnya, melainkan aturan keselamatan dan ekonomi di sekitarnya.",
+    "body": [
+      "Pada 13 Oktober, sebuah komite regulatory sandbox Korea Selatan menyetujui pengecualian demonstrasi bagi Robros, produsen robot humanoid berkaki dua. Pengecualian ini mengizinkan 20 humanoid bertenaga AI bekerja di lingkungan produksi nyata: membersihkan komponen kemasan semikonduktor di Nepes, menempatkan komponen bodi mobil di Sungwoo Hitech, menumpuk perancah di lambung kapal di HD Hyundai Samho, dan memindahkan kemasan berpendingin untuk Delivery Lab.",
+      "Detail regulasinya yang paling penting. Aturan yang ada memperlakukan robot industri sebagai peralatan tetap dan mensyaratkan pagar atau penghalang lain antara robot dan manusia. Pengecualian ini membolehkan humanoid bekerja di ruang bersama dengan syarat penilaian risiko dan langkah keselamatan, dan data yang terkumpul dimaksudkan untuk menjadi masukan bagi standar keselamatan di masa depan. Korea menyatakan ingin menemukan dan menghapus hambatan secara proaktif, bukan meninjau perusahaan satu per satu.",
+      "Bukti sejauh ini berasal dari uji coba. BMW menjalankan satu robot humanoid Figure 02 di pabrik Spartanburg, Amerika Serikat, selama sekitar sepuluh bulan. Robot itu mencatat sekitar 1.250 jam operasi, memindahkan lebih dari 90.000 komponen pelat logam untuk pengelasan, dan mendukung produksi lebih dari 30.000 kendaraan. BMW kemudian memulai uji coba lanjutan di Leipzig, Jerman. Angka-angka itu menunjukkan kerja yang berguna pada tugas sempit, bukan pekerja serba bisa.",
+      "Ekonominya masih terbuka. Analis mengilustrasikannya dengan robot hipotetis seharga 80.000 pound: selama lima tahun pada 2.000 jam produktif per tahun, biayanya sekitar 8 pound per jam produktif sebelum perawatan, energi, perangkat lunak, pembiayaan, dan integrasi, dan dua kali lipat pada 1.000 jam per tahun. Dengan kata lain, tingkat pemakaian menentukan apakah hitungannya masuk akal.",
+      "Standar sedang mengejar. Standar keselamatan robot ISO 10218 diperbarui pada 2025, tetapi kedua bagiannya bukan kerangka lengkap untuk humanoid bergerak, dan Peraturan Mesin Uni Eropa umumnya berlaku mulai 20 Januari 2027. Bagi bisnis, jalur yang realistis adalah tugas sempit dan berulang di area terkendali, dengan jaringan, sistem keselamatan, dan perangkat lunak pabrik diintegrasikan lebih dulu."
+    ],
+    "takeaways": [
+      "Korea menyetujui 20 humanoid untuk kerja pabrik nyata lewat pengecualian bersyarat dan diawasi.",
+      "Pengecualian ini juga menjadi pengumpulan data untuk standar keselamatan mendatang.",
+      "Uji coba menunjukkan nilai pada tugas sempit; tingkat pemakaian menentukan ekonominya.",
+      "Integrasi, keselamatan, dan dukungan sering lebih penting daripada robotnya."
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "slug": "seo",
+  "group": "grow",
+  "related": ["website", "data", "ecommerce"],
+  "en": {
+    "name": "SEO",
+    "tagline": "Be found by the right people, then measure what works.",
+    "summary": "Search engine optimisation done honestly: technical audit, keyword and intent research, on-page and content work, local search and Google Business Profile, and clear measurement.",
+    "overview": [
+      "Search optimisation is not a trick to rank for everything. It is the work of making sure the people already looking for what you offer can find you, understand you and trust you. We combine technical fixes, content that answers real questions, and local presence, then measure what actually brings enquiries rather than what merely looks busy.",
+      "We work only with methods search engines publish and endorse. No bought links, no hidden text, no doorway pages. No one can honestly promise a ranking, so we promise something we can control: a site that is fast, crawlable and clear, a plan built from real search behaviour, and reporting you can read without a glossary.",
+      "SEO also compounds. Each fixed page, each useful article and each earned mention keeps working long after the work is done, which is why we focus on foundations first and chase quick wins second."
+    ],
+    "audience": ["Local and service businesses", "Online stores", "Companies with an existing website", "Teams launching a new site"],
+    "deliverables": [
+      { "title": "Technical audit", "text": "Crawlability, indexing, site speed, mobile usability, structured data and broken links, ranked by impact so the biggest fixes come first." },
+      { "title": "Keyword and intent research", "text": "The phrases your customers really use, grouped by what they want to do, and mapped to the page that should answer each one." },
+      { "title": "On-page optimisation", "text": "Titles, descriptions, headings, internal links and page structure rewritten so each page is clear to people and to search engines." },
+      { "title": "Content plan and briefs", "text": "A realistic publishing plan with briefs for useful pages and articles, written around questions your customers ask." },
+      { "title": "Local search setup", "text": "Google Business Profile, consistent business details across directories and review handling, for businesses that serve a place." },
+      { "title": "Measurement and reporting", "text": "Search Console and analytics set up properly, with a plain-language report on visits, enquiries and what to do next." }
+    ],
+    "process": [
+      { "title": "Audit", "text": "Crawl the site, find what blocks search engines, and rank the fixes by impact." },
+      { "title": "Research", "text": "Group real search phrases by intent and map each to a page." },
+      { "title": "Optimise", "text": "Rewrite titles, snippets and structure so each page is clear and fast." },
+      { "title": "Earn trust", "text": "Publish useful content, strengthen local presence and earn genuine mentions." },
+      { "title": "Measure", "text": "Track visits and enquiries, learn what works and adjust the plan." }
+    ],
+    "engagement": [
+      { "title": "One-off audit", "text": "A written audit with a prioritised fix list that your own team or developer can act on." },
+      { "title": "Fix and launch", "text": "We implement the technical and on-page work, ideal alongside a new or rebuilt website." },
+      { "title": "Ongoing programme", "text": "Monthly content, local upkeep and reporting, reviewed regularly against your business goals." }
+    ],
+    "useCases": [
+      "A clinic or workshop that wants to appear in local searches and Maps for the services it actually offers.",
+      "An online store with many product pages where duplicate content and slow pages hold back organic traffic.",
+      "A company that rebuilt its website and lost traffic because old addresses were not redirected correctly.",
+      "A B2B firm whose expertise is strong but whose website answers none of the questions buyers search for."
+    ],
+    "stack": ["Google Search Console", "Google Analytics 4", "Google Business Profile", "Lighthouse / Core Web Vitals", "Screaming Frog", "Schema.org markup", "XML sitemaps", "Looker Studio", "Ahrefs / Semrush", "Redirect mapping"],
+    "faq": [
+      { "q": "Can you guarantee first-page rankings?", "a": "No, and be wary of anyone who does. Rankings depend on competition, your site and search engine changes. We commit to the work we control and to transparent reporting on the results." },
+      { "q": "How long until we see results?", "a": "Technical fixes can show effects within weeks, while content and authority usually take months to build. We set expectations from your audit and your competition, not from a fixed promise." },
+      { "q": "Do you use paid links or other shortcuts?", "a": "No. We use only methods that follow search engine guidelines, because shortcuts can bring penalties that are expensive to undo." },
+      { "q": "Do you handle our Google Business Profile?", "a": "Yes. We set up and optimise the profile, keep business details consistent and help you respond to reviews, which matters for any business serving a local area." },
+      { "q": "How will we know it is working?", "a": "We agree what success means first, such as enquiries, calls or orders, and then report on those numbers rather than only on rankings or raw traffic." }
+    ]
+  },
+  "id": {
+    "name": "SEO",
+    "tagline": "Ditemukan orang yang tepat, lalu ukur apa yang berhasil.",
+    "summary": "SEO yang dikerjakan dengan jujur: audit teknis, riset kata kunci dan maksud pencarian, optimasi halaman dan konten, pencarian lokal dan Google Business Profile, serta pengukuran yang jelas.",
+    "overview": [
+      "Optimasi pencarian bukan trik agar tampil untuk semua kata kunci. Ini adalah pekerjaan memastikan orang yang memang sedang mencari apa yang Anda tawarkan bisa menemukan, memahami, dan memercayai Anda. Kami menggabungkan perbaikan teknis, konten yang menjawab pertanyaan nyata, dan kehadiran lokal, lalu mengukur apa yang benar-benar mendatangkan permintaan, bukan sekadar yang tampak ramai.",
+      "Kami hanya memakai metode yang dipublikasikan dan didukung mesin pencari. Tanpa beli tautan, tanpa teks tersembunyi, tanpa halaman pintu masuk. Tidak ada yang bisa jujur menjanjikan peringkat, jadi kami menjanjikan yang bisa kami kendalikan: situs yang cepat, mudah dirayapi, dan jelas, rencana yang dibangun dari perilaku pencarian nyata, dan laporan yang bisa dibaca tanpa glosarium.",
+      "SEO juga bersifat akumulatif. Setiap halaman yang diperbaiki, artikel yang berguna, dan sebutan yang diperoleh secara wajar terus bekerja lama setelah pekerjaannya selesai, karena itu kami mengutamakan fondasi dulu dan mengejar kemenangan cepat belakangan."
+    ],
+    "audience": ["Bisnis lokal dan jasa", "Toko online", "Perusahaan dengan website yang sudah ada", "Tim yang meluncurkan situs baru"],
+    "deliverables": [
+      { "title": "Audit teknis", "text": "Kemampuan dirayapi, pengindeksan, kecepatan situs, kegunaan di ponsel, data terstruktur, dan tautan rusak, diurutkan menurut dampak agar perbaikan terbesar dikerjakan lebih dulu." },
+      { "title": "Riset kata kunci dan maksud pencarian", "text": "Frasa yang benar-benar dipakai pelanggan, dikelompokkan menurut tujuannya, dan dipetakan ke halaman yang seharusnya menjawabnya." },
+      { "title": "Optimasi halaman", "text": "Judul, deskripsi, heading, tautan internal, dan struktur halaman ditulis ulang agar jelas bagi manusia dan mesin pencari." },
+      { "title": "Rencana konten dan brief", "text": "Rencana publikasi yang realistis dengan brief untuk halaman dan artikel berguna, ditulis berdasarkan pertanyaan yang diajukan pelanggan." },
+      { "title": "Penyiapan pencarian lokal", "text": "Google Business Profile, data bisnis yang konsisten di berbagai direktori, dan pengelolaan ulasan, untuk bisnis yang melayani suatu wilayah." },
+      { "title": "Pengukuran dan pelaporan", "text": "Search Console dan analitik yang disiapkan dengan benar, dengan laporan berbahasa sederhana tentang kunjungan, permintaan, dan langkah berikutnya." }
+    ],
+    "process": [
+      { "title": "Audit", "text": "Rayapi situs, temukan penghambat mesin pencari, dan urutkan perbaikan menurut dampak." },
+      { "title": "Riset", "text": "Kelompokkan frasa pencarian nyata menurut maksudnya dan petakan ke tiap halaman." },
+      { "title": "Optimasi", "text": "Tulis ulang judul, cuplikan, dan struktur agar tiap halaman jelas dan cepat." },
+      { "title": "Bangun kepercayaan", "text": "Terbitkan konten berguna, perkuat kehadiran lokal, dan peroleh sebutan yang wajar." },
+      { "title": "Ukur", "text": "Pantau kunjungan dan permintaan, pelajari yang berhasil, lalu sesuaikan rencana." }
+    ],
+    "engagement": [
+      { "title": "Audit sekali jalan", "text": "Audit tertulis dengan daftar perbaikan berprioritas yang bisa dikerjakan tim atau developer Anda sendiri." },
+      { "title": "Perbaiki dan luncurkan", "text": "Kami mengerjakan pekerjaan teknis dan optimasi halaman, cocok bersamaan dengan website baru atau yang dibangun ulang." },
+      { "title": "Program berkelanjutan", "text": "Konten bulanan, perawatan lokal, dan pelaporan, ditinjau berkala terhadap tujuan bisnis Anda." }
+    ],
+    "useCases": [
+      "Klinik atau bengkel yang ingin muncul di pencarian lokal dan Maps untuk layanan yang benar-benar ditawarkan.",
+      "Toko online dengan banyak halaman produk, tempat konten duplikat dan halaman lambat menahan trafik organik.",
+      "Perusahaan yang membangun ulang website lalu kehilangan trafik karena alamat lama tidak dialihkan dengan benar.",
+      "Firma B2B yang keahliannya kuat tetapi websitenya tidak menjawab pertanyaan yang dicari para pembeli."
+    ],
+    "stack": ["Google Search Console", "Google Analytics 4", "Google Business Profile", "Lighthouse / Core Web Vitals", "Screaming Frog", "Schema.org markup", "Sitemap XML", "Looker Studio", "Ahrefs / Semrush", "Pemetaan redirect"],
+    "faq": [
+      { "q": "Apakah bisa menjamin peringkat halaman pertama?", "a": "Tidak, dan berhati-hatilah pada siapa pun yang menjanjikannya. Peringkat bergantung pada persaingan, situs Anda, dan perubahan mesin pencari. Kami berkomitmen pada pekerjaan yang bisa kami kendalikan dan pelaporan hasil yang transparan." },
+      { "q": "Berapa lama sampai hasilnya terlihat?", "a": "Perbaikan teknis bisa berdampak dalam hitungan minggu, sedangkan konten dan otoritas biasanya butuh berbulan-bulan. Kami menetapkan harapan dari audit dan kondisi pesaing Anda, bukan dari janji tetap." },
+      { "q": "Apakah memakai tautan berbayar atau jalan pintas lain?", "a": "Tidak. Kami hanya memakai metode yang sesuai pedoman mesin pencari, karena jalan pintas bisa mendatangkan penalti yang mahal untuk dipulihkan." },
+      { "q": "Apakah Google Business Profile ikut dikelola?", "a": "Ya. Kami menyiapkan dan mengoptimalkan profilnya, menjaga data bisnis tetap konsisten, dan membantu membalas ulasan, yang penting bagi bisnis yang melayani wilayah tertentu." },
+      { "q": "Bagaimana kami tahu ini berhasil?", "a": "Kami menyepakati dulu arti keberhasilan, seperti permintaan, telepon, atau pesanan, lalu melaporkan angka-angka itu, bukan hanya peringkat atau trafik mentah." }
+    ]
+  }
+}

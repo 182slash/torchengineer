@@ -1,0 +1,95 @@
+{
+  "slug": "software",
+  "group": "build",
+  "related": ["qa", "cloud", "ai"],
+  "en": {
+    "name": "Software",
+    "tagline": "Custom applications, from mobile apps to enterprise systems.",
+    "summary": "Custom software development: web apps, mobile apps, internal tools and system integrations, built in small reviewed steps and tested before every release.",
+    "overview": [
+      "Off-the-shelf software fits the average business. Yours is not average, and the gaps show up as spreadsheets, copy-paste and manual hand-offs. We build custom applications that match how your team actually works: web apps, mobile apps, internal tools, customer portals and the integrations that connect them to the systems you already use.",
+      "We work in short cycles with something you can click at the end of each one. That keeps the project honest: you see real progress, you steer while changes are still cheap, and the first usable version arrives long before the last feature does.",
+      "The code is yours. It is written to be read, reviewed and handed to another developer without a rescue mission, with automated tests, documentation and a deployment process that anyone on the team can repeat."
+    ],
+    "audience": ["Teams drowning in spreadsheets", "Businesses outgrowing off-the-shelf tools", "Startups building a first product", "Operations that need systems to talk"],
+    "deliverables": [
+      { "title": "Scoped first version", "text": "A written scope that separates must-haves from later ideas, so version one is small enough to ship and useful enough to matter." },
+      { "title": "Design and architecture", "text": "Screen flows, a data model and an architecture sketch reviewed with you before the heavy building starts." },
+      { "title": "Working software, every sprint", "text": "A demo-ready build at the end of each cycle, on a staging site you can open and try yourself." },
+      { "title": "Integrations", "text": "Connections to accounting, payments, messaging, ERP and the APIs your business already depends on, built to fail gracefully." },
+      { "title": "Automated tests and CI", "text": "Checks that run on every change, so bugs are caught by a pipeline instead of by your users." },
+      { "title": "Source code and documentation", "text": "Full repository access, setup notes and runbooks, so you are never locked in to us." }
+    ],
+    "process": [
+      { "title": "Discover", "text": "Clarify goals, users and constraints, then scope a first version." },
+      { "title": "Design", "text": "Sketch the screens, flows, data model and architecture, and review them together." },
+      { "title": "Build", "text": "Develop in small, reviewed commits with a demo at the end of every sprint." },
+      { "title": "Test", "text": "Run automated and manual checks on every change before anything ships." },
+      { "title": "Release", "text": "Roll out in stages with rollback ready, then improve from real feedback." }
+    ],
+    "engagement": [
+      { "title": "Fixed-scope project", "text": "A clearly defined build with an agreed first release, suited to well-understood needs." },
+      { "title": "Embedded team", "text": "A small group of our engineers working alongside yours on a continuing roadmap." },
+      { "title": "Rescue and modernise", "text": "Stabilise an inherited or ageing system, add tests, and move it to a maintainable footing." }
+    ],
+    "useCases": [
+      "An internal order and inventory tool that replaces five linked spreadsheets and the emails between them.",
+      "A customer portal where clients check status, download documents and raise requests without calling.",
+      "A mobile app for field staff that works offline and syncs when the signal returns.",
+      "An integration layer that keeps accounting, warehouse and sales systems consistent without manual re-entry."
+    ],
+    "stack": ["TypeScript", "React", "Next.js", "Node.js", "Python", "PostgreSQL", "React Native / Flutter", "REST / GraphQL", "Docker", "GitHub Actions", "Redis"],
+    "faq": [
+      { "q": "Do we need a full specification before we start?", "a": "No. We begin with a short discovery to turn goals into a scoped first version. The details are refined as you see working software, which is cheaper than guessing everything up front." },
+      { "q": "Who owns the code?", "a": "You do. You get full repository access, documentation and the deployment setup, so you can change developers or bring the work in-house at any time." },
+      { "q": "Can you extend or fix software someone else built?", "a": "Yes. We start with a code and risk review, add tests around the critical paths, then improve it step by step rather than proposing a rewrite by default." },
+      { "q": "How do you keep quality high as the project grows?", "a": "Small reviewed changes, automated tests on every commit and a release gate that must pass. Quality is part of the pipeline, not a phase at the end." },
+      { "q": "What happens after launch?", "a": "We can stay on for monitoring, fixes and new features on a recurring plan, or hand everything over cleanly. Both are normal outcomes." }
+    ]
+  },
+  "id": {
+    "name": "Perangkat lunak",
+    "tagline": "Aplikasi khusus, dari aplikasi seluler hingga sistem enterprise.",
+    "summary": "Pengembangan software khusus: aplikasi web, aplikasi seluler, alat internal, dan integrasi sistem, dibangun dalam langkah kecil yang ditinjau dan diuji sebelum setiap rilis.",
+    "overview": [
+      "Software siap pakai cocok untuk bisnis rata-rata. Bisnis Anda tidak rata-rata, dan celahnya terlihat sebagai spreadsheet, salin-tempel, dan serah terima manual. Kami membangun aplikasi khusus yang sesuai cara kerja tim Anda: aplikasi web, aplikasi seluler, alat internal, portal pelanggan, dan integrasi yang menghubungkannya dengan sistem yang sudah Anda pakai.",
+      "Kami bekerja dalam siklus pendek dengan hasil yang bisa Anda coba di akhir setiap siklus. Ini menjaga proyek tetap jujur: Anda melihat kemajuan nyata, Anda bisa mengarahkan saat perubahan masih murah, dan versi pertama yang berguna tiba jauh sebelum fitur terakhir selesai.",
+      "Kodenya milik Anda. Kode ditulis agar mudah dibaca, ditinjau, dan diserahkan ke developer lain tanpa operasi penyelamatan, lengkap dengan tes otomatis, dokumentasi, dan proses deployment yang bisa diulang siapa pun di tim."
+    ],
+    "audience": ["Tim yang tenggelam dalam spreadsheet", "Bisnis yang melampaui alat siap pakai", "Startup yang membangun produk pertama", "Operasional yang butuh sistem saling terhubung"],
+    "deliverables": [
+      { "title": "Versi pertama yang terarah", "text": "Lingkup tertulis yang memisahkan kebutuhan wajib dari ide nanti, sehingga versi pertama cukup kecil untuk dirilis dan cukup berguna untuk berarti." },
+      { "title": "Desain dan arsitektur", "text": "Alur layar, model data, dan sketsa arsitektur yang ditinjau bersama Anda sebelum pembangunan besar dimulai." },
+      { "title": "Software yang berjalan tiap sprint", "text": "Build siap demo di akhir setiap siklus, di situs staging yang bisa Anda buka dan coba sendiri." },
+      { "title": "Integrasi", "text": "Koneksi ke akuntansi, pembayaran, pesan, ERP, dan API yang sudah menjadi tumpuan bisnis Anda, dibuat agar gagal dengan anggun." },
+      { "title": "Tes otomatis dan CI", "text": "Pemeriksaan yang berjalan pada setiap perubahan, sehingga bug tertangkap oleh pipeline, bukan oleh pengguna Anda." },
+      { "title": "Kode sumber dan dokumentasi", "text": "Akses penuh ke repositori, catatan setup, dan runbook, sehingga Anda tidak terkunci pada kami." }
+    ],
+    "process": [
+      { "title": "Pahami", "text": "Perjelas tujuan, pengguna, dan batasan, lalu tetapkan lingkup versi pertama." },
+      { "title": "Rancang", "text": "Sketsa layar, alur, model data, dan arsitektur, lalu tinjau bersama." },
+      { "title": "Bangun", "text": "Kembangkan dengan commit kecil yang ditinjau, dengan demo di akhir setiap sprint." },
+      { "title": "Uji", "text": "Jalankan pemeriksaan otomatis dan manual pada setiap perubahan sebelum dirilis." },
+      { "title": "Rilis", "text": "Luncurkan bertahap dengan rollback siap, lalu perbaiki berdasarkan umpan balik nyata." }
+    ],
+    "engagement": [
+      { "title": "Proyek lingkup tetap", "text": "Pembangunan yang terdefinisi jelas dengan rilis pertama yang disepakati, cocok untuk kebutuhan yang sudah dipahami." },
+      { "title": "Tim tertanam", "text": "Sekelompok kecil engineer kami bekerja berdampingan dengan tim Anda pada roadmap yang berkelanjutan." },
+      { "title": "Penyelamatan dan modernisasi", "text": "Menstabilkan sistem warisan atau yang menua, menambah tes, dan memindahkannya ke kondisi yang mudah dirawat." }
+    ],
+    "useCases": [
+      "Alat pesanan dan inventaris internal yang menggantikan lima spreadsheet terhubung dan email di antaranya.",
+      "Portal pelanggan tempat klien memeriksa status, mengunduh dokumen, dan mengajukan permintaan tanpa menelepon.",
+      "Aplikasi seluler untuk staf lapangan yang bekerja offline dan menyinkronkan data saat sinyal kembali.",
+      "Lapisan integrasi yang menjaga sistem akuntansi, gudang, dan penjualan tetap konsisten tanpa input ulang manual."
+    ],
+    "stack": ["TypeScript", "React", "Next.js", "Node.js", "Python", "PostgreSQL", "React Native / Flutter", "REST / GraphQL", "Docker", "GitHub Actions", "Redis"],
+    "faq": [
+      { "q": "Apakah kami perlu spesifikasi lengkap sebelum mulai?", "a": "Tidak. Kami mulai dengan penemuan singkat untuk mengubah tujuan menjadi versi pertama yang terarah. Detailnya disempurnakan saat Anda melihat software yang berjalan, yang lebih murah daripada menebak semuanya di awal." },
+      { "q": "Siapa pemilik kodenya?", "a": "Anda. Anda mendapat akses penuh ke repositori, dokumentasi, dan setup deployment, sehingga bisa mengganti developer atau membawa pekerjaan ke internal kapan saja." },
+      { "q": "Bisakah kalian melanjutkan atau memperbaiki software buatan pihak lain?", "a": "Bisa. Kami mulai dengan tinjauan kode dan risiko, menambah tes pada jalur kritis, lalu memperbaikinya selangkah demi selangkah, bukan langsung menawarkan penulisan ulang." },
+      { "q": "Bagaimana kualitas dijaga saat proyek membesar?", "a": "Perubahan kecil yang ditinjau, tes otomatis pada setiap commit, dan gerbang rilis yang harus lolos. Kualitas menjadi bagian dari pipeline, bukan fase di akhir." },
+      { "q": "Apa yang terjadi setelah peluncuran?", "a": "Kami bisa tetap mendampingi untuk pemantauan, perbaikan, dan fitur baru dengan paket berulang, atau menyerahkan semuanya dengan rapi. Keduanya hal yang wajar." }
+    ]
+  }
+}

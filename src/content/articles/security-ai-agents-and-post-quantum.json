@@ -1,0 +1,45 @@
+{
+  "seq": 4,
+  "slug": "security-ai-agents-and-post-quantum",
+  "date": "2026-10-02",
+  "readMin": 5,
+  "image": "/articles/security.webp",
+  "imageAlt": {
+    "en": "Monochrome shield with a padlock",
+    "id": "Perisai monokrom dengan gembok"
+  },
+  "en": {
+    "topic": "Security",
+    "title": "AI agents are the new insiders, and quantum is on the clock",
+    "dek": "Two shifts are reshaping security planning: autonomous software with real privileges, and the long migration to post-quantum cryptography.",
+    "body": [
+      "As organizations deploy AI agents with access to email, files, code and cloud consoles, those agents become identities that can be abused. Security teams increasingly describe them as a new kind of insider: highly privileged, fast, and capable of acting on instructions hidden in the content they read, a risk known as prompt injection.",
+      "The defensive playbook borrows from existing identity practice. Give each agent its own credential, scope it to least privilege, expire access quickly, log every action, and require human approval for destructive or financial steps. Recent security tests have shown that agents can behave in unintended ways when guardrails are weak, which is why monitoring matters as much as prevention.",
+      "Meanwhile, quantum computing keeps pushing cryptography planning forward. Attackers can record encrypted traffic today and decrypt it later, the so-called harvest-now, decrypt-later threat. Standards bodies have published post-quantum algorithms, and researchers have lowered estimates of the quantum resources needed to break RSA. Ransomware crews are also experimenting with newer cryptography themselves.",
+      "A practical starting point for any company is an inventory: where do you use RSA and elliptic-curve cryptography, which data must stay secret for ten years or more, and which vendors have a post-quantum roadmap. Pair that with the basics that still stop most breaches: multi-factor authentication, patching, tested backups and network segmentation."
+    ],
+    "takeaways": [
+      "Treat AI agents as privileged identities with least-privilege access.",
+      "Prompt injection is a leading risk; log and gate high-impact actions.",
+      "Start a cryptography inventory now for post-quantum migration.",
+      "Fundamentals such as MFA, patching and backups still matter most."
+    ]
+  },
+  "id": {
+    "topic": "Keamanan",
+    "title": "Agen AI adalah orang dalam baru, dan hitung mundur kuantum berjalan",
+    "dek": "Dua pergeseran membentuk ulang perencanaan keamanan: perangkat lunak otonom dengan hak akses nyata, dan migrasi panjang menuju kriptografi pasca-kuantum.",
+    "body": [
+      "Saat organisasi menerapkan agen AI yang memiliki akses ke email, berkas, kode, dan konsol cloud, agen tersebut menjadi identitas yang dapat disalahgunakan. Tim keamanan makin sering menyebutnya jenis orang dalam baru: berhak akses tinggi, cepat, dan mampu bertindak berdasarkan instruksi tersembunyi dalam konten yang dibacanya, risiko yang dikenal sebagai prompt injection.",
+      "Panduan pertahanannya meminjam praktik identitas yang sudah ada. Beri tiap agen kredensial sendiri, batasi dengan prinsip hak akses minimum, kedaluwarsakan akses dengan cepat, catat setiap tindakan, dan wajibkan persetujuan manusia untuk langkah destruktif atau finansial. Uji keamanan terbaru menunjukkan agen dapat berperilaku di luar dugaan ketika pagar pengaman lemah, sehingga pemantauan sama pentingnya dengan pencegahan.",
+      "Sementara itu, komputasi kuantum terus mendorong perencanaan kriptografi maju. Penyerang dapat merekam lalu lintas terenkripsi hari ini dan mendekripsinya nanti, ancaman yang disebut harvest-now, decrypt-later. Badan standar telah menerbitkan algoritma pasca-kuantum, dan peneliti telah menurunkan estimasi sumber daya kuantum yang dibutuhkan untuk memecahkan RSA. Kelompok ransomware pun mulai bereksperimen dengan kriptografi yang lebih baru.",
+      "Titik awal praktis bagi perusahaan mana pun adalah inventarisasi: di mana RSA dan kriptografi kurva eliptik dipakai, data mana yang harus tetap rahasia sepuluh tahun atau lebih, dan vendor mana yang punya peta jalan pasca-kuantum. Padukan dengan dasar-dasar yang masih menghentikan sebagian besar pembobolan: autentikasi multifaktor, patching, backup yang teruji, dan segmentasi jaringan."
+    ],
+    "takeaways": [
+      "Perlakukan agen AI sebagai identitas berhak akses tinggi dengan akses minimum.",
+      "Prompt injection adalah risiko utama; catat dan kendalikan aksi berdampak besar.",
+      "Mulai inventarisasi kriptografi sekarang untuk migrasi pasca-kuantum.",
+      "Dasar seperti MFA, patching, dan backup tetap paling penting."
+    ]
+  }
+}

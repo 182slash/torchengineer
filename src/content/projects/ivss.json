@@ -1,0 +1,188 @@
+{
+  "seq": 6,
+  "slug": "ivss",
+  "name": "Intelligent Video Surveillance System (IVSS)",
+  "year": "2026",
+  "date": "2026-10-12",
+  "illustration": "ivss",
+  "en": {
+    "category": "AI Video Analytics",
+    "summary": "Software that connects CCTV cameras to AI so operators see faces, behavior, and potential threats as they happen.",
+    "overview": [
+      "The Intelligent Video Surveillance System (IVSS) integrates existing CCTV cameras with AI analysis, turning passive footage into live situational awareness for human operators.",
+      "The scope covers face recognition, emotion analysis, subject profiling against known records, behavioral analysis, and threat-potential assessment, all surfaced through a single operator console."
+    ],
+    "concept": {
+      "vision": "Give operators the context of every camera, not just the picture.",
+      "problems": [
+        "Too many camera feeds for people to watch continuously",
+        "Slow, manual identification of subjects of interest",
+        "Context about a person or situation scattered across systems"
+      ],
+      "approach": "Run each stream through a layered analysis pipeline that detects, identifies, and assesses, then hand a prioritized, explainable alert to a human who makes the decision."
+    },
+    "structure": {
+      "caption": "Illustrative simulation with fictional data. Components and relationships only.",
+      "layers": [
+        {
+          "label": "Sensing",
+          "items": [
+            "CCTV cameras",
+            "Video streams"
+          ]
+        },
+        {
+          "label": "Perception",
+          "items": [
+            "Detection & tracking",
+            "Face recognition",
+            "Emotion analysis",
+            "Behavioral analysis"
+          ]
+        },
+        {
+          "label": "Intelligence",
+          "items": [
+            "Subject profiling",
+            "Threat-potential scoring"
+          ]
+        },
+        {
+          "label": "Operations",
+          "items": [
+            "Operator console",
+            "Alerts",
+            "Audit log"
+          ]
+        }
+      ],
+      "flow": [
+        {
+          "title": "Capture",
+          "text": "Camera streams are ingested continuously."
+        },
+        {
+          "title": "Detect",
+          "text": "People and faces are located and tracked across frames."
+        },
+        {
+          "title": "Analyze",
+          "text": "Face match, emotion, and behavior are evaluated in parallel."
+        },
+        {
+          "title": "Assess",
+          "text": "Signals combine into a threat-potential score."
+        },
+        {
+          "title": "Alert & review",
+          "text": "A prioritized alert reaches an operator, who decides."
+        }
+      ]
+    },
+    "approach": {
+      "intro": "The system supports operators; it does not replace their judgment.",
+      "principles": [
+        "Human-in-the-loop decisions on every alert",
+        "Explainable scores that show which signals contributed",
+        "Access control, data minimization, and audit logging for personal data",
+        "Modular models that can be upgraded independently"
+      ],
+      "stack": [
+        "Computer Vision",
+        "Deep Learning",
+        "Video Streaming",
+        "Real-time Processing"
+      ]
+    }
+  },
+  "id": {
+    "category": "Analitik Video Berbasis AI",
+    "summary": "Perangkat lunak yang menghubungkan kamera CCTV dengan AI agar operator melihat wajah, perilaku, dan potensi ancaman secara langsung.",
+    "overview": [
+      "Intelligent Video Surveillance System (IVSS) mengintegrasikan kamera CCTV yang ada dengan analisis AI, mengubah rekaman pasif menjadi kesadaran situasional langsung bagi operator manusia.",
+      "Cakupannya meliputi pengenalan wajah, analisis emosi, pembuatan profil subjek terhadap catatan yang diketahui, analisis perilaku, dan penilaian potensi ancaman, semuanya ditampilkan melalui satu konsol operator."
+    ],
+    "concept": {
+      "vision": "Memberi operator konteks dari setiap kamera, bukan sekadar gambar.",
+      "problems": [
+        "Terlalu banyak umpan kamera untuk ditonton terus-menerus oleh manusia",
+        "Identifikasi subjek yang lambat dan manual",
+        "Konteks tentang seseorang atau situasi tersebar di berbagai sistem"
+      ],
+      "approach": "Setiap aliran video dilewatkan pada pipeline analisis berlapis yang mendeteksi, mengidentifikasi, dan menilai, lalu menyerahkan peringatan berprioritas yang dapat dijelaskan kepada manusia yang mengambil keputusan."
+    },
+    "structure": {
+      "caption": "Simulasi ilustratif dengan data fiktif. Hanya komponen dan relasi.",
+      "layers": [
+        {
+          "label": "Penginderaan",
+          "items": [
+            "Kamera CCTV",
+            "Aliran video"
+          ]
+        },
+        {
+          "label": "Persepsi",
+          "items": [
+            "Deteksi & pelacakan",
+            "Pengenalan wajah",
+            "Analisis emosi",
+            "Analisis perilaku"
+          ]
+        },
+        {
+          "label": "Kecerdasan",
+          "items": [
+            "Pembuatan profil subjek",
+            "Skor potensi ancaman"
+          ]
+        },
+        {
+          "label": "Operasi",
+          "items": [
+            "Konsol operator",
+            "Peringatan",
+            "Log audit"
+          ]
+        }
+      ],
+      "flow": [
+        {
+          "title": "Tangkap",
+          "text": "Aliran kamera diterima secara terus-menerus."
+        },
+        {
+          "title": "Deteksi",
+          "text": "Orang dan wajah dilokalisasi dan dilacak antar bingkai."
+        },
+        {
+          "title": "Analisis",
+          "text": "Kecocokan wajah, emosi, dan perilaku dievaluasi secara paralel."
+        },
+        {
+          "title": "Nilai",
+          "text": "Sinyal digabung menjadi skor potensi ancaman."
+        },
+        {
+          "title": "Peringatan & tinjau",
+          "text": "Peringatan berprioritas sampai ke operator, yang mengambil keputusan."
+        }
+      ]
+    },
+    "approach": {
+      "intro": "Sistem mendukung operator; bukan menggantikan penilaian mereka.",
+      "principles": [
+        "Keputusan oleh manusia (human-in-the-loop) pada setiap peringatan",
+        "Skor yang dapat dijelaskan dan menunjukkan sinyal yang berkontribusi",
+        "Kontrol akses, minimisasi data, dan log audit untuk data pribadi",
+        "Model modular yang dapat ditingkatkan secara independen"
+      ],
+      "stack": [
+        "Computer Vision",
+        "Deep Learning",
+        "Video Streaming",
+        "Pemrosesan Real-time"
+      ]
+    }
+  }
+}

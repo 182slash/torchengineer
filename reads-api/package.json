@@ -1,0 +1,11 @@
+{
+  "name": "torch-reads-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tiny API that stores live read-time counters for torchengineer.com in Neon Postgres. Deploy on Vercel (free).",
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4"
+  },
+  "engines": { "node": ">=18.0.0" }
+}

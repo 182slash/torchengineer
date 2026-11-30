@@ -1,0 +1,127 @@
+{
+  "seq": 4,
+  "slug": "digital-ecosystem-platform",
+  "name": "Digital Ecosystem Platform",
+  "year": "2026",
+  "date": "2026-06-15",
+  "en": {
+    "category": "Digital Ecosystem for a Music Brand",
+    "summary": "A connected digital ecosystem for a long-running Jakarta music act, linking merchandise, live shows, and online community through one owned platform.",
+    "overview": [
+      "A brand website and growth strategy for a long-running Jakarta music act, delivered as a Torch Engineer client project.",
+      "The scope covers the public site, a fan-capture funnel, and a bilingual proposal outlining how physical touchpoints can feed a digital audience."
+    ],
+    "concept": {
+      "vision": "Turn decades of loyalty into a direct, owned relationship with fans.",
+      "problems": [
+        "Audience reach tied to third-party platforms",
+        "Merchandise and shows disconnected from online engagement",
+        "No consistent way to capture fan contact details"
+      ],
+      "approach": "Use physical items and live moments as entry points into a lightweight digital funnel, with the website as the owned home base."
+    },
+    "structure": {
+      "caption": "High-level view. Components and relationships only.",
+      "layers": [
+        {
+          "label": "Touchpoints",
+          "items": [
+            "Merchandise",
+            "Live shows",
+            "Social channels"
+          ]
+        },
+        {
+          "label": "Website",
+          "items": [
+            "Brand pages",
+            "Fan capture",
+            "Release & event content"
+          ]
+        },
+        {
+          "label": "Hosting",
+          "items": [
+            "Static delivery",
+            "Analytics"
+          ]
+        }
+      ]
+    },
+    "approach": {
+      "intro": "A lean build that lets the brand, not the tooling, lead.",
+      "principles": [
+        "Fast, static-first delivery",
+        "Bilingual communication",
+        "Physical-to-digital bridges in every campaign",
+        "Minimal, content-forward design"
+      ],
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Edge hosting"
+      ]
+    }
+  },
+  "id": {
+    "category": "Ekosistem Digital untuk Brand Musik",
+    "summary": "Ekosistem digital terhubung untuk grup musik Jakarta yang telah lama berkarya, menautkan merchandise, pertunjukan langsung, dan komunitas daring dalam satu platform milik sendiri.",
+    "overview": [
+      "Situs brand dan strategi pertumbuhan untuk grup musik Jakarta yang telah lama berkarya, dikerjakan sebagai proyek klien Torch Engineer.",
+      "Cakupannya meliputi situs publik, corong penangkapan penggemar, serta proposal dwibahasa tentang bagaimana titik sentuh fisik dapat mengalirkan audiens digital."
+    ],
+    "concept": {
+      "vision": "Mengubah kesetiaan puluhan tahun menjadi hubungan langsung dan milik sendiri dengan penggemar.",
+      "problems": [
+        "Jangkauan audiens yang bergantung pada platform pihak ketiga",
+        "Merchandise dan pertunjukan terpisah dari interaksi daring",
+        "Tidak ada cara konsisten untuk menangkap kontak penggemar"
+      ],
+      "approach": "Menggunakan barang fisik dan momen langsung sebagai pintu masuk ke corong digital yang ringan, dengan situs web sebagai basis milik sendiri."
+    },
+    "structure": {
+      "caption": "Gambaran tingkat tinggi. Hanya komponen dan relasi.",
+      "layers": [
+        {
+          "label": "Titik sentuh",
+          "items": [
+            "Merchandise",
+            "Pertunjukan langsung",
+            "Kanal sosial"
+          ]
+        },
+        {
+          "label": "Situs web",
+          "items": [
+            "Halaman brand",
+            "Penangkapan penggemar",
+            "Konten rilisan & acara"
+          ]
+        },
+        {
+          "label": "Hosting",
+          "items": [
+            "Pengiriman statis",
+            "Analitik"
+          ]
+        }
+      ]
+    },
+    "approach": {
+      "intro": "Pembangunan ramping agar brand, bukan perkakas, yang memimpin.",
+      "principles": [
+        "Pengiriman cepat dengan pendekatan statis",
+        "Komunikasi dwibahasa",
+        "Jembatan fisik-ke-digital di setiap kampanye",
+        "Desain minimal yang mengutamakan konten"
+      ],
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Edge hosting"
+      ]
+    }
+  }
+}

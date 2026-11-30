@@ -1,0 +1,176 @@
+{
+  "seq": 9,
+  "slug": "fleetpulse",
+  "name": "FleetPulse",
+  "year": "2026",
+  "date": "2026-10-09",
+  "illustration": "fleetpulse",
+  "en": {
+    "category": "Fleet & Route Intelligence",
+    "summary": "A logistics operations concept that combines vehicle status, delivery orders, and route constraints into a live dispatch view.",
+    "overview": [
+      "FleetPulse is a fleet-operations concept for teams coordinating multi-stop deliveries across a changing road and order environment.",
+      "It brings together vehicle location signals, driver-reported status, delivery priorities, and route estimates to help dispatchers compare options and communicate updated arrival windows."
+    ],
+    "concept": {
+      "vision": "Give dispatchers one current picture of the fleet and the choices behind each route suggestion.",
+      "problems": [
+        "Vehicle status and delivery information live in separate tools",
+        "Route changes create manual recalculation and customer follow-up",
+        "Estimated arrival times become stale as conditions change"
+      ],
+      "approach": "Merge the latest vehicle and order state, evaluate route options against operational constraints, recalculate arrival windows, and present recommendations for dispatcher review."
+    },
+    "structure": {
+      "caption": "Illustrative mechanism with simulated fleet signals. Route suggestions are decision support, not automatic dispatch commands.",
+      "layers": [
+        {
+          "label": "Fleet signals",
+          "items": [
+            "Vehicle GPS",
+            "Driver status",
+            "Delivery orders"
+          ]
+        },
+        {
+          "label": "Route intelligence",
+          "items": [
+            "Location reconciliation",
+            "Constraint scoring",
+            "ETA estimation"
+          ]
+        },
+        {
+          "label": "Dispatch",
+          "items": [
+            "Live fleet board",
+            "Suggested routes",
+            "Customer updates"
+          ]
+        }
+      ],
+      "flow": [
+        {
+          "title": "Collect",
+          "text": "Vehicle locations, driver status, and delivery orders update the fleet picture."
+        },
+        {
+          "title": "Reconcile",
+          "text": "The latest signals are checked for freshness and matched to active trips."
+        },
+        {
+          "title": "Evaluate",
+          "text": "Route options are compared against stops, priorities, and operating constraints."
+        },
+        {
+          "title": "Estimate",
+          "text": "Arrival windows are recalculated and changes are highlighted."
+        },
+        {
+          "title": "Dispatch review",
+          "text": "Dispatchers confirm route changes and share updated ETAs."
+        }
+      ]
+    },
+    "approach": {
+      "intro": "The system is designed to assist dispatch decisions, not silently change a driver route.",
+      "principles": [
+        "Show data freshness and location uncertainty",
+        "Keep dispatcher approval for material route changes",
+        "Separate recommendations from confirmed assignments",
+        "Track the reasons for ETA changes"
+      ],
+      "stack": [
+        "React",
+        "TypeScript",
+        "Geospatial API",
+        "PostgreSQL",
+        "Maps & Routing"
+      ]
+    }
+  },
+  "id": {
+    "category": "Intelijen Armada & Rute",
+    "summary": "Konsep operasional logistik yang menggabungkan status kendaraan, pesanan pengiriman, dan kendala rute ke tampilan dispatch langsung.",
+    "overview": [
+      "FleetPulse adalah konsep operasional armada untuk tim yang mengoordinasikan pengiriman multi-titik di tengah perubahan jalan dan pesanan.",
+      "Sistem ini menggabungkan sinyal lokasi kendaraan, status dari pengemudi, prioritas pengiriman, dan perkiraan rute agar dispatcher dapat membandingkan opsi serta mengomunikasikan rentang waktu tiba terbaru."
+    ],
+    "concept": {
+      "vision": "Memberi dispatcher satu gambaran armada terkini beserta alasan di balik setiap saran rute.",
+      "problems": [
+        "Status kendaraan dan informasi pengiriman berada di alat yang terpisah",
+        "Perubahan rute memicu perhitungan ulang dan tindak lanjut pelanggan secara manual",
+        "Perkiraan waktu tiba menjadi usang ketika kondisi berubah"
+      ],
+      "approach": "Gabungkan status kendaraan dan pesanan terbaru, evaluasi opsi rute berdasarkan kendala operasional, hitung ulang rentang waktu tiba, dan sajikan rekomendasi untuk ditinjau dispatcher."
+    },
+    "structure": {
+      "caption": "Mekanisme ilustratif dengan sinyal armada simulasi. Saran rute membantu keputusan, bukan perintah dispatch otomatis.",
+      "layers": [
+        {
+          "label": "Sinyal armada",
+          "items": [
+            "GPS kendaraan",
+            "Status pengemudi",
+            "Pesanan pengiriman"
+          ]
+        },
+        {
+          "label": "Intelijen rute",
+          "items": [
+            "Rekonsiliasi lokasi",
+            "Penilaian kendala",
+            "Estimasi ETA"
+          ]
+        },
+        {
+          "label": "Dispatch",
+          "items": [
+            "Dasbor armada langsung",
+            "Saran rute",
+            "Pembaruan pelanggan"
+          ]
+        }
+      ],
+      "flow": [
+        {
+          "title": "Kumpulkan",
+          "text": "Lokasi kendaraan, status pengemudi, dan pesanan memperbarui gambaran armada."
+        },
+        {
+          "title": "Rekonsiliasi",
+          "text": "Sinyal terbaru diperiksa kesegarannya dan dicocokkan dengan perjalanan aktif."
+        },
+        {
+          "title": "Evaluasi",
+          "text": "Opsi rute dibandingkan berdasarkan titik berhenti, prioritas, dan kendala operasional."
+        },
+        {
+          "title": "Estimasi",
+          "text": "Rentang waktu tiba dihitung ulang dan perubahan ditandai."
+        },
+        {
+          "title": "Tinjau dispatch",
+          "text": "Dispatcher mengonfirmasi perubahan rute dan membagikan ETA terbaru."
+        }
+      ]
+    },
+    "approach": {
+      "intro": "Sistem membantu keputusan dispatcher, bukan diam-diam mengubah rute pengemudi.",
+      "principles": [
+        "Tampilkan kesegaran data dan ketidakpastian lokasi",
+        "Pertahankan persetujuan dispatcher untuk perubahan rute penting",
+        "Pisahkan rekomendasi dari penugasan yang dikonfirmasi",
+        "Catat alasan perubahan ETA"
+      ],
+      "stack": [
+        "React",
+        "TypeScript",
+        "API Geospasial",
+        "PostgreSQL",
+        "Peta & Routing"
+      ]
+    }
+  }
+}

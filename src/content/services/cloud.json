@@ -1,0 +1,95 @@
+{
+  "slug": "cloud",
+  "group": "run",
+  "related": ["security", "software", "consulting"],
+  "en": {
+    "name": "Cloud and DevOps",
+    "tagline": "Move, automate and scale without the downtime.",
+    "summary": "Cloud migration, CI/CD pipelines, infrastructure as code, autoscaling and cost-aware monitoring, so releases are routine and traffic spikes are boring.",
+    "overview": [
+      "Moving to the cloud is not the goal; shipping reliably and paying only for what you use is. We help you move workloads off ageing servers, automate how software is built and released, and set up infrastructure that scales with demand instead of being sized for the worst day of the year.",
+      "We treat infrastructure like software. Environments are described in code, reviewed like any other change, and rebuilt from scratch in minutes. That removes the hand-tuned server nobody dares to touch and makes disaster recovery something you have actually rehearsed.",
+      "Cost and safety are part of the design, not an afterthought: budgets and alerts from day one, least-privilege access, encrypted backups, and a release process where a bad change can be rolled back with one action."
+    ],
+    "audience": ["Teams running on a single aging server", "Products with unpredictable traffic", "Developers releasing by hand over SSH", "Companies with a cloud bill nobody understands"],
+    "deliverables": [
+      { "title": "Migration plan and cut-over", "text": "An inventory of what runs where, a dependency map, a staged move with a rehearsed cut-over and a rollback path." },
+      { "title": "CI/CD pipelines", "text": "Automated build, test and deploy on every change, with approvals where you want them and fast, repeatable releases." },
+      { "title": "Infrastructure as code", "text": "Networks, servers, databases and permissions defined in version-controlled code, reproducible across staging and production." },
+      { "title": "Containers and autoscaling", "text": "Workloads packaged consistently and scaled up and down on real load, with health checks and self-healing restarts." },
+      { "title": "Backup and disaster recovery", "text": "Encrypted, tested backups and a written recovery plan with realistic recovery targets agreed with you." },
+      { "title": "Monitoring and cost control", "text": "Dashboards, alerts and logs for the whole stack, plus budgets and right-sizing reviews so the bill stays explainable." }
+    ],
+    "process": [
+      { "title": "Assess", "text": "Inventory servers, data and dependencies, and decide what moves, what stays and what is retired." },
+      { "title": "Migrate", "text": "Move workloads in waves, verify each one, and keep the old environment until the new one is proven." },
+      { "title": "Automate", "text": "Build pipelines so every change is tested and deployed the same way, every time." },
+      { "title": "Scale", "text": "Let capacity follow load with autoscaling, health checks and sensible limits." },
+      { "title": "Observe", "text": "Track uptime, latency and spend, and tune what the numbers point to." }
+    ],
+    "engagement": [
+      { "title": "Migration project", "text": "A scoped move of one application or a whole estate, finished with documentation and a team walkthrough." },
+      { "title": "Pipeline and platform build", "text": "Set up CI/CD, infrastructure as code and environments for a team that wants to release with confidence." },
+      { "title": "Ongoing DevOps support", "text": "A recurring plan for monitoring, patching, cost reviews and on-call help, with a named engineer." }
+    ],
+    "useCases": [
+      "A business app on one on-premise server that has no backup and no way to survive a hardware failure.",
+      "A store or campaign site that slows to a crawl during promotions and wastes money the rest of the month.",
+      "A development team that deploys by copying files and wants tests and releases to run automatically.",
+      "A company whose cloud account grew organically and now has unclear ownership, open permissions and a surprising bill."
+    ],
+    "stack": ["AWS", "Google Cloud", "Azure", "Docker", "Kubernetes", "Terraform", "GitHub Actions", "GitLab CI", "Linux", "Prometheus", "Grafana"],
+    "faq": [
+      { "q": "Which cloud provider should we use?", "a": "The one that fits your workload, team skills, data location needs and budget. We compare options honestly, and we are comfortable with the major providers as well as simple VPS setups when that is the better fit." },
+      { "q": "Will moving to the cloud make us cheaper?", "a": "Not automatically. It can, when workloads are right-sized and scale down when idle. We estimate costs before moving and set budgets and alerts so you can see the result." },
+      { "q": "Can you migrate without taking the system offline?", "a": "Often yes, by running old and new side by side, syncing data and switching traffic in a planned window. Some systems need a short maintenance window, and we say so up front." },
+      { "q": "Do we need Kubernetes?", "a": "Not always. Many products run well on managed services or plain containers. We recommend Kubernetes only when the scale and team justify the extra complexity." },
+      { "q": "Where will our data be stored?", "a": "In the region you choose. We consider data residency, access controls and encryption in the design, and document where data lives." }
+    ]
+  },
+  "id": {
+    "name": "Cloud dan DevOps",
+    "tagline": "Pindah, otomatiskan, dan skalakan tanpa downtime.",
+    "summary": "Migrasi cloud, pipeline CI/CD, infrastructure as code, autoscaling, dan pemantauan yang sadar biaya, agar rilis jadi rutin dan lonjakan trafik tidak merepotkan.",
+    "overview": [
+      "Pindah ke cloud bukan tujuan akhir; tujuannya adalah merilis dengan andal dan hanya membayar apa yang dipakai. Kami membantu memindahkan beban kerja dari server yang menua, mengotomatiskan cara software dibangun dan dirilis, serta menyiapkan infrastruktur yang tumbuh sesuai permintaan, bukan dirancang untuk hari tersibuk dalam setahun.",
+      "Kami memperlakukan infrastruktur seperti software. Lingkungan dideskripsikan dalam kode, ditinjau seperti perubahan lainnya, dan bisa dibangun ulang dari nol dalam hitungan menit. Itu menghilangkan server yang disetel manual dan tidak berani disentuh siapa pun, dan membuat pemulihan bencana sesuatu yang benar-benar sudah dilatih.",
+      "Biaya dan keamanan menjadi bagian dari desain, bukan tambahan di akhir: anggaran dan peringatan sejak hari pertama, akses dengan hak minimum, cadangan terenkripsi, dan proses rilis di mana perubahan yang bermasalah bisa dibatalkan dengan satu tindakan."
+    ],
+    "audience": ["Tim yang bergantung pada satu server tua", "Produk dengan trafik tak terduga", "Developer yang merilis manual lewat SSH", "Perusahaan dengan tagihan cloud yang tak dipahami"],
+    "deliverables": [
+      { "title": "Rencana migrasi dan cut-over", "text": "Inventaris apa yang berjalan di mana, peta dependensi, perpindahan bertahap dengan cut-over yang sudah dilatih dan jalur rollback." },
+      { "title": "Pipeline CI/CD", "text": "Build, uji, dan deploy otomatis pada setiap perubahan, dengan persetujuan di titik yang Anda inginkan serta rilis yang cepat dan berulang." },
+      { "title": "Infrastructure as code", "text": "Jaringan, server, database, dan izin didefinisikan dalam kode berversi, bisa direproduksi di staging maupun produksi." },
+      { "title": "Container dan autoscaling", "text": "Beban kerja dikemas konsisten dan diskalakan naik turun sesuai beban nyata, dengan health check dan restart otomatis." },
+      { "title": "Backup dan pemulihan bencana", "text": "Cadangan terenkripsi yang diuji dan rencana pemulihan tertulis dengan target pemulihan realistis yang disepakati bersama." },
+      { "title": "Pemantauan dan kontrol biaya", "text": "Dasbor, peringatan, dan log untuk seluruh stack, plus anggaran dan tinjauan right-sizing agar tagihan tetap bisa dijelaskan." }
+    ],
+    "process": [
+      { "title": "Asesmen", "text": "Inventaris server, data, dan dependensi, lalu putuskan apa yang pindah, bertahan, atau dipensiunkan." },
+      { "title": "Migrasi", "text": "Pindahkan beban kerja bertahap, verifikasi masing-masing, dan pertahankan lingkungan lama sampai yang baru terbukti." },
+      { "title": "Otomasi", "text": "Bangun pipeline agar setiap perubahan diuji dan di-deploy dengan cara yang sama setiap kali." },
+      { "title": "Skala", "text": "Biarkan kapasitas mengikuti beban lewat autoscaling, health check, dan batas yang wajar." },
+      { "title": "Observasi", "text": "Pantau uptime, latensi, dan biaya, lalu setel apa yang ditunjukkan angka-angkanya." }
+    ],
+    "engagement": [
+      { "title": "Proyek migrasi", "text": "Perpindahan terukur untuk satu aplikasi atau seluruh lingkungan, diakhiri dokumentasi dan pelatihan tim." },
+      { "title": "Bangun pipeline dan platform", "text": "Menyiapkan CI/CD, infrastructure as code, dan lingkungan bagi tim yang ingin merilis dengan percaya diri." },
+      { "title": "Dukungan DevOps berkelanjutan", "text": "Paket berulang untuk pemantauan, patching, tinjauan biaya, dan bantuan siaga dengan satu engineer yang jelas." }
+    ],
+    "useCases": [
+      "Aplikasi bisnis di satu server on-premise tanpa cadangan dan tanpa cara bertahan saat perangkat keras rusak.",
+      "Toko atau situs kampanye yang melambat saat promo dan membuang biaya di sisa bulan.",
+      "Tim pengembang yang merilis dengan menyalin file dan ingin pengujian serta rilis berjalan otomatis.",
+      "Perusahaan yang akun cloud-nya tumbuh tanpa rencana, kini kepemilikannya tidak jelas, izinnya terlalu terbuka, dan tagihannya mengejutkan."
+    ],
+    "stack": ["AWS", "Google Cloud", "Azure", "Docker", "Kubernetes", "Terraform", "GitHub Actions", "GitLab CI", "Linux", "Prometheus", "Grafana"],
+    "faq": [
+      { "q": "Penyedia cloud mana yang sebaiknya dipakai?", "a": "Yang paling sesuai dengan beban kerja, keahlian tim, kebutuhan lokasi data, dan anggaran Anda. Kami membandingkan opsi dengan jujur, dan nyaman dengan penyedia besar maupun VPS sederhana bila itu lebih cocok." },
+      { "q": "Apakah pindah ke cloud otomatis lebih hemat?", "a": "Tidak otomatis. Bisa lebih hemat bila beban kerja diukur tepat dan turun saat sepi. Kami memperkirakan biaya sebelum pindah dan memasang anggaran serta peringatan agar hasilnya terlihat." },
+      { "q": "Bisakah migrasi dilakukan tanpa mematikan sistem?", "a": "Sering bisa, dengan menjalankan lama dan baru berdampingan, menyinkronkan data, lalu mengalihkan trafik pada waktu yang direncanakan. Sebagian sistem butuh jendela pemeliharaan singkat, dan kami sampaikan di awal." },
+      { "q": "Apakah kami perlu Kubernetes?", "a": "Tidak selalu. Banyak produk berjalan baik di layanan terkelola atau container biasa. Kami hanya menyarankan Kubernetes bila skala dan tim membenarkan kompleksitas tambahannya." },
+      { "q": "Di mana data kami disimpan?", "a": "Di wilayah yang Anda pilih. Residensi data, kontrol akses, dan enkripsi kami pertimbangkan dalam desain, dan lokasi data didokumentasikan." }
+    ]
+  }
+}

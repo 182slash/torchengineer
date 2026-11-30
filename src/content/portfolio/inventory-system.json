@@ -1,0 +1,132 @@
+{
+  "published": true,
+  "featured": false,
+  "order": 3,
+  "slug": "inventory-system",
+  "year": "2025",
+  "category": "app",
+  "client": "[Client Name]",
+  "url": "",
+  "cover": "cover",
+  "screenshots": [
+    {
+      "file": "shot-1",
+      "en": "Dashboard",
+      "id": "Dasbor"
+    },
+    {
+      "file": "shot-2",
+      "en": "Stock list",
+      "id": "Daftar stok"
+    },
+    {
+      "file": "shot-3",
+      "en": "Barcode scan",
+      "id": "Pindai barcode"
+    },
+    {
+      "file": "shot-4",
+      "en": "Reports",
+      "id": "Laporan"
+    }
+  ],
+  "stack": [
+    "React",
+    "Node.js",
+    "PostgreSQL",
+    "Docker",
+    "REST API"
+  ],
+  "en": {
+    "title": "Inventory Management System",
+    "tagline": "One live view of stock across every warehouse and branch.",
+    "summary": "Placeholder case study: a custom inventory system with barcode scanning, multi-warehouse stock and reports.",
+    "industry": "Distribution",
+    "role": "Analysis, development, deployment",
+    "duration": "12 weeks",
+    "overview": [
+      "Replace this with the client story and what they needed to track.",
+      "Add the scope: modules, users, devices, and any integration with accounting or sales."
+    ],
+    "challenge": "Describe the problem: stock kept in spreadsheets, counts that never match, no visibility across branches.",
+    "solution": "Describe the solution: a single system with barcode scanning, roles and automatic stock movements.",
+    "features": [
+      {
+        "title": "Multi-warehouse",
+        "text": "Stock per location with transfers between them."
+      },
+      {
+        "title": "Barcode scanning",
+        "text": "Receive and issue goods from a phone or scanner."
+      },
+      {
+        "title": "Low-stock alerts",
+        "text": "Automatic alerts before an item runs out."
+      },
+      {
+        "title": "Reports",
+        "text": "Movement, valuation and stock-take reports, exportable."
+      }
+    ],
+    "results": [
+      {
+        "value": "00%",
+        "label": "Fewer stock differences"
+      },
+      {
+        "value": "0",
+        "label": "Warehouses connected"
+      },
+      {
+        "value": "00 h",
+        "label": "Saved per week"
+      }
+    ]
+  },
+  "id": {
+    "title": "Sistem Manajemen Inventaris",
+    "tagline": "Satu tampilan stok langsung untuk setiap gudang dan cabang.",
+    "summary": "Contoh studi kasus: sistem inventaris khusus dengan pindai barcode, stok multi-gudang, dan laporan.",
+    "industry": "Distribusi",
+    "role": "Analisis, pengembangan, penerapan",
+    "duration": "12 minggu",
+    "overview": [
+      "Ganti dengan cerita klien dan apa yang perlu dilacak.",
+      "Tambahkan cakupan: modul, pengguna, perangkat, dan integrasi dengan akuntansi atau penjualan."
+    ],
+    "challenge": "Jelaskan masalahnya: stok dicatat di spreadsheet, hitungan tidak pernah cocok, tidak ada visibilitas antar cabang.",
+    "solution": "Jelaskan solusinya: satu sistem dengan pindai barcode, peran pengguna, dan mutasi stok otomatis.",
+    "features": [
+      {
+        "title": "Multi-gudang",
+        "text": "Stok per lokasi dengan perpindahan antar gudang."
+      },
+      {
+        "title": "Pindai barcode",
+        "text": "Terima dan keluarkan barang dari ponsel atau pemindai."
+      },
+      {
+        "title": "Peringatan stok menipis",
+        "text": "Peringatan otomatis sebelum barang habis."
+      },
+      {
+        "title": "Laporan",
+        "text": "Laporan mutasi, valuasi, dan stok opname, dapat diekspor."
+      }
+    ],
+    "results": [
+      {
+        "value": "00%",
+        "label": "Selisih stok berkurang"
+      },
+      {
+        "value": "0",
+        "label": "Gudang terhubung"
+      },
+      {
+        "value": "00 jam",
+        "label": "Hemat per minggu"
+      }
+    ]
+  }
+}

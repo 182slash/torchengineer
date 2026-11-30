@@ -1,0 +1,45 @@
+{
+  "seq": 3,
+  "slug": "stablecoins-tokenization-mainstream",
+  "date": "2026-10-05",
+  "readMin": 4,
+  "image": "/articles/blockchain.webp",
+  "imageAlt": {
+    "en": "Monochrome chain of linked blocks",
+    "id": "Rantai blok terhubung dalam warna monokrom"
+  },
+  "en": {
+    "topic": "Blockchain",
+    "title": "Stablecoins and tokenization go mainstream",
+    "dek": "Blockchain’s most practical uses are now payments and tokenized assets, backed by banks, asset managers and clearer regulation.",
+    "body": [
+      "The conversation around blockchain has moved away from speculation and toward plumbing. Stablecoins, tokens pegged to a currency such as the US dollar, are now widely used for settlement and cross-border transfers, and the total supply has grown into the hundreds of billions of dollars.",
+      "Regulation is catching up. The US GENIUS Act, signed in 2025, created a federal framework for payment stablecoins, and regulators have spent 2026 writing the implementing rules. Other jurisdictions, including the UK and EU, are building their own regimes.",
+      "The second theme is tokenization: representing real-world assets such as treasuries, money-market funds and securities on a blockchain so they can settle faster and trade around the clock. Large asset managers have launched tokenized funds, and market infrastructure providers have been running live pilots for tokenized securities.",
+      "Hype and risk remain. Many tokenized products still mirror traditional finance rather than exploit what blockchains do differently, and smart-contract bugs, custody and compliance gaps are real. For businesses, the sound approach is to pilot a specific use case such as faster settlement or reconciliation, and to treat security audits and legal review as part of the build, not an afterthought."
+    ],
+    "takeaways": [
+      "Stablecoins are being used as settlement rails, not just trading tokens.",
+      "Clearer rules, notably the US GENIUS Act, are drawing in institutions.",
+      "Tokenized treasuries and funds are the leading real-world asset use case.",
+      "Pilot narrowly; audit smart contracts and involve legal early."
+    ]
+  },
+  "id": {
+    "topic": "Blockchain",
+    "title": "Stablecoin dan tokenisasi menjadi arus utama",
+    "dek": "Penggunaan blockchain yang paling praktis kini adalah pembayaran dan aset tertokenisasi, didukung bank, manajer aset, dan regulasi yang lebih jelas.",
+    "body": [
+      "Perbincangan tentang blockchain telah bergeser dari spekulasi ke infrastruktur. Stablecoin, token yang dipatok pada mata uang seperti dolar AS, kini banyak dipakai untuk penyelesaian dan transfer lintas negara, dan total pasokannya tumbuh hingga ratusan miliar dolar.",
+      "Regulasi mulai menyusul. GENIUS Act di AS, yang ditandatangani pada 2025, membentuk kerangka federal untuk stablecoin pembayaran, dan regulator menghabiskan 2026 menyusun aturan pelaksanaannya. Yurisdiksi lain, termasuk Inggris dan Uni Eropa, membangun rezimnya sendiri.",
+      "Tema kedua adalah tokenisasi: merepresentasikan aset dunia nyata seperti surat utang, dana pasar uang, dan sekuritas di blockchain agar dapat diselesaikan lebih cepat dan diperdagangkan sepanjang waktu. Manajer aset besar telah meluncurkan dana tertokenisasi, dan penyedia infrastruktur pasar menjalankan uji coba langsung untuk sekuritas tertokenisasi.",
+      "Hype dan risiko tetap ada. Banyak produk tertokenisasi masih meniru keuangan tradisional alih-alih memanfaatkan keunikan blockchain, dan bug smart contract, kustodi, serta celah kepatuhan itu nyata. Bagi bisnis, pendekatan yang sehat adalah uji coba satu kasus penggunaan spesifik seperti penyelesaian atau rekonsiliasi lebih cepat, dan memperlakukan audit keamanan serta tinjauan hukum sebagai bagian dari pembangunan, bukan pelengkap."
+    ],
+    "takeaways": [
+      "Stablecoin dipakai sebagai jalur penyelesaian, bukan hanya token perdagangan.",
+      "Aturan yang lebih jelas, terutama GENIUS Act AS, menarik institusi.",
+      "Surat utang dan dana tertokenisasi adalah kasus aset dunia nyata terdepan.",
+      "Uji coba secara sempit; audit smart contract dan libatkan hukum sejak awal."
+    ]
+  }
+}

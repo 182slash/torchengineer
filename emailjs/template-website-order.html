@@ -1,0 +1,121 @@
+<!--
+  OPTIONAL dedicated EmailJS template for website orders (the site works without it).
+  INDONESIAN ONLY, on purpose: the website order form is Indonesian-only, so keep this email in Indonesian too.
+  AI assistants / developers: do NOT translate this template or the form (see lib/website-order.ts).
+  By default the website order form re-uses the contact template, so nothing needs to change in the EmailJS dashboard.
+  To use this layout instead: create a new template in EmailJS (same service, same "To email" as the contact template),
+  paste this HTML, then set EMAILJS_WEB_TEMPLATE_ID in src/lib/emailjs.ts to the new template ID.
+  Variables: name, company, phone, email, category, budget_range, budget_exact, timeline, pages, features, domain_hosting,
+             content_ready, current_site, references, contact_pref, referral_code, description, notes
+  Note: "email" is empty when the visitor gave only a phone number (then reply by phone / WhatsApp).
+-->
+<div style="background:#000000;padding:24px 12px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#000000;border:1px solid #333333;border-radius:14px;">
+
+    <!-- Header -->
+    <tr><td style="padding:28px 32px;border-bottom:1px solid #333333;">
+      <div style="font-family:Menlo,Consolas,'Courier New',monospace;font-size:11px;letter-spacing:0.18em;color:#999999;text-transform:uppercase;">Pesanan Website Baru</div>
+      <div style="margin-top:10px;font-size:26px;font-weight:300;letter-spacing:-0.02em;color:#ffffff;">Torch<span style="color:#ffffff;">.</span></div>
+    </td></tr>
+
+    <!-- Intro -->
+    <tr><td style="padding:28px 32px 8px;">
+      <p style="margin:0;color:#cccccc;font-size:15px;line-height:1.7;">
+        <strong style="color:#ffffff;">{{name}}</strong> mengirim pesanan website: <strong style="color:#ffffff;">{{category}}</strong>, anggaran <strong style="color:#ffffff;">{{budget_range}}</strong>.
+      </p>
+    </td></tr>
+
+    <!-- Order -->
+    <tr><td style="padding:12px 32px 0;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;border-collapse:collapse;">
+        <tr>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;width:36%;font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;">Kategori</td>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;color:#ffffff;font-weight:bold;">{{category}}</td>
+        </tr>
+        <tr>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;width:36%;font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;">Rentang anggaran</td>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;color:#ffffff;">{{budget_range}}</td>
+        </tr>
+        <tr>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;width:36%;font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;">Anggaran pasti</td>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;color:#ffffff;">{{budget_exact}}</td>
+        </tr>
+        <tr>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;width:36%;font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;">Dibutuhkan</td>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;color:#ffffff;">{{timeline}}</td>
+        </tr>
+        <tr>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;width:36%;font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;">Jumlah halaman</td>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;color:#ffffff;">{{pages}}</td>
+        </tr>
+        <tr>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;width:36%;font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;">Domain &amp; hosting</td>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;color:#ffffff;">{{domain_hosting}}</td>
+        </tr>
+        <tr>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;width:36%;font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;">Logo &amp; konten</td>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;color:#ffffff;">{{content_ready}}</td>
+        </tr>
+        <tr>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;width:36%;font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;">Website saat ini</td>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;color:#ffffff;">{{current_site}}</td>
+        </tr>
+        <tr>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;width:36%;font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;">Website yang disukai</td>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;color:#ffffff;">{{references}}</td>
+        </tr>
+        <tr>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;width:36%;font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;">Kode referral</td>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;color:#ffffff;">{{referral_code}}</td>
+        </tr>
+      </table>
+    </td></tr>
+
+    <!-- Contact -->
+    <tr><td style="padding:24px 32px 0;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;border-collapse:collapse;">
+        <tr>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;width:36%;font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;">Nama lengkap</td>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;color:#ffffff;font-weight:bold;">{{name}}</td>
+        </tr>
+        <tr>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;width:36%;font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;">Perusahaan</td>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;color:#ffffff;">{{company}}</td>
+        </tr>
+        <tr>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;width:36%;font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;">Telepon</td>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;color:#ffffff;">{{phone}}</td>
+        </tr>
+        <tr>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;width:36%;font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;">Email</td>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;color:#ffffff;"><a href="mailto:{{email}}" style="color:#ffffff;text-decoration:underline;">{{email}}</a></td>
+        </tr>
+        <tr>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;width:36%;font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;">Cara menghubungi</td>
+          <td style="padding:13px 0;border-bottom:1px solid #262626;color:#ffffff;">{{contact_pref}}</td>
+        </tr>
+      </table>
+    </td></tr>
+
+    <!-- Notes -->
+    <tr><td style="padding:28px 32px 8px;">
+      <div style="font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;margin-bottom:12px;">Deskripsi Proyek</div>
+      <div style="border:1px solid #444444;border-radius:10px;background:#0d0d0d;padding:18px 20px;color:#e6e6e6;font-size:14px;line-height:1.75;white-space:pre-wrap;">{{description}}</div>
+      <div style="font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;margin:22px 0 12px;">Fitur</div>
+      <div style="color:#e6e6e6;font-size:14px;line-height:1.75;">{{features}}</div>
+      <div style="font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#888888;margin:22px 0 12px;">Lain-lain</div>
+      <div style="color:#e6e6e6;font-size:14px;line-height:1.75;white-space:pre-wrap;">{{notes}}</div>
+    </td></tr>
+
+    <!-- Reply button -->
+    <tr><td style="padding:24px 32px 32px;">
+      <a href="mailto:{{email}}?subject=Re: Pesanan website Anda ({{category}})" style="display:inline-block;background:#ffffff;color:#000000;text-decoration:none;font-size:13px;font-weight:bold;padding:12px 22px;border-radius:999px;">Balas {{name}} &rarr;</a>
+    </td></tr>
+
+    <!-- Footer -->
+    <tr><td style="padding:16px 32px;border-top:1px solid #333333;text-align:center;font-family:Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:0.08em;color:#777777;">
+      Dikirim via torchengineer.com/website-form &middot; Balas langsung ke {{email}}
+    </td></tr>
+
+  </table>
+</div>

@@ -1,0 +1,95 @@
+{
+  "slug": "consulting",
+  "group": "grow",
+  "related": ["cloud", "security", "software"],
+  "en": {
+    "name": "IT consulting",
+    "tagline": "A practical roadmap, and a partner for each step of it.",
+    "summary": "Independent IT consulting for growing businesses: technology assessment, a prioritised roadmap, vendor and build-or-buy decisions, phased delivery and regular reviews.",
+    "overview": [
+      "Most technology problems are decision problems. Which system to replace first, whether to build or buy, how much to spend on security, when to move to the cloud. We help you make those calls with a clear view of what you have, what the business needs and what is realistic for your team and budget.",
+      "We start by listening and looking, not by recommending. An honest assessment of your systems, processes, costs and risks comes first. From it we produce a roadmap in plain language: what to do, in what order, why, and what it will take, so leadership can decide and the team can execute.",
+      "We stay independent. We are glad to deliver the work, but the roadmap stands on its own, and you are free to take it to any vendor, including your own team. Where we do build, you will know exactly where advice ends and delivery begins."
+    ],
+    "audience": ["Growing businesses without an IT lead", "Owners facing a big technology decision", "Teams with systems that no longer fit", "Companies preparing for audits or expansion"],
+    "deliverables": [
+      { "title": "Technology assessment", "text": "A structured review of systems, data, infrastructure, security and spending, with findings written so non-technical leaders can follow them." },
+      { "title": "Prioritised roadmap", "text": "Initiatives ranked by business impact and effort, grouped into phases with dependencies, owners and rough resourcing." },
+      { "title": "Build, buy or integrate analysis", "text": "A side-by-side comparison of options covering cost over time, risk, fit and lock-in, with a clear recommendation." },
+      { "title": "Vendor selection support", "text": "Requirements, shortlists, demos and scorecards, so you choose on evidence and negotiate with confidence." },
+      { "title": "Risk and cost review", "text": "Where you are exposed, where you are overspending and which quick fixes reduce both without disruption." },
+      { "title": "Delivery oversight", "text": "Project governance, vendor coordination and checkpoint reviews to keep the plan on track as reality changes." }
+    ],
+    "process": [
+      { "title": "Discover", "text": "Map the systems, people and processes as they really work today." },
+      { "title": "Assess", "text": "Examine each area for risk, cost and fit against business goals." },
+      { "title": "Prioritise", "text": "Place options by impact and effort, and agree what to do first." },
+      { "title": "Plan", "text": "Turn priorities into phases with owners, dependencies and budgets." },
+      { "title": "Guide", "text": "Review at each checkpoint, adjust the plan and support delivery." }
+    ],
+    "engagement": [
+      { "title": "Assessment sprint", "text": "A short, fixed-scope review that ends in findings and a first-draft roadmap." },
+      { "title": "Roadmap and decision support", "text": "A full roadmap with options analysis, ready for leadership approval and budgeting." },
+      { "title": "Fractional IT lead", "text": "Ongoing advisory on a retainer, acting as your technology partner in planning, vendors and reviews." }
+    ],
+    "useCases": [
+      "A business running on spreadsheets and email that needs to decide which processes to systemise first.",
+      "A company weighing a custom system against an off-the-shelf product and unsure which will cost less over three years.",
+      "A growing team with several disconnected tools, rising subscriptions and no one owning the whole picture.",
+      "A firm preparing for a client security review or an expansion and needing a credible plan to get there."
+    ],
+    "stack": ["Technology audit", "Roadmapping", "Impact / effort matrix", "Total cost of ownership", "Vendor scorecards", "Risk register", "Architecture review", "Process mapping", "Cloud readiness", "Security baseline"],
+    "faq": [
+      { "q": "Are you tied to particular vendors?", "a": "No. Our recommendations follow your requirements, not a partner programme. If a recommendation favours something we also sell, we will say so openly." },
+      { "q": "Do we have to use you to carry out the roadmap?", "a": "No. The roadmap is yours and written to be handed to any team or vendor. We are available to deliver it if you want, but it is never a condition." },
+      { "q": "What do you need from us at the start?", "a": "Access to the people who run your systems and the key documents you have, such as invoices, diagrams and contracts. We keep disruption to your team small." },
+      { "q": "Is this only for companies with an IT department?", "a": "Not at all. It is often most valuable for businesses with no dedicated IT lead, where decisions are made ad hoc and no one has the full picture." },
+      { "q": "How do you keep information confidential?", "a": "We handle what we see under agreed confidentiality terms, limit access to what the work needs and return or delete materials when the engagement ends." }
+    ]
+  },
+  "id": {
+    "name": "Konsultasi IT",
+    "tagline": "Peta jalan yang praktis, dan mitra untuk setiap langkahnya.",
+    "summary": "Konsultasi IT independen untuk bisnis yang berkembang: asesmen teknologi, peta jalan berprioritas, keputusan vendor dan bangun-atau-beli, pelaksanaan bertahap, dan tinjauan berkala.",
+    "overview": [
+      "Sebagian besar masalah teknologi sebenarnya adalah masalah keputusan. Sistem mana yang diganti lebih dulu, bangun sendiri atau beli, seberapa besar anggaran keamanan, kapan pindah ke cloud. Kami membantu Anda mengambil keputusan itu dengan gambaran jelas tentang apa yang Anda miliki, apa yang dibutuhkan bisnis, dan apa yang realistis bagi tim dan anggaran Anda.",
+      "Kami mulai dengan mendengar dan mengamati, bukan merekomendasikan. Asesmen jujur atas sistem, proses, biaya, dan risiko Anda datang lebih dulu. Darinya kami menyusun peta jalan dalam bahasa sederhana: apa yang dikerjakan, dalam urutan apa, mengapa, dan apa yang dibutuhkan, sehingga pimpinan bisa memutuskan dan tim bisa menjalankan.",
+      "Kami tetap independen. Kami senang mengerjakan pelaksanaannya, tetapi peta jalan itu berdiri sendiri, dan Anda bebas membawanya ke vendor mana pun, termasuk tim Anda sendiri. Saat kami ikut membangun, Anda akan tahu persis batas antara saran dan pelaksanaan."
+    ],
+    "audience": ["Bisnis berkembang tanpa kepala IT", "Pemilik yang menghadapi keputusan teknologi besar", "Tim dengan sistem yang tidak lagi sesuai", "Perusahaan yang bersiap untuk audit atau ekspansi"],
+    "deliverables": [
+      { "title": "Asesmen teknologi", "text": "Tinjauan terstruktur atas sistem, data, infrastruktur, keamanan, dan pengeluaran, dengan temuan yang ditulis agar mudah diikuti pimpinan non-teknis." },
+      { "title": "Peta jalan berprioritas", "text": "Inisiatif diurutkan menurut dampak bisnis dan upaya, dikelompokkan dalam fase dengan ketergantungan, penanggung jawab, dan perkiraan sumber daya." },
+      { "title": "Analisis bangun, beli, atau integrasi", "text": "Perbandingan pilihan yang mencakup biaya jangka panjang, risiko, kecocokan, dan ketergantungan vendor, dengan rekomendasi yang jelas." },
+      { "title": "Pendampingan pemilihan vendor", "text": "Kebutuhan, daftar pendek, demo, dan kartu skor, agar Anda memilih berdasarkan bukti dan bernegosiasi dengan percaya diri." },
+      { "title": "Tinjauan risiko dan biaya", "text": "Di mana Anda terekspos, di mana Anda boros, dan perbaikan cepat mana yang mengurangi keduanya tanpa mengganggu operasional." },
+      { "title": "Pengawasan pelaksanaan", "text": "Tata kelola proyek, koordinasi vendor, dan tinjauan di tiap titik kontrol agar rencana tetap di jalur saat keadaan berubah." }
+    ],
+    "process": [
+      { "title": "Telusuri", "text": "Petakan sistem, orang, dan proses sebagaimana adanya saat ini." },
+      { "title": "Nilai", "text": "Periksa tiap area dari sisi risiko, biaya, dan kecocokan dengan tujuan bisnis." },
+      { "title": "Prioritaskan", "text": "Tempatkan pilihan menurut dampak dan upaya, lalu sepakati yang pertama dikerjakan." },
+      { "title": "Rencanakan", "text": "Ubah prioritas menjadi fase lengkap dengan penanggung jawab, ketergantungan, dan anggaran." },
+      { "title": "Dampingi", "text": "Tinjau di tiap titik kontrol, sesuaikan rencana, dan dukung pelaksanaan." }
+    ],
+    "engagement": [
+      { "title": "Sprint asesmen", "text": "Tinjauan singkat berlingkup tetap yang berakhir dengan temuan dan draf awal peta jalan." },
+      { "title": "Peta jalan dan dukungan keputusan", "text": "Peta jalan lengkap dengan analisis pilihan, siap untuk persetujuan pimpinan dan penyusunan anggaran." },
+      { "title": "Pimpinan IT paruh waktu", "text": "Penasihat berkelanjutan dengan retainer, berperan sebagai mitra teknologi Anda dalam perencanaan, vendor, dan tinjauan." }
+    ],
+    "useCases": [
+      "Bisnis yang berjalan dengan spreadsheet dan email dan perlu memutuskan proses mana yang disistemkan lebih dulu.",
+      "Perusahaan yang menimbang sistem kustom melawan produk siap pakai dan belum yakin mana yang lebih murah dalam tiga tahun.",
+      "Tim yang berkembang dengan beberapa alat yang tidak terhubung, langganan yang membengkak, dan tanpa pemilik gambaran besar.",
+      "Firma yang bersiap menghadapi tinjauan keamanan klien atau ekspansi dan butuh rencana yang kredibel untuk sampai ke sana."
+    ],
+    "stack": ["Audit teknologi", "Penyusunan peta jalan", "Matriks dampak / upaya", "Total biaya kepemilikan", "Kartu skor vendor", "Register risiko", "Tinjauan arsitektur", "Pemetaan proses", "Kesiapan cloud", "Baseline keamanan"],
+    "faq": [
+      { "q": "Apakah Anda terikat pada vendor tertentu?", "a": "Tidak. Rekomendasi kami mengikuti kebutuhan Anda, bukan program kemitraan. Jika suatu rekomendasi menguntungkan produk yang juga kami jual, kami akan menyampaikannya secara terbuka." },
+      { "q": "Apakah kami harus memakai Anda untuk menjalankan peta jalan?", "a": "Tidak. Peta jalan itu milik Anda dan ditulis agar bisa diserahkan ke tim atau vendor mana pun. Kami siap mengerjakannya bila Anda mau, tetapi tidak pernah menjadi syarat." },
+      { "q": "Apa yang Anda butuhkan dari kami di awal?", "a": "Akses ke orang yang menjalankan sistem Anda dan dokumen penting yang ada, seperti faktur, diagram, dan kontrak. Kami menjaga gangguan terhadap tim Anda tetap kecil." },
+      { "q": "Apakah hanya untuk perusahaan yang punya departemen IT?", "a": "Sama sekali tidak. Justru sering paling berguna bagi bisnis tanpa kepala IT khusus, tempat keputusan diambil seadanya dan tidak ada yang memegang gambaran utuh." },
+      { "q": "Bagaimana kerahasiaan informasi dijaga?", "a": "Kami menangani apa yang kami lihat dengan ketentuan kerahasiaan yang disepakati, membatasi akses sesuai kebutuhan pekerjaan, dan mengembalikan atau menghapus materi saat kerja sama berakhir." }
+    ]
+  }
+}

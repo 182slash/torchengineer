@@ -1,0 +1,129 @@
+{
+  "seq": 2,
+  "slug": "ticketing-system",
+  "name": "Ticketing-System",
+  "year": "2026",
+  "date": "2026-09-29",
+  "en": {
+    "category": "Public-Sector IT Support",
+    "summary": "A ticketing platform that routes on-site IT support requests to the right team and the right location.",
+    "overview": [
+      "A web-based ticketing system built for an institutional environment, where staff submit IT support requests and technical personnel track them through to resolution.",
+      "The scope covers request intake, status tracking, role-based views, and a mobile-friendly interface for staff working across multiple physical sites."
+    ],
+    "concept": {
+      "vision": "Make every support request visible, routed, and accountable from submission to closure.",
+      "problems": [
+        "Requests arriving through informal channels and getting lost",
+        "Technical staff not knowing which site needs attention",
+        "No clear view of what is open, urgent, or resolved"
+      ],
+      "approach": "A single intake form that captures context up front, a role-aware workflow for support staff, and clear visual cues so users can see their own open requests at a glance."
+    },
+    "structure": {
+      "caption": "High-level view. Components and relationships only.",
+      "layers": [
+        {
+          "label": "Users",
+          "items": [
+            "Requesters",
+            "Technical support",
+            "Administrators"
+          ]
+        },
+        {
+          "label": "Application",
+          "items": [
+            "Request intake",
+            "Workflow & status",
+            "Role-based access"
+          ]
+        },
+        {
+          "label": "Foundation",
+          "items": [
+            "Identity sign-in",
+            "Data store",
+            "Notifications"
+          ]
+        }
+      ]
+    },
+    "approach": {
+      "intro": "Operational clarity and safe change management came first.",
+      "principles": [
+        "Role-based access with minimal privilege",
+        "Mobile-first lists with collapsible filtering",
+        "Changes shipped without disrupting live use",
+        "Multiple sign-in methods for varied user needs"
+      ],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Managed database",
+        "Cloud hosting"
+      ]
+    }
+  },
+  "id": {
+    "category": "Dukungan TI Sektor Publik",
+    "summary": "Platform tiket yang mengarahkan permintaan dukungan TI di lokasi ke tim dan lokasi yang tepat.",
+    "overview": [
+      "Sistem tiket berbasis web yang dibangun untuk lingkungan institusional, tempat staf mengajukan permintaan dukungan TI dan tim teknis melacaknya hingga selesai.",
+      "Cakupannya meliputi pengajuan permintaan, pelacakan status, tampilan berbasis peran, dan antarmuka ramah ponsel bagi staf yang bekerja di beberapa lokasi fisik."
+    ],
+    "concept": {
+      "vision": "Membuat setiap permintaan dukungan terlihat, terarah, dan akuntabel dari pengajuan hingga penutupan.",
+      "problems": [
+        "Permintaan masuk lewat kanal informal lalu terlewat",
+        "Tim teknis tidak tahu lokasi mana yang perlu ditangani",
+        "Tidak ada gambaran jelas tentang apa yang terbuka, mendesak, atau selesai"
+      ],
+      "approach": "Satu formulir pengajuan yang menangkap konteks sejak awal, alur kerja berbasis peran untuk staf dukungan, dan penanda visual yang jelas agar pengguna melihat permintaan terbukanya sekilas."
+    },
+    "structure": {
+      "caption": "Gambaran tingkat tinggi. Hanya komponen dan relasi.",
+      "layers": [
+        {
+          "label": "Pengguna",
+          "items": [
+            "Pemohon",
+            "Dukungan teknis",
+            "Administrator"
+          ]
+        },
+        {
+          "label": "Aplikasi",
+          "items": [
+            "Pengajuan permintaan",
+            "Alur kerja & status",
+            "Akses berbasis peran"
+          ]
+        },
+        {
+          "label": "Fondasi",
+          "items": [
+            "Masuk dengan identitas",
+            "Penyimpanan data",
+            "Notifikasi"
+          ]
+        }
+      ]
+    },
+    "approach": {
+      "intro": "Kejelasan operasional dan manajemen perubahan yang aman menjadi prioritas.",
+      "principles": [
+        "Akses berbasis peran dengan hak minimal",
+        "Daftar mobile-first dengan filter yang dapat dilipat",
+        "Perubahan dirilis tanpa mengganggu penggunaan langsung",
+        "Beragam metode masuk untuk kebutuhan pengguna yang berbeda"
+      ],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Database terkelola",
+        "Cloud hosting"
+      ]
+    }
+  }
+}

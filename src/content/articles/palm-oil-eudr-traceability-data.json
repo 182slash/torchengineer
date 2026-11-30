@@ -1,0 +1,47 @@
+{
+  "seq": 7,
+  "slug": "palm-oil-eudr-traceability-data",
+  "date": "2026-10-14",
+  "readMin": 5,
+  "image": "/articles/palm.webp",
+  "imageAlt": {
+    "en": "Monochrome isometric plantation plots with a location pin linked to a data server stack",
+    "id": "Petak perkebunan isometrik monokrom dengan penanda lokasi yang terhubung ke tumpukan server data"
+  },
+  "en": {
+    "topic": "Palm Oil",
+    "title": "Palm oil's next export requirement is data",
+    "dek": "The EU deforestation rule starts to apply on 30 December 2026. For Indonesian palm oil, compliance is mostly a data and systems problem.",
+    "body": [
+      "The EU Deforestation Regulation covers palm oil along with cattle, cocoa, coffee, rubber, soy and wood. After a delay and a simplification, it applies from 30 December 2026 to large and medium-sized companies, and from 30 June 2027 to most micro and small enterprises. The core goal is unchanged: products placed on the EU market must be deforestation-free and legal, and the company must be able to prove it.",
+      "Proof is made of data. Due diligence still means collecting plot-level geolocation, supplier identity, production date and evidence of legality. Only the operator that first places a product on the EU market files the due diligence statement, but every operator must keep records of its suppliers and customers for five years. Micro and small primary operators get some relief, such as a postal address in place of coordinates where it clearly matches the plot. The Commission has also proposed adding some palm oil derivatives, such as palm oil soap, to the scope, which is still a draft.",
+      "Indonesia is framing the rule as more than a compliance burden. In early October the Agriculture Ministry, through the Directorate General of Plantations, said accurate data, digitalisation, traceability systems and smallholder capacity are what global markets now require. It is also promoting landscape-based commodity grading, and a programme with FAO and UNDP is working with five districts: Aceh Tengah, Mandailing Natal, Sanggau, Luwu and Sorong.",
+      "From an IT point of view, the hard part is the first mile. A mill buys fruit from many smallholders through collectors, so a shipment has to be traced back to plots whose boundaries, ownership and legality are recorded and checked. That calls for mobile data capture that works offline, a geospatial database that can detect overlapping or invalid plots, tracking of fresh fruit bunches through the mill, and a reliable way to hand the right data to buyers and to the EU system.",
+      "The practical order of work follows from that. Start with the data model and who owns each record, pilot on one mill and its supply base, and design the tools for the farmer using them, not only for the auditor reading the report. Data quality will matter more than any dashboard built on top of it."
+    ],
+    "takeaways": [
+      "The EU rule applies from 30 December 2026 to large and medium companies, and from 30 June 2027 to most micro and small ones.",
+      "Plot-level geolocation, supplier identity and legality evidence are the core data.",
+      "Indonesia is pushing digitalisation, traceability and landscape-based grading.",
+      "The hard part is the smallholder first mile; data quality beats dashboards."
+    ]
+  },
+  "id": {
+    "topic": "Kelapa Sawit",
+    "title": "Syarat ekspor berikutnya bagi sawit adalah data",
+    "dek": "Aturan deforestasi Uni Eropa mulai berlaku pada 30 Desember 2026. Bagi sawit Indonesia, kepatuhan sebagian besar adalah soal data dan sistem.",
+    "body": [
+      "Peraturan Deforestasi Uni Eropa (EUDR) mencakup kelapa sawit bersama sapi, kakao, kopi, karet, kedelai, dan kayu. Setelah ditunda dan disederhanakan, aturan ini berlaku mulai 30 Desember 2026 bagi perusahaan besar dan menengah, serta mulai 30 Juni 2027 bagi sebagian besar usaha mikro dan kecil. Tujuan intinya tidak berubah: produk yang dipasarkan di UE harus bebas deforestasi dan legal, dan perusahaan harus mampu membuktikannya.",
+      "Buktinya berupa data. Uji tuntas tetap berarti mengumpulkan geolokasi tingkat petak, identitas pemasok, tanggal produksi, dan bukti legalitas. Hanya operator yang pertama kali menempatkan produk di pasar UE yang menyampaikan pernyataan uji tuntas, tetapi setiap operator wajib menyimpan catatan pemasok dan pelanggannya selama lima tahun. Operator primer mikro dan kecil mendapat keringanan, misalnya alamat pos sebagai pengganti koordinat bila jelas sesuai dengan petaknya. Komisi Eropa juga mengusulkan penambahan beberapa turunan sawit, seperti sabun sawit, ke dalam cakupan, yang masih berupa rancangan.",
+      "Indonesia membingkai aturan ini lebih dari sekadar beban kepatuhan. Pada awal Oktober, Kementerian Pertanian melalui Direktorat Jenderal Perkebunan menyatakan bahwa data yang akurat, digitalisasi, sistem ketertelusuran, dan kapasitas petani kecil adalah yang kini dituntut pasar global. Kementerian juga mendorong penilaian mutu komoditas berbasis lanskap, dan sebuah program bersama FAO dan UNDP bekerja di lima kabupaten: Aceh Tengah, Mandailing Natal, Sanggau, Luwu, dan Sorong.",
+      "Dari sisi IT, bagian tersulit adalah mil pertama. Pabrik membeli buah dari banyak petani kecil lewat pengepul, sehingga satu pengiriman harus dapat ditelusuri ke petak yang batas, kepemilikan, dan legalitasnya tercatat dan diperiksa. Itu menuntut pengumpulan data lewat ponsel yang berfungsi offline, basis data geospasial yang dapat mendeteksi petak yang tumpang tindih atau tidak valid, pelacakan tandan buah segar di dalam pabrik, serta cara yang andal untuk menyerahkan data yang tepat kepada pembeli dan ke sistem UE.",
+      "Urutan kerja praktisnya mengikuti dari situ. Mulailah dari model data dan siapa pemilik tiap catatan, uji coba pada satu pabrik beserta basis pemasoknya, dan rancang alatnya untuk petani yang memakainya, bukan hanya untuk auditor yang membaca laporan. Kualitas data akan lebih penting daripada dasbor apa pun yang dibangun di atasnya."
+    ],
+    "takeaways": [
+      "Aturan UE berlaku mulai 30 Desember 2026 bagi perusahaan besar dan menengah, dan 30 Juni 2027 bagi sebagian besar usaha mikro dan kecil.",
+      "Geolokasi tingkat petak, identitas pemasok, dan bukti legalitas adalah data intinya.",
+      "Indonesia mendorong digitalisasi, ketertelusuran, dan penilaian mutu berbasis lanskap.",
+      "Bagian tersulit adalah mil pertama petani kecil; kualitas data mengalahkan dasbor."
+    ]
+  }
+}

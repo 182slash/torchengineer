@@ -1,0 +1,132 @@
+{
+  "published": true,
+  "featured": true,
+  "order": 1,
+  "slug": "corporate-website",
+  "year": "2026",
+  "category": "web",
+  "client": "[Client Name]",
+  "url": "https://example.com",
+  "cover": "cover",
+  "screenshots": [
+    {
+      "file": "shot-1",
+      "en": "Home page",
+      "id": "Halaman beranda"
+    },
+    {
+      "file": "shot-2",
+      "en": "Services overview",
+      "id": "Ringkasan layanan"
+    },
+    {
+      "file": "shot-3",
+      "en": "Case study page",
+      "id": "Halaman studi kasus"
+    },
+    {
+      "file": "shot-4",
+      "en": "Mobile view",
+      "id": "Tampilan seluler"
+    }
+  ],
+  "stack": [
+    "Next.js",
+    "TypeScript",
+    "Tailwind CSS",
+    "Vercel",
+    "Google Analytics"
+  ],
+  "en": {
+    "title": "Corporate Website Redesign",
+    "tagline": "A fast, bilingual company website that finally looks like the business behind it.",
+    "summary": "Placeholder case study: a corporate website redesign with bilingual content, SEO foundations and a fast static build.",
+    "industry": "Professional services",
+    "role": "Design, development, SEO",
+    "duration": "6 weeks",
+    "overview": [
+      "Replace this paragraph with a short story of the client and what they needed. Two or three sentences are enough: who they are, what was wrong before, and what the goal was.",
+      "Add a second paragraph about the scope: pages delivered, languages, integrations, and anything the client cares about, such as speed or lead generation."
+    ],
+    "challenge": "Describe the main problem here: an outdated site, slow pages, no clear way for visitors to get in touch, or content that was hard to update.",
+    "solution": "Describe what you built and why: the structure, the tools, and the decisions that solved the problem.",
+    "features": [
+      {
+        "title": "Bilingual content",
+        "text": "English and Indonesian versions that switch instantly."
+      },
+      {
+        "title": "SEO foundations",
+        "text": "Clean structure, metadata, sitemap and structured data."
+      },
+      {
+        "title": "Lead capture",
+        "text": "Contact form and WhatsApp button wired to the sales team."
+      },
+      {
+        "title": "Easy updates",
+        "text": "Content edited in plain files, no developer needed for text changes."
+      }
+    ],
+    "results": [
+      {
+        "value": "00%",
+        "label": "Faster page load"
+      },
+      {
+        "value": "0x",
+        "label": "More enquiries"
+      },
+      {
+        "value": "00",
+        "label": "Pages delivered"
+      }
+    ]
+  },
+  "id": {
+    "title": "Redesain Website Perusahaan",
+    "tagline": "Website perusahaan dwibahasa yang cepat, dan akhirnya mencerminkan bisnis di baliknya.",
+    "summary": "Contoh studi kasus: redesain website perusahaan dengan konten dwibahasa, fondasi SEO, dan build statis yang cepat.",
+    "industry": "Jasa profesional",
+    "role": "Desain, pengembangan, SEO",
+    "duration": "6 minggu",
+    "overview": [
+      "Ganti paragraf ini dengan cerita singkat tentang klien dan kebutuhannya. Dua atau tiga kalimat cukup: siapa mereka, apa masalah sebelumnya, dan apa tujuannya.",
+      "Tambahkan paragraf kedua tentang cakupan pekerjaan: halaman yang dikerjakan, bahasa, integrasi, dan hal yang penting bagi klien seperti kecepatan atau perolehan prospek."
+    ],
+    "challenge": "Jelaskan masalah utamanya di sini: situs usang, halaman lambat, tidak ada cara jelas untuk menghubungi, atau konten yang sulit diperbarui.",
+    "solution": "Jelaskan apa yang dibangun dan alasannya: struktur, alat, dan keputusan yang menyelesaikan masalah.",
+    "features": [
+      {
+        "title": "Konten dwibahasa",
+        "text": "Versi Inggris dan Indonesia yang berganti seketika."
+      },
+      {
+        "title": "Fondasi SEO",
+        "text": "Struktur rapi, metadata, sitemap, dan data terstruktur."
+      },
+      {
+        "title": "Penjaringan prospek",
+        "text": "Formulir kontak dan tombol WhatsApp terhubung ke tim penjualan."
+      },
+      {
+        "title": "Mudah diperbarui",
+        "text": "Konten diubah lewat file sederhana, perubahan teks tanpa developer."
+      }
+    ],
+    "results": [
+      {
+        "value": "00%",
+        "label": "Pemuatan halaman lebih cepat"
+      },
+      {
+        "value": "0x",
+        "label": "Lebih banyak permintaan"
+      },
+      {
+        "value": "00",
+        "label": "Halaman dikerjakan"
+      }
+    ]
+  }
+}

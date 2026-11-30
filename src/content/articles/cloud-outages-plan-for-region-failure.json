@@ -1,0 +1,47 @@
+{
+  "seq": 13,
+  "slug": "cloud-outages-plan-for-region-failure",
+  "date": "2026-10-14",
+  "readMin": 4,
+  "image": "/articles/cloud.webp",
+  "imageAlt": {
+    "en": "Monochrome cloud with a broken outline above uneven status bars",
+    "id": "Awan monokrom dengan garis tepi terputus di atas bar status yang tidak rata"
+  },
+  "en": {
+    "topic": "Cloud",
+    "title": "Three outages in a month: plan for the region to fail",
+    "dek": "A 12-hour Google Cloud Storage incident, a long Salesforce disruption and physical damage to Yandex data centers point to the same lesson: resilience has to be designed, not assumed.",
+    "body": [
+      "On 8 October, Google Cloud Storage in us-central1 had elevated latency and errors on uploads and writes for 12 hours and 30 minutes, from 11:00 to 23:30 UTC. Google's preliminary report points to resource exhaustion on backend storage nodes after a traffic optimisation, plus a separate metadata database issue. IncidentHub counted four downstream services that named the incident as a cause.",
+      "Earlier, on 16 September, Salesforce had an outage lasting 7 hours and 36 minutes across multiple regions, and some customers could not even open a support case to report it. A few days later its Data Cloud activations in US-east-1 were disrupted for almost 14 hours, which Salesforce attributed to a third-party cloud storage service.",
+      "The third case is different in kind. Yandex said drone attacks damaged three of its data centers between 8 and 11 October, shutting down two and degrading a third. NetBlocks measured Yandex Cloud connectivity at about 30 percent of normal on 11 October, and Yandex told customers to use alternative disaster recovery plans. Whatever one's view of the conflict, it is a reminder that a region is a physical place.",
+      "The common thread is hidden dependency. A SaaS product you rely on may itself sit on someone else's storage, and a green status page does not prove that your customers can complete a purchase or file a ticket.",
+      "Practical steps are unglamorous: map which of your services depend on which provider and region, keep backups outside the account and provider that hold the primary data, rehearse a restore rather than trusting the backup job, give critical workloads a tested second region, and keep an incident communication channel that does not run on the platform that is down."
+    ],
+    "takeaways": [
+      "Google Cloud Storage us-central1 had a 12 hour 30 minute write and upload incident on 8 October.",
+      "Salesforce's 16 September outage lasted 7 hours 36 minutes, and customers struggled to open support cases.",
+      "Physical damage to Yandex data centers shows regions can fail for non-software reasons.",
+      "Map dependencies, store backups elsewhere, rehearse restores and test a second region."
+    ]
+  },
+  "id": {
+    "topic": "Cloud",
+    "title": "Tiga gangguan dalam sebulan: rencanakan skenario satu region gagal",
+    "dek": "Insiden Google Cloud Storage selama 12 jam, gangguan panjang Salesforce, dan kerusakan fisik pada pusat data Yandex menunjuk pada pelajaran yang sama: ketahanan harus dirancang, bukan diasumsikan.",
+    "body": [
+      "Pada 8 Oktober, Google Cloud Storage di us-central1 mengalami latensi dan galat yang meningkat pada unggah dan penulisan selama 12 jam 30 menit, dari pukul 11.00 hingga 23.30 UTC. Laporan awal Google menunjuk pada kehabisan sumber daya di node penyimpanan backend setelah sebuah optimasi lalu lintas, ditambah masalah terpisah pada basis data metadata. IncidentHub mencatat empat layanan hilir yang menyebut insiden ini sebagai penyebab.",
+      "Sebelumnya, pada 16 September, Salesforce mengalami gangguan selama 7 jam 36 menit di beberapa region, dan sebagian pelanggan bahkan tidak dapat membuka tiket dukungan untuk melaporkannya. Beberapa hari kemudian, aktivasi Data Cloud di US-east-1 terganggu hampir 14 jam, yang menurut Salesforce disebabkan oleh layanan penyimpanan cloud pihak ketiga.",
+      "Kasus ketiga berbeda jenisnya. Yandex menyatakan serangan drone merusak tiga pusat datanya antara 8 dan 11 Oktober, mematikan dua di antaranya dan menurunkan kinerja satu lainnya. NetBlocks mengukur konektivitas Yandex Cloud sekitar 30 persen dari normal pada 11 Oktober, dan Yandex meminta pelanggan memakai rencana pemulihan bencana alternatif. Apa pun pandangan terhadap konfliknya, ini pengingat bahwa sebuah region adalah tempat fisik.",
+      "Benang merahnya adalah ketergantungan tersembunyi. Produk SaaS yang Anda andalkan bisa saja berdiri di atas penyimpanan milik pihak lain, dan halaman status yang hijau tidak membuktikan bahwa pelanggan Anda dapat menyelesaikan pembelian atau membuat tiket.",
+      "Langkah praktisnya tidak glamor: petakan layanan Anda bergantung pada penyedia dan region mana, simpan cadangan di luar akun dan penyedia yang menyimpan data utama, latih proses pemulihan alih-alih hanya percaya pada tugas pencadangan, beri beban kerja kritis region kedua yang sudah diuji, dan siapkan kanal komunikasi insiden yang tidak berjalan di platform yang sedang down."
+    ],
+    "takeaways": [
+      "Google Cloud Storage us-central1 mengalami insiden tulis dan unggah selama 12 jam 30 menit pada 8 Oktober.",
+      "Gangguan Salesforce pada 16 September berlangsung 7 jam 36 menit, dan pelanggan kesulitan membuka tiket dukungan.",
+      "Kerusakan fisik pada pusat data Yandex menunjukkan region bisa gagal karena sebab non-perangkat lunak.",
+      "Petakan ketergantungan, simpan cadangan di tempat lain, latih pemulihan, dan uji region kedua."
+    ]
+  }
+}

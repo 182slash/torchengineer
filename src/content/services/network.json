@@ -1,0 +1,95 @@
+{
+  "slug": "network",
+  "group": "run",
+  "related": ["security", "cloud", "consulting"],
+  "en": {
+    "name": "Network",
+    "tagline": "Wired and wireless infrastructure that stays up.",
+    "summary": "Network design, installation and support for offices, warehouses and campuses: structured cabling, switching, enterprise Wi-Fi, VPN, firewalls and 24/7 monitoring.",
+    "overview": [
+      "A network is the thing nobody notices until it fails. We design and build the wired and wireless infrastructure your business runs on, then keep it healthy: structured cabling, switching and routing, enterprise Wi-Fi, secure remote access, and the monitoring that tells us about a fault before your team does.",
+      "We start with how your people actually work: where they sit, what they connect, which systems cannot go down. The design follows from that, with redundancy where an outage would hurt and simplicity everywhere else, so the result is easy to run and easy to grow.",
+      "Everything is documented. You receive an as-built diagram, an addressing plan and the configuration backups, so the network never depends on one person's memory, ours included."
+    ],
+    "audience": ["Offices and branch networks", "Warehouses and factories", "Clinics and schools", "Retail and multi-site businesses"],
+    "deliverables": [
+      { "title": "Site survey and design", "text": "Floor-by-floor survey, Wi-Fi coverage plan, capacity sizing and a topology diagram you can review before anything is bought." },
+      { "title": "Structured cabling and racks", "text": "Neatly run, labelled and tested copper and fibre, with racks and patch panels that the next technician can understand at a glance." },
+      { "title": "Switching, routing and Wi-Fi", "text": "Core and access switches, routing and enterprise wireless configured for roaming, performance and clean segmentation." },
+      { "title": "Secure remote access", "text": "Site-to-site and remote-worker VPN, firewall policy and guest isolation so outside access is deliberate, not accidental." },
+      { "title": "Monitoring and alerting", "text": "Link, device and bandwidth monitoring with alerts to the right person, plus a regular health summary in plain language." },
+      { "title": "Documentation and handover", "text": "As-built diagrams, address plan, credentials vault handover and configuration backups, so you own the network outright." }
+    ],
+    "process": [
+      { "title": "Survey", "text": "Map the site, measure signal, and record what must never go down." },
+      { "title": "Design", "text": "Plan layers, redundant paths and capacity, and agree the bill of materials." },
+      { "title": "Install", "text": "Rack, cable, test and label every link, then place the access points." },
+      { "title": "Secure", "text": "Segment with VLANs, apply firewall policy and tune wireless roaming." },
+      { "title": "Monitor", "text": "Watch every link, re-route around faults and report on health." }
+    ],
+    "engagement": [
+      { "title": "New build or relocation", "text": "A fixed-scope project from survey to handover, ideal for a new office, a move or a full refresh." },
+      { "title": "Upgrade and fix", "text": "Targeted work on a weak spot: dead Wi-Fi zones, slow links, an ageing switch stack or a messy rack." },
+      { "title": "Managed support", "text": "Ongoing monitoring, patching and on-call response on a recurring plan, with a named point of contact." }
+    ],
+    "useCases": [
+      "A growing office where Wi-Fi drops in meeting rooms and the single switch is a single point of failure.",
+      "A warehouse that needs coverage across racking aisles for handheld scanners without dead spots.",
+      "A multi-branch business that wants one secure, consistently configured network instead of several ad-hoc ones.",
+      "A clinic that must separate patient-facing guest Wi-Fi from internal systems and keep working through a link failure."
+    ],
+    "stack": ["Cisco", "MikroTik", "Ubiquiti", "Fortinet", "Aruba", "WireGuard", "IPsec VPN", "VLAN / QoS", "Zabbix", "Grafana", "Cat6A / fibre"],
+    "faq": [
+      { "q": "Do you work with the equipment we already have?", "a": "Yes where it makes sense. We audit what you own first and reuse it when it is sound, replacing only what is end-of-life, unsupported or a real bottleneck." },
+      { "q": "Can you build in a way that avoids downtime during the cut-over?", "a": "We stage and test the new network alongside the old one and plan the switch-over for a quiet window, with a tested rollback path in case something misbehaves." },
+      { "q": "How is redundancy decided?", "a": "By asking what an hour of downtime costs for each system. Critical paths get a second link or device; the rest stays simple so it is cheaper to run." },
+      { "q": "Who owns the configuration and documentation?", "a": "You do. We hand over diagrams, address plans and configuration backups at the end of every project." },
+      { "q": "Do you offer ongoing support after installation?", "a": "Yes. Managed support covers monitoring, firmware updates and incident response, and you can start it at any time after the build." }
+    ]
+  },
+  "id": {
+    "name": "Jaringan",
+    "tagline": "Infrastruktur kabel dan nirkabel yang selalu menyala.",
+    "summary": "Desain, instalasi, dan dukungan jaringan untuk kantor, gudang, dan kampus: kabel terstruktur, switching, Wi-Fi enterprise, VPN, firewall, dan pemantauan 24/7.",
+    "overview": [
+      "Jaringan adalah hal yang tidak dipikirkan siapa pun sampai ia gagal. Kami merancang dan membangun infrastruktur kabel dan nirkabel yang menopang bisnis Anda, lalu menjaganya tetap sehat: kabel terstruktur, switching dan routing, Wi-Fi enterprise, akses jarak jauh yang aman, serta pemantauan yang memberi tahu kami tentang gangguan sebelum tim Anda merasakannya.",
+      "Kami mulai dari cara kerja tim Anda yang sebenarnya: di mana mereka duduk, apa yang mereka sambungkan, dan sistem mana yang tidak boleh mati. Desain mengikuti kebutuhan itu, dengan redundansi di tempat yang gangguannya paling merugikan dan kesederhanaan di tempat lain, sehingga mudah dioperasikan dan mudah dikembangkan.",
+      "Semuanya didokumentasikan. Anda menerima diagram as-built, rencana pengalamatan, dan cadangan konfigurasi, sehingga jaringan tidak pernah bergantung pada ingatan satu orang, termasuk kami."
+    ],
+    "audience": ["Kantor dan jaringan cabang", "Gudang dan pabrik", "Klinik dan sekolah", "Ritel dan bisnis multi-lokasi"],
+    "deliverables": [
+      { "title": "Survei lokasi dan desain", "text": "Survei per lantai, rencana cakupan Wi-Fi, perhitungan kapasitas, dan diagram topologi yang bisa Anda tinjau sebelum apa pun dibeli." },
+      { "title": "Kabel terstruktur dan rak", "text": "Tembaga dan fiber yang ditarik rapi, diberi label, dan diuji, dengan rak dan patch panel yang mudah dipahami teknisi berikutnya." },
+      { "title": "Switching, routing, dan Wi-Fi", "text": "Switch core dan akses, routing, serta wireless enterprise yang dikonfigurasi untuk roaming, performa, dan segmentasi yang bersih." },
+      { "title": "Akses jarak jauh yang aman", "text": "VPN site-to-site dan untuk pekerja jarak jauh, kebijakan firewall, dan isolasi tamu agar akses dari luar disengaja, bukan kebetulan." },
+      { "title": "Pemantauan dan peringatan", "text": "Pemantauan link, perangkat, dan bandwidth dengan peringatan ke orang yang tepat, plus ringkasan kesehatan berkala dalam bahasa sederhana." },
+      { "title": "Dokumentasi dan serah terima", "text": "Diagram as-built, rencana alamat, serah terima kredensial, dan cadangan konfigurasi, sehingga jaringan sepenuhnya milik Anda." }
+    ],
+    "process": [
+      { "title": "Survei", "text": "Petakan lokasi, ukur sinyal, dan catat apa yang tidak boleh mati." },
+      { "title": "Desain", "text": "Rencanakan lapisan, jalur cadangan, dan kapasitas, lalu sepakati daftar perangkat." },
+      { "title": "Instalasi", "text": "Pasang rak, tarik kabel, uji, dan beri label tiap link, lalu pasang access point." },
+      { "title": "Amankan", "text": "Segmentasi dengan VLAN, terapkan kebijakan firewall, dan setel roaming wireless." },
+      { "title": "Pantau", "text": "Awasi setiap link, alihkan lalu lintas saat gangguan, dan laporkan kesehatannya." }
+    ],
+    "engagement": [
+      { "title": "Bangun baru atau pindahan", "text": "Proyek lingkup tetap dari survei hingga serah terima, cocok untuk kantor baru, pindahan, atau pembaruan total." },
+      { "title": "Perbaikan dan peningkatan", "text": "Pekerjaan terarah pada titik lemah: zona Wi-Fi mati, link lambat, tumpukan switch yang menua, atau rak yang berantakan." },
+      { "title": "Dukungan terkelola", "text": "Pemantauan, patching, dan respons siaga berkelanjutan dengan paket berulang dan satu kontak yang jelas." }
+    ],
+    "useCases": [
+      "Kantor yang berkembang, Wi-Fi sering putus di ruang rapat dan satu switch menjadi titik kegagalan tunggal.",
+      "Gudang yang butuh cakupan di sepanjang lorong rak untuk scanner genggam tanpa titik mati.",
+      "Bisnis multi-cabang yang ingin satu jaringan aman dengan konfigurasi konsisten, bukan beberapa jaringan seadanya.",
+      "Klinik yang harus memisahkan Wi-Fi tamu dari sistem internal dan tetap berjalan saat satu link gagal."
+    ],
+    "stack": ["Cisco", "MikroTik", "Ubiquiti", "Fortinet", "Aruba", "WireGuard", "IPsec VPN", "VLAN / QoS", "Zabbix", "Grafana", "Cat6A / fiber"],
+    "faq": [
+      { "q": "Apakah bisa memakai perangkat yang sudah kami punya?", "a": "Bisa, bila memang layak. Kami audit dulu apa yang Anda miliki dan memakainya kembali jika masih baik, hanya mengganti yang sudah habis masa dukungnya atau menjadi hambatan nyata." },
+      { "q": "Apakah peralihan bisa dilakukan tanpa downtime?", "a": "Kami menyiapkan dan menguji jaringan baru berdampingan dengan yang lama, lalu menjadwalkan peralihan di jam sepi dengan jalur rollback yang sudah diuji." },
+      { "q": "Bagaimana redundansi ditentukan?", "a": "Dengan menghitung biaya satu jam downtime tiap sistem. Jalur kritis mendapat link atau perangkat kedua; sisanya dibuat sederhana agar lebih murah dioperasikan." },
+      { "q": "Siapa pemilik konfigurasi dan dokumentasinya?", "a": "Anda. Kami menyerahkan diagram, rencana alamat, dan cadangan konfigurasi di akhir setiap proyek." },
+      { "q": "Apakah ada dukungan setelah instalasi?", "a": "Ada. Dukungan terkelola mencakup pemantauan, pembaruan firmware, dan penanganan insiden, dan bisa dimulai kapan saja setelah pembangunan selesai." }
+    ]
+  }
+}

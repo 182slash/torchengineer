@@ -1,0 +1,47 @@
+{
+  "seq": 17,
+  "slug": "osint-in-the-ai-era-verify-before-you-trust",
+  "date": "2026-10-13",
+  "readMin": 5,
+  "image": "/articles/osint.webp",
+  "imageAlt": {
+    "en": "Monochrome magnifying glass over a wireframe globe with location pins",
+    "id": "Kaca pembesar monokrom di atas globe kerangka dengan penanda lokasi"
+  },
+  "en": {
+    "topic": "OSINT",
+    "title": "OSINT in the AI era: finding is easy, verifying is the job",
+    "dek": "Open-source intelligence now runs on AI-assisted collection, satellite imagery and infrastructure traces. The leading practitioners agree that the hard part is proving what the data means.",
+    "body": [
+      "Open-source intelligence, or OSINT, means drawing conclusions from information anyone can legally access: social posts, public records, satellite images, domain and certificate data, leaked-but-public documents. It is used by newsrooms, human rights investigators, law enforcement and corporate security teams, and in 2026 it is increasingly automated.",
+      "A good example of scale is the BBC Eye project reported by the Reuters Institute in June 2026. A multi-agent AI system called Haystack processed about 10,000 posts from more than ten Russian nationalist groups and produced roughly 55,000 content assessments, supervised by OSINT specialists and journalists. The lesson its users stress is that an automated assessment is not a verified conclusion, because false positives, translation errors and model bias are real.",
+      "Technical and satellite evidence is also growing in weight. In June 2026 Bellingcat reported technical links between the video agency Viory and Ruptly, part of the sanctioned broadcaster RT, citing shared IP addresses, a certificate registered to Ruptly and apparent transfer of website-performance data; both organisations denied a connection. Shared infrastructure is a lead, not proof of ownership. Bellingcat also compared satellite images before and after the June 2026 Venezuela earthquakes to assess coastal damage and to geolocate burial activity near a cemetery, which requires care with resolution, capture dates, cloud cover and shadows.",
+      "The discipline that holds this together is evidence handling. The Berkeley Protocol on Digital Open Source Investigations, developed with the UN human rights office, sets professional standards for finding, preserving and verifying online material so it can stand up in legal proceedings. In practice that means capturing a source with its URL, time and hash, recording who did what and when, and corroborating key claims with independent sources before publishing.",
+      "Ethics and law matter as much as technique. Public does not mean free to use: collection should be necessary and proportionate, limited to a clear purpose, minimised and retained only as long as needed, and findings should not expose victims or witnesses. In Indonesia, data about identifiable people can still fall under the personal data protection rules even when it came from a public page, so check before building profiles. For defenders the same toolkit is useful in reverse: look at your own company's exposed domains, staff details and leaked credentials the way an outsider would."
+    ],
+    "takeaways": [
+      "AI speeds up collection and triage, but its output is a lead that still needs human verification.",
+      "Infrastructure and satellite evidence strengthen a case only when independent sources corroborate them.",
+      "Preserve evidence properly: URL, timestamp, hash and a log of every step, in the spirit of the Berkeley Protocol.",
+      "Apply necessity, proportionality and data minimisation, and audit your own exposure with the same methods."
+    ]
+  },
+  "id": {
+    "topic": "OSINT",
+    "title": "OSINT di era AI: menemukan itu mudah, memverifikasi itulah pekerjaannya",
+    "dek": "Open-source intelligence kini ditopang pengumpulan berbantuan AI, citra satelit, dan jejak infrastruktur. Para praktisi terkemuka sepakat bahwa bagian tersulitnya adalah membuktikan arti data tersebut.",
+    "body": [
+      "Open-source intelligence, atau OSINT, berarti menarik kesimpulan dari informasi yang dapat diakses siapa pun secara sah: unggahan media sosial, catatan publik, citra satelit, data domain dan sertifikat, serta dokumen bocor yang sudah publik. OSINT dipakai redaksi berita, penyelidik hak asasi manusia, penegak hukum, dan tim keamanan korporat, dan pada 2026 semakin banyak diotomatisasi.",
+      "Contoh skalanya adalah proyek BBC Eye yang dilaporkan Reuters Institute pada Juni 2026. Sistem AI multi-agen bernama Haystack memproses sekitar 10.000 unggahan dari lebih dari sepuluh kelompok nasionalis Rusia dan menghasilkan sekitar 55.000 penilaian konten, di bawah pengawasan spesialis OSINT dan jurnalis. Pelajaran yang ditekankan para penggunanya: penilaian otomatis bukan kesimpulan yang terverifikasi, karena positif palsu, kesalahan terjemahan, dan bias model itu nyata.",
+      "Bukti teknis dan satelit juga makin berbobot. Pada Juni 2026 Bellingcat melaporkan keterkaitan teknis antara agensi video Viory dan Ruptly, bagian dari penyiar RT yang terkena sanksi, dengan menyebut alamat IP yang sama, sertifikat yang terdaftar atas nama Ruptly, dan indikasi transfer data performa situs; kedua organisasi membantah adanya hubungan. Infrastruktur yang sama adalah petunjuk, bukan bukti kepemilikan. Bellingcat juga membandingkan citra satelit sebelum dan sesudah gempa Venezuela Juni 2026 untuk menilai kerusakan pesisir dan menggeolokasi aktivitas pemakaman di dekat sebuah kuburan, yang menuntut kehati-hatian terhadap resolusi, tanggal pengambilan, tutupan awan, dan bayangan.",
+      "Disiplin yang menyatukan semuanya adalah penanganan bukti. Berkeley Protocol on Digital Open Source Investigations, yang disusun bersama kantor HAM PBB, menetapkan standar profesional untuk menemukan, menyimpan, dan memverifikasi materi daring agar dapat bertahan dalam proses hukum. Dalam praktik, artinya menangkap sumber lengkap dengan URL, waktu, dan hash, mencatat siapa melakukan apa dan kapan, serta menguatkan klaim kunci dengan sumber independen sebelum dipublikasikan.",
+      "Etika dan hukum sama pentingnya dengan teknik. Publik tidak berarti bebas dipakai: pengumpulan harus perlu dan proporsional, dibatasi pada tujuan yang jelas, diminimalkan, dan disimpan hanya selama diperlukan, dan temuan tidak boleh membahayakan korban atau saksi. Di Indonesia, data tentang orang yang dapat diidentifikasi tetap dapat tunduk pada aturan pelindungan data pribadi meski berasal dari halaman publik, jadi periksa dulu sebelum menyusun profil. Bagi pihak bertahan, perangkat yang sama berguna dibalik: lihat domain, data staf, dan kredensial bocor milik perusahaan sendiri seperti yang dilakukan orang luar."
+    ],
+    "takeaways": [
+      "AI mempercepat pengumpulan dan pemilahan, tetapi hasilnya hanyalah petunjuk yang tetap perlu diverifikasi manusia.",
+      "Bukti infrastruktur dan satelit baru menguatkan kasus bila dikuatkan sumber independen.",
+      "Simpan bukti dengan benar: URL, stempel waktu, hash, dan catatan setiap langkah, sesuai semangat Berkeley Protocol.",
+      "Terapkan prinsip kebutuhan, proporsionalitas, dan minimisasi data, serta audit keterpaparan sendiri dengan metode yang sama."
+    ]
+  }
+}

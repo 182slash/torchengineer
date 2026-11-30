@@ -1,0 +1,132 @@
+{
+  "published": true,
+  "featured": false,
+  "order": 4,
+  "slug": "branch-network",
+  "year": "2025",
+  "category": "network",
+  "client": "[Client Name]",
+  "url": "",
+  "cover": "cover",
+  "screenshots": [
+    {
+      "file": "shot-1",
+      "en": "Network topology",
+      "id": "Topologi jaringan"
+    },
+    {
+      "file": "shot-2",
+      "en": "Monitoring dashboard",
+      "id": "Dasbor pemantauan"
+    },
+    {
+      "file": "shot-3",
+      "en": "Rack and cabling",
+      "id": "Rak dan kabel"
+    },
+    {
+      "file": "shot-4",
+      "en": "VPN overview",
+      "id": "Ringkasan VPN"
+    }
+  ],
+  "stack": [
+    "MikroTik",
+    "Cisco",
+    "Fortinet",
+    "WireGuard",
+    "Zabbix"
+  ],
+  "en": {
+    "title": "Multi-Branch Network Upgrade",
+    "tagline": "Wired, wireless and VPN across every branch, monitored around the clock.",
+    "summary": "Placeholder case study: a multi-branch network upgrade with secure VPN, Wi-Fi and 24/7 monitoring.",
+    "industry": "Finance",
+    "role": "Design, installation, monitoring",
+    "duration": "8 weeks",
+    "overview": [
+      "Replace this with the client story: how many sites, how many users, what was failing.",
+      "Add the scope: equipment, cabling, Wi-Fi, firewall, VPN and monitoring."
+    ],
+    "challenge": "Describe the problem: slow links between branches, unmanaged devices, frequent downtime.",
+    "solution": "Describe the solution: a standard design for every branch, central firewall policy and monitoring with alerts.",
+    "features": [
+      {
+        "title": "Site-to-site VPN",
+        "text": "Encrypted links between head office and branches."
+      },
+      {
+        "title": "Managed Wi-Fi",
+        "text": "Staff and guest networks, separated and controlled."
+      },
+      {
+        "title": "Firewall policy",
+        "text": "One rule set applied consistently everywhere."
+      },
+      {
+        "title": "24/7 monitoring",
+        "text": "Alerts before users notice a problem."
+      }
+    ],
+    "results": [
+      {
+        "value": "00.9%",
+        "label": "Uptime"
+      },
+      {
+        "value": "0",
+        "label": "Branches connected"
+      },
+      {
+        "value": "00%",
+        "label": "Fewer support calls"
+      }
+    ]
+  },
+  "id": {
+    "title": "Peningkatan Jaringan Multi-Cabang",
+    "tagline": "Kabel, nirkabel, dan VPN di setiap cabang, dipantau sepanjang waktu.",
+    "summary": "Contoh studi kasus: peningkatan jaringan multi-cabang dengan VPN aman, Wi-Fi, dan pemantauan 24/7.",
+    "industry": "Keuangan",
+    "role": "Perancangan, instalasi, pemantauan",
+    "duration": "8 minggu",
+    "overview": [
+      "Ganti dengan cerita klien: berapa lokasi, berapa pengguna, apa yang bermasalah.",
+      "Tambahkan cakupan: perangkat, kabel, Wi-Fi, firewall, VPN, dan pemantauan."
+    ],
+    "challenge": "Jelaskan masalahnya: koneksi antar cabang lambat, perangkat tidak terkelola, sering down.",
+    "solution": "Jelaskan solusinya: desain standar untuk setiap cabang, kebijakan firewall terpusat, dan pemantauan dengan peringatan.",
+    "features": [
+      {
+        "title": "VPN antar lokasi",
+        "text": "Tautan terenkripsi antara kantor pusat dan cabang."
+      },
+      {
+        "title": "Wi-Fi terkelola",
+        "text": "Jaringan staf dan tamu, terpisah dan terkendali."
+      },
+      {
+        "title": "Kebijakan firewall",
+        "text": "Satu set aturan yang diterapkan konsisten di semua tempat."
+      },
+      {
+        "title": "Pemantauan 24/7",
+        "text": "Peringatan sebelum pengguna menyadari masalah."
+      }
+    ],
+    "results": [
+      {
+        "value": "00.9%",
+        "label": "Uptime"
+      },
+      {
+        "value": "0",
+        "label": "Cabang terhubung"
+      },
+      {
+        "value": "00%",
+        "label": "Panggilan dukungan berkurang"
+      }
+    ]
+  }
+}

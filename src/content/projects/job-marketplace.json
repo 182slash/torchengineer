@@ -1,0 +1,129 @@
+{
+  "seq": 1,
+  "slug": "job-marketplace",
+  "name": "Job Marketplace",
+  "year": "2026",
+  "date": "2026-07-15",
+  "en": {
+    "category": "Recruitment Platform",
+    "summary": "A hiring platform concept for the Indonesian market, built around the channels and habits job seekers already use.",
+    "overview": [
+      "Job Marketplace is a platform designed for Indonesia, connecting job seekers and employers through a mobile-first, chat-friendly experience.",
+      "The scope spans job listings, seeker tools, and a skills-credentialing concept that lets candidates carry verifiable proof of ability."
+    ],
+    "concept": {
+      "vision": "Lower the barrier to a first good job by meeting people where they already are.",
+      "problems": [
+        "Fragmented job discovery across social and messaging channels",
+        "Hard-to-verify skills on entry-level applications",
+        "Few useful tools for job seekers before they apply"
+      ],
+      "approach": "Offer useful single-user tools first, then reward demonstrated skill with shareable, tiered credentials that employers can trust at a glance."
+    },
+    "structure": {
+      "caption": "High-level view. Components and relationships only.",
+      "layers": [
+        {
+          "label": "Channels",
+          "items": [
+            "Web platform",
+            "Messaging entry points",
+            "Shareable profile cards"
+          ]
+        },
+        {
+          "label": "Platform",
+          "items": [
+            "Listings & matching",
+            "Seeker tools",
+            "Skills assessment & badges"
+          ]
+        },
+        {
+          "label": "Foundation",
+          "items": [
+            "API service",
+            "Data store",
+            "Integrity safeguards"
+          ]
+        }
+      ]
+    },
+    "approach": {
+      "intro": "Growth and trust shaped most decisions.",
+      "principles": [
+        "Messaging-native user experience",
+        "Value before sign-up through standalone tools",
+        "Tiered credentials with expiry to encourage return visits",
+        "Integrity checks designed into assessments"
+      ],
+      "stack": [
+        "React",
+        "TypeScript",
+        "REST API",
+        "Cloud hosting"
+      ]
+    }
+  },
+  "id": {
+    "category": "Platform Rekrutmen",
+    "summary": "Konsep platform rekrutmen untuk pasar Indonesia, dibangun di sekitar kanal dan kebiasaan yang sudah digunakan pencari kerja.",
+    "overview": [
+      "Job Marketplace adalah platform yang dirancang untuk Indonesia, menghubungkan pencari kerja dan pemberi kerja melalui pengalaman mobile-first yang ramah percakapan.",
+      "Cakupannya meliputi daftar lowongan, alat bantu pencari kerja, serta konsep kredensial keterampilan agar kandidat dapat membawa bukti kemampuan yang terverifikasi."
+    ],
+    "concept": {
+      "vision": "Menurunkan hambatan menuju pekerjaan pertama yang baik dengan hadir di tempat orang sudah berada.",
+      "problems": [
+        "Pencarian kerja yang terpecah di berbagai kanal sosial dan pesan",
+        "Keterampilan pelamar pemula yang sulit diverifikasi",
+        "Minimnya alat bantu berguna bagi pencari kerja sebelum melamar"
+      ],
+      "approach": "Menawarkan alat bantu individu yang berguna terlebih dahulu, lalu menghargai keterampilan terbukti dengan kredensial bertingkat yang dapat dibagikan dan dipercaya pemberi kerja."
+    },
+    "structure": {
+      "caption": "Gambaran tingkat tinggi. Hanya komponen dan relasi.",
+      "layers": [
+        {
+          "label": "Kanal",
+          "items": [
+            "Platform web",
+            "Titik masuk pesan",
+            "Kartu profil yang dapat dibagikan"
+          ]
+        },
+        {
+          "label": "Platform",
+          "items": [
+            "Lowongan & pencocokan",
+            "Alat bantu pencari kerja",
+            "Asesmen keterampilan & lencana"
+          ]
+        },
+        {
+          "label": "Fondasi",
+          "items": [
+            "Layanan API",
+            "Penyimpanan data",
+            "Pengaman integritas"
+          ]
+        }
+      ]
+    },
+    "approach": {
+      "intro": "Pertumbuhan dan kepercayaan membentuk sebagian besar keputusan.",
+      "principles": [
+        "Pengalaman pengguna yang native pada aplikasi pesan",
+        "Nilai sebelum pendaftaran lewat alat mandiri",
+        "Kredensial bertingkat dengan masa berlaku untuk mendorong kunjungan ulang",
+        "Pemeriksaan integritas dirancang dalam asesmen"
+      ],
+      "stack": [
+        "React",
+        "TypeScript",
+        "REST API",
+        "Cloud hosting"
+      ]
+    }
+  }
+}

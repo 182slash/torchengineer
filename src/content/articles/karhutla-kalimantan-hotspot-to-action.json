@@ -1,0 +1,47 @@
+{
+  "seq": 18,
+  "slug": "karhutla-kalimantan-hotspot-to-action",
+  "date": "2026-10-30",
+  "readMin": 5,
+  "image": "/articles/karhutla.webp",
+  "imageAlt": {
+    "en": "Monochrome isometric peatland plot with flame marks, a water-level sensor and a satellite linked to a data server stack",
+    "id": "Petak lahan gambut isometrik monokrom dengan penanda api, sensor tinggi muka air, dan satelit yang terhubung ke tumpukan server data"
+  },
+  "en": {
+    "topic": "Forest Fire",
+    "title": "Kalimantan's fires: a hotspot is a lead, not a verdict",
+    "dek": "Satellites flag thousands of hotspots a week. Turning them into action is a data problem: confidence, ground truth and alerts that reach villages.",
+    "body": [
+      "Smoke from forest and land fires (karhutla) hung over Kalimantan again this month. Using VIIRS infrared imagery, databoks counted 35,085 hotspots across Kalimantan and Sumatra between 8 and 15 October 2026, 34,226 of them in Kalimantan. The busiest day was 14 October with 7,183, and one cluster of fires released as much as 843 MW of radiative power on 11 October. BMKG had forecast the highest risk for August and September, easing gradually from October as the rains arrive.",
+      "The first lesson for anyone building systems around this data is that a hotspot is a heat anomaly seen from orbit, not a confirmed fire. Counts depend on the sensor, the counting window and the confidence level. For 14 October, BMKG reported 1,297 high-confidence hotspots nationwide, 346 of them in Kalimantan. On 21 August, SiPongi listed 1,842 in Kalimantan, 1,832 at medium confidence. These are not contradictions; they answer different questions. A good dashboard prints the source, sensor, time and confidence next to every number.",
+      "The second lesson is that the best warning comes before the hotspot. Peat burns when it dries, so groundwater level is the signal to watch. Since 2020, BPPT (now part of BRIN) has used AI to forecast peat groundwater level three months ahead from field stations, to plan weather modification that rewets peat. In August 2026 a West Kalimantan developer, Hotama Technologies, offered a predictive risk system with a Peat Fire Vulnerability Index, free for 24 months. We have not assessed its accuracy. At village scale, a project in Kelurahan Tahai, Palangka Raya, paired solar-powered IoT sensors for water level, humidity and soil moisture with SMS alerts when the water falls below a critical threshold.",
+      "Policy is moving the same way. After a meeting on peatland management with the President on 24 September, BRIN's head said the agency will upgrade its AI hotspot detection, built with the Forestry Ministry, and that villages should be the base of prevention. Community fire-care groups, village water pumps and water injection were among the measures discussed, with about 41 million people living around peat hydrological areas.",
+      "From an IT point of view, the model is rarely the hard part. The hard part is the loop: a hotspot becomes a task, a patrol or a drone confirms it, and the result flows back so the next alert is better. That needs offline-first mobile reporting, alerts through SMS or WhatsApp where data coverage is weak, and one geospatial view that joins hotspots, peat maps, canals, water level, wind and smoke. Start with one district and a handful of sensors, and measure the time from detection to a responder on site, not the number of dashboards."
+    ],
+    "takeaways": [
+      "A hotspot is a satellite heat signal, not a confirmed fire; show source, sensor, time and confidence with every count.",
+      "Numbers differ by source and window: one week of VIIRS detections is not one day of high-confidence BMKG hotspots.",
+      "Peat water level is the early-warning signal, and low-cost solar IoT sensors with SMS alerts work at village scale.",
+      "The value is in the loop from alert to verified response on the ground, built offline-first and owned locally."
+    ]
+  },
+  "id": {
+    "topic": "Karhutla",
+    "title": "Karhutla Kalimantan: titik panas adalah petunjuk, bukan vonis",
+    "dek": "Satelit menandai ribuan titik panas setiap pekan. Mengubahnya menjadi tindakan adalah soal data: tingkat kepercayaan, verifikasi lapangan, dan peringatan yang sampai ke desa.",
+    "body": [
+      "Asap kebakaran hutan dan lahan (karhutla) kembali menyelimuti Kalimantan bulan ini. Dengan citra inframerah VIIRS, databoks menghitung 35.085 titik panas di Kalimantan dan Sumatra pada 8–15 Oktober 2026, 34.226 di antaranya di Kalimantan. Hari tersibuk adalah 14 Oktober dengan 7.183 titik, dan satu gugus api melepaskan daya radiasi hingga 843 MW pada 11 Oktober. BMKG sebelumnya memperkirakan risiko tertinggi pada Agustus dan September, yang berangsur turun mulai Oktober seiring datangnya hujan.",
+      "Pelajaran pertama bagi siapa pun yang membangun sistem dari data ini: titik panas adalah anomali panas yang terlihat dari orbit, bukan kebakaran yang sudah terkonfirmasi. Jumlahnya bergantung pada sensor, jendela waktu penghitungan, dan tingkat kepercayaan. Untuk 14 Oktober, BMKG melaporkan 1.297 titik panas berkepercayaan tinggi secara nasional, 346 di antaranya di Kalimantan. Pada 21 Agustus, SiPongi mencatat 1.842 titik di Kalimantan, 1.832 di antaranya berkepercayaan sedang. Angka-angka ini tidak saling bertentangan; masing-masing menjawab pertanyaan yang berbeda. Dasbor yang baik menampilkan sumber, sensor, waktu, dan tingkat kepercayaan di samping setiap angka.",
+      "Pelajaran kedua: peringatan terbaik datang sebelum titik panas muncul. Gambut terbakar ketika mengering, sehingga tinggi muka air tanah adalah sinyal yang harus dipantau. Sejak 2020, BPPT (kini bagian dari BRIN) memakai AI untuk memprakirakan tinggi muka air gambut tiga bulan ke depan dari stasiun lapangan, guna merencanakan modifikasi cuaca untuk pembasahan gambut. Pada Agustus 2026, pengembang asal Kalimantan Barat, Hotama Technologies, menawarkan sistem prediksi risiko dengan Peat Fire Vulnerability Index, gratis selama 24 bulan. Kami belum menilai akurasinya. Di tingkat desa, sebuah program di Kelurahan Tahai, Palangka Raya, memasangkan sensor IoT bertenaga surya untuk tinggi muka air, kelembapan, dan kelembapan tanah dengan peringatan SMS ketika muka air turun di bawah ambang kritis.",
+      "Kebijakan bergerak ke arah yang sama. Seusai rapat pengelolaan lahan gambut bersama Presiden pada 24 September, Kepala BRIN menyatakan lembaganya akan memperbarui deteksi hotspot berbasis AI yang dibangun bersama Kementerian Kehutanan, dan bahwa desa harus menjadi basis pencegahan. Masyarakat Peduli Api, pompa air desa, dan injeksi air termasuk langkah yang dibahas, dengan sekitar 41 juta orang tinggal di sekitar kawasan hidrologi gambut.",
+      "Dari sisi IT, modelnya jarang menjadi bagian tersulit. Yang sulit adalah lingkarannya: titik panas menjadi tugas, patroli atau drone mengonfirmasinya, dan hasilnya kembali ke sistem sehingga peringatan berikutnya lebih baik. Itu menuntut pelaporan seluler yang mengutamakan mode offline, peringatan lewat SMS atau WhatsApp di tempat yang sinyal datanya lemah, dan satu tampilan geospasial yang menggabungkan titik panas, peta gambut, kanal, tinggi muka air, angin, dan asap. Mulailah dari satu kabupaten dan beberapa sensor, lalu ukur waktu dari deteksi hingga petugas tiba di lokasi, bukan jumlah dasbor."
+    ],
+    "takeaways": [
+      "Titik panas adalah sinyal panas dari satelit, bukan kebakaran terkonfirmasi; tampilkan sumber, sensor, waktu, dan tingkat kepercayaan di setiap angka.",
+      "Angka berbeda menurut sumber dan jendela waktu: satu pekan deteksi VIIRS bukan satu hari titik panas berkepercayaan tinggi BMKG.",
+      "Tinggi muka air gambut adalah sinyal peringatan dini, dan sensor IoT tenaga surya berbiaya rendah dengan peringatan SMS cocok untuk skala desa.",
+      "Nilainya ada pada lingkaran dari peringatan ke respons terverifikasi di lapangan, dibangun offline-first dan dimiliki secara lokal."
+    ]
+  }
+}

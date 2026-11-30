@@ -1,0 +1,95 @@
+{
+  "slug": "osint",
+  "group": "think",
+  "related": ["security", "consulting", "ai"],
+  "en": {
+    "name": "OSINT Lead Investigation",
+    "tagline": "Lawful open-source research that turns a tip into verified, source-backed leads.",
+    "summary": "Lawful open-source intelligence for businesses and legal teams: public-information research that turns an initial tip into verified, documented, source-backed leads.",
+    "overview": [
+      "Open-source intelligence means researching information that is lawfully and publicly available: company registries, court and regulatory records, news, corporate websites, public social posts, domain and infrastructure records. We use it to help organisations check claims, understand counterparties and follow up a tip with evidence rather than guesswork.",
+      "We work only from public information and only with a stated, lawful purpose. We do not break into accounts, bypass access controls, use deception to extract private data, or conduct surveillance of individuals. Before we start, we agree the legal basis and scope in writing, and we decline work that targets private individuals or fails that test.",
+      "Every finding is tied to its source with a capture and a date, and a person verifies it before it appears in a brief. We rate our confidence honestly, separate fact from inference, and say clearly what we could not confirm, so you can decide what to do next on solid ground."
+    ],
+    "audience": ["Legal and compliance teams", "Businesses doing due diligence on partners", "Brands facing fraud or impersonation", "Organisations validating a tip or complaint"],
+    "deliverables": [
+      { "title": "Scoping and legal basis", "text": "A written statement of purpose, scope, lawful basis and what is out of bounds, agreed before any research begins." },
+      { "title": "Source-backed findings", "text": "Each finding linked to a dated capture of the public source it came from, so claims can be checked and re-checked." },
+      { "title": "Entity and relationship map", "text": "A clear visual of the organisations, domains and public records involved and how they are connected." },
+      { "title": "Verification and confidence ratings", "text": "Cross-checking across independent sources, with confidence stated for each lead and gaps called out openly." },
+      { "title": "Investigation brief", "text": "A concise written report with the summary, evidence, limitations and recommended next steps, ready for decision makers or counsel." },
+      { "title": "Evidence handling", "text": "Organised, time-stamped capture and a log of sources and methods, supporting later review by lawyers or authorities." }
+    ],
+    "process": [
+      { "title": "Scope the tip", "text": "Confirm purpose, lawful basis and limits, and state the question to answer." },
+      { "title": "Gather public sources", "text": "Search registries, records, news and web footprints, and capture each source." },
+      { "title": "Map connections", "text": "Link entities, domains and records, and spot where they converge." },
+      { "title": "Verify", "text": "Cross-check across independent sources and rate confidence for each lead." },
+      { "title": "Report", "text": "Deliver a source-backed brief with limits stated and next steps suggested." }
+    ],
+    "engagement": [
+      { "title": "Single lead check", "text": "A focused investigation of one claim, company or tip, delivered as a short brief." },
+      { "title": "Due-diligence package", "text": "A structured review of a counterparty, supplier or investment target using public records and sources." },
+      { "title": "Retained research support", "text": "On-call research for legal, compliance or brand-protection teams under a standing scope and agreement." }
+    ],
+    "useCases": [
+      "Checking whether a prospective supplier's stated ownership, address and track record match public records.",
+      "Tracing a lookalike domain and fake social accounts impersonating your brand, to support a takedown request.",
+      "Corroborating an anonymous tip about a conflict of interest before an internal review begins.",
+      "Preparing background for counsel on a counterparty in a commercial dispute, using only public sources."
+    ],
+    "stack": ["Public company registries", "Court and regulatory records", "News archives", "WHOIS / DNS records", "Web archives", "Maltego", "SpiderFoot", "Link analysis", "Source capture and hashing", "Structured reporting"],
+    "faq": [
+      { "q": "Is this legal?", "a": "We use only lawfully available public information and agree the lawful basis and scope in writing first. We decline work that would require unlawful access, deception or surveillance of individuals." },
+      { "q": "Can you find information on a private person?", "a": "No. We do not profile or track private individuals. Our work focuses on organisations, public records and specific, legitimate business or legal questions." },
+      { "q": "Do you hack accounts or access private data?", "a": "Never. No account access, no bypassing of logins or paywalls, no leaked-credential use, and no social engineering to obtain private information." },
+      { "q": "How reliable are the findings?", "a": "Each finding is tied to a dated source, checked against independent sources where possible and rated for confidence. We say plainly what remains unverified." },
+      { "q": "Can the report be used with our lawyers or regulators?", "a": "The brief and source log are structured for review by counsel. Whether it is appropriate to use in a specific proceeding is a question for your legal advisers." }
+    ]
+  },
+  "id": {
+    "name": "Investigasi Lead OSINT",
+    "tagline": "Riset sumber terbuka yang sah, mengubah informasi awal menjadi lead terverifikasi dan berbukti sumber.",
+    "summary": "Intelijen sumber terbuka yang sah untuk bisnis dan tim hukum: riset informasi publik yang mengubah informasi awal menjadi lead terverifikasi, terdokumentasi, dan berbukti sumber.",
+    "overview": [
+      "Intelijen sumber terbuka (OSINT) berarti meneliti informasi yang tersedia secara sah dan publik: registri perusahaan, catatan pengadilan dan regulator, berita, situs korporat, unggahan publik di media sosial, serta catatan domain dan infrastruktur. Kami memakainya untuk membantu organisasi memeriksa klaim, memahami pihak lawan transaksi, dan menindaklanjuti informasi awal dengan bukti, bukan dugaan.",
+      "Kami hanya bekerja dari informasi publik dan hanya dengan tujuan yang sah dan dinyatakan. Kami tidak membobol akun, menembus kontrol akses, memakai tipu daya untuk mengambil data pribadi, atau melakukan pengawasan terhadap individu. Sebelum mulai, kami menyepakati dasar hukum dan lingkup secara tertulis, dan kami menolak pekerjaan yang menyasar individu pribadi atau tidak lolos uji itu.",
+      "Setiap temuan dikaitkan dengan sumbernya lengkap dengan tangkapan dan tanggal, dan seseorang memverifikasinya sebelum masuk ke laporan. Kami menilai keyakinan secara jujur, memisahkan fakta dari inferensi, dan menyatakan dengan jelas apa yang tidak dapat dikonfirmasi, sehingga Anda dapat menentukan langkah berikutnya di atas dasar yang kokoh."
+    ],
+    "audience": ["Tim hukum dan kepatuhan", "Bisnis yang melakukan uji tuntas mitra", "Merek yang menghadapi penipuan atau peniruan", "Organisasi yang memvalidasi informasi atau pengaduan"],
+    "deliverables": [
+      { "title": "Lingkup dan dasar hukum", "text": "Pernyataan tertulis tentang tujuan, lingkup, dasar hukum, dan hal yang dilarang, disepakati sebelum riset dimulai." },
+      { "title": "Temuan berbukti sumber", "text": "Setiap temuan ditautkan ke tangkapan bertanggal dari sumber publiknya, sehingga klaim dapat diperiksa dan diperiksa ulang." },
+      { "title": "Peta entitas dan hubungan", "text": "Visual yang jelas tentang organisasi, domain, dan catatan publik yang terlibat serta bagaimana mereka terhubung." },
+      { "title": "Verifikasi dan tingkat keyakinan", "text": "Pemeriksaan silang lintas sumber independen, dengan keyakinan dinyatakan untuk tiap lead dan celah disebutkan terbuka." },
+      { "title": "Ringkasan investigasi", "text": "Laporan tertulis ringkas berisi kesimpulan, bukti, keterbatasan, dan saran langkah berikutnya, siap untuk pengambil keputusan atau penasihat hukum." },
+      { "title": "Penanganan bukti", "text": "Tangkapan yang tertata dan bercap waktu serta log sumber dan metode, mendukung tinjauan lanjutan oleh pengacara atau otoritas." }
+    ],
+    "process": [
+      { "title": "Lingkupkan informasi awal", "text": "Konfirmasi tujuan, dasar hukum, dan batasan, lalu rumuskan pertanyaan yang dijawab." },
+      { "title": "Kumpulkan sumber publik", "text": "Telusuri registri, catatan, berita, dan jejak web, lalu tangkap tiap sumber." },
+      { "title": "Petakan hubungan", "text": "Hubungkan entitas, domain, dan catatan, lalu temukan titik temunya." },
+      { "title": "Verifikasi", "text": "Periksa silang lintas sumber independen dan nilai keyakinan tiap lead." },
+      { "title": "Laporkan", "text": "Sampaikan ringkasan berbukti sumber dengan batasan dinyatakan dan saran langkah berikutnya." }
+    ],
+    "engagement": [
+      { "title": "Pemeriksaan satu lead", "text": "Investigasi terfokus atas satu klaim, perusahaan, atau informasi, disampaikan sebagai ringkasan singkat." },
+      { "title": "Paket uji tuntas", "text": "Tinjauan terstruktur atas mitra, pemasok, atau target investasi memakai catatan dan sumber publik." },
+      { "title": "Dukungan riset berlangganan", "text": "Riset siaga untuk tim hukum, kepatuhan, atau perlindungan merek dengan lingkup dan perjanjian yang berlaku tetap." }
+    ],
+    "useCases": [
+      "Memeriksa apakah kepemilikan, alamat, dan rekam jejak calon pemasok sesuai dengan catatan publik.",
+      "Menelusuri domain tiruan dan akun media sosial palsu yang meniru merek Anda untuk mendukung permohonan penurunan.",
+      "Mengonfirmasi informasi anonim tentang benturan kepentingan sebelum tinjauan internal dimulai.",
+      "Menyiapkan latar belakang bagi penasihat hukum tentang pihak lawan dalam sengketa komersial, hanya dari sumber publik."
+    ],
+    "stack": ["Registri perusahaan publik", "Catatan pengadilan dan regulator", "Arsip berita", "Catatan WHOIS / DNS", "Arsip web", "Maltego", "SpiderFoot", "Analisis tautan", "Tangkapan dan hashing sumber", "Pelaporan terstruktur"],
+    "faq": [
+      { "q": "Apakah ini legal?", "a": "Kami hanya memakai informasi publik yang tersedia secara sah dan menyepakati dasar hukum serta lingkup secara tertulis terlebih dahulu. Kami menolak pekerjaan yang memerlukan akses ilegal, tipu daya, atau pengawasan terhadap individu." },
+      { "q": "Bisakah mencari informasi tentang orang pribadi?", "a": "Tidak. Kami tidak memprofilkan atau melacak individu pribadi. Pekerjaan kami berfokus pada organisasi, catatan publik, dan pertanyaan bisnis atau hukum yang spesifik dan sah." },
+      { "q": "Apakah Anda meretas akun atau mengakses data pribadi?", "a": "Tidak pernah. Tidak ada akses akun, tidak menembus login atau paywall, tidak memakai kredensial bocor, dan tidak ada rekayasa sosial untuk memperoleh informasi pribadi." },
+      { "q": "Seberapa andal temuannya?", "a": "Setiap temuan terikat pada sumber bertanggal, diperiksa silang dengan sumber independen bila memungkinkan, dan dinilai tingkat keyakinannya. Kami menyatakan terus terang apa yang belum terverifikasi." },
+      { "q": "Bisakah laporan dipakai bersama pengacara atau regulator?", "a": "Ringkasan dan log sumber disusun agar dapat ditinjau penasihat hukum. Apakah pantas digunakan dalam proses tertentu adalah pertanyaan untuk penasihat hukum Anda." }
+    ]
+  }
+}

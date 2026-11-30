@@ -1,0 +1,176 @@
+{
+  "seq": 8,
+  "slug": "flowpilot",
+  "name": "FlowPilot",
+  "year": "2026",
+  "date": "2026-10-10",
+  "illustration": "flowpilot",
+  "en": {
+    "category": "Workflow Automation Platform",
+    "summary": "A workflow engine for connecting routine tasks across tools with checkpoints, safe retries, and human review for exceptions.",
+    "overview": [
+      "FlowPilot is a workflow automation concept that coordinates routine work across forms, internal systems, and connected services.",
+      "Instead of treating automation as a black box, each run exposes its trigger, ordered steps, retry state, and approval checkpoints so teams can inspect what happened."
+    ],
+    "concept": {
+      "vision": "Make repetitive work move on its own, while keeping exceptions visible and accountable.",
+      "problems": [
+        "Staff repeat the same copy-and-paste steps between systems",
+        "A single failed action can leave a workflow half-finished",
+        "It is hard to tell which step ran and who approved an exception"
+      ],
+      "approach": "Validate a trigger, select a versioned workflow, execute actions in order, retry recoverable failures safely, and pause for human review when rules cannot resolve an exception."
+    },
+    "structure": {
+      "caption": "Illustrative mechanism with a simulated workflow run. Components and relationships only.",
+      "layers": [
+        {
+          "label": "Triggers",
+          "items": [
+            "Forms and schedules",
+            "Webhooks",
+            "Manual start"
+          ]
+        },
+        {
+          "label": "Orchestration",
+          "items": [
+            "Rule matching",
+            "Ordered action runner",
+            "Retry and approval gates"
+          ]
+        },
+        {
+          "label": "Outcomes",
+          "items": [
+            "Updated records",
+            "Exception inbox",
+            "Run history"
+          ]
+        }
+      ],
+      "flow": [
+        {
+          "title": "Trigger",
+          "text": "A form, schedule, webhook, or user action starts a workflow run."
+        },
+        {
+          "title": "Match rules",
+          "text": "The engine selects the relevant workflow version and checks required inputs."
+        },
+        {
+          "title": "Execute",
+          "text": "Connected actions run in sequence with status recorded at each step."
+        },
+        {
+          "title": "Recover",
+          "text": "Safe failures are retried; unresolved exceptions are paused for review."
+        },
+        {
+          "title": "Confirm",
+          "text": "The system writes a final run record and notifies the responsible people."
+        }
+      ]
+    },
+    "approach": {
+      "intro": "Reliability comes from making every run inspectable and every side effect deliberate.",
+      "principles": [
+        "Version workflow definitions",
+        "Use idempotency and bounded retries where supported",
+        "Expose step-level errors and execution history",
+        "Add approval gates for sensitive or ambiguous actions"
+      ],
+      "stack": [
+        "TypeScript",
+        "Queue Workers",
+        "REST API",
+        "PostgreSQL",
+        "Webhook Integrations"
+      ]
+    }
+  },
+  "id": {
+    "category": "Platform Otomasi Alur Kerja",
+    "summary": "Mesin alur kerja untuk menghubungkan tugas rutin antaralat dengan titik kontrol, percobaan ulang yang aman, dan tinjauan manusia untuk pengecualian.",
+    "overview": [
+      "FlowPilot adalah konsep otomasi alur kerja yang mengoordinasikan pekerjaan rutin di antara formulir, sistem internal, dan layanan terhubung.",
+      "Alih-alih menjadikan otomasi sebagai kotak hitam, setiap eksekusi menampilkan pemicu, urutan langkah, status percobaan ulang, dan titik persetujuan agar tim dapat memeriksa apa yang terjadi."
+    ],
+    "concept": {
+      "vision": "Membiarkan pekerjaan berulang berjalan otomatis, sambil menjaga pengecualian tetap terlihat dan akuntabel.",
+      "problems": [
+        "Staf mengulang langkah salin-tempel yang sama di berbagai sistem",
+        "Satu tindakan yang gagal dapat membuat alur kerja berhenti di tengah jalan",
+        "Sulit mengetahui langkah yang dijalankan dan siapa yang menyetujui pengecualian"
+      ],
+      "approach": "Validasi pemicu, pilih alur kerja berversi, jalankan tindakan secara berurutan, ulangi kegagalan yang dapat dipulihkan dengan aman, dan berhenti untuk tinjauan manusia ketika aturan tidak dapat menyelesaikan pengecualian."
+    },
+    "structure": {
+      "caption": "Mekanisme ilustratif dengan eksekusi alur kerja simulasi. Hanya komponen dan relasi.",
+      "layers": [
+        {
+          "label": "Pemicu",
+          "items": [
+            "Formulir dan jadwal",
+            "Webhook",
+            "Mulai manual"
+          ]
+        },
+        {
+          "label": "Orkestrasi",
+          "items": [
+            "Pencocokan aturan",
+            "Pelaksana tindakan berurutan",
+            "Gerbang retry dan persetujuan"
+          ]
+        },
+        {
+          "label": "Hasil",
+          "items": [
+            "Data diperbarui",
+            "Kotak pengecualian",
+            "Riwayat eksekusi"
+          ]
+        }
+      ],
+      "flow": [
+        {
+          "title": "Pemicu",
+          "text": "Formulir, jadwal, webhook, atau tindakan pengguna memulai eksekusi."
+        },
+        {
+          "title": "Cocokkan aturan",
+          "text": "Mesin memilih versi alur kerja yang relevan dan memeriksa masukan wajib."
+        },
+        {
+          "title": "Jalankan",
+          "text": "Tindakan terhubung berjalan berurutan dan status tiap langkah dicatat."
+        },
+        {
+          "title": "Pulihkan",
+          "text": "Kegagalan yang aman dicoba ulang; pengecualian yang belum teratasi dijeda untuk ditinjau."
+        },
+        {
+          "title": "Konfirmasi",
+          "text": "Sistem menulis catatan akhir eksekusi dan memberi tahu pihak terkait."
+        }
+      ]
+    },
+    "approach": {
+      "intro": "Keandalan dibangun dengan membuat setiap eksekusi dapat diperiksa dan setiap efek samping dilakukan secara sengaja.",
+      "principles": [
+        "Beri versi pada definisi alur kerja",
+        "Gunakan idempotensi dan percobaan ulang terbatas bila didukung",
+        "Tampilkan kesalahan tiap langkah dan riwayat eksekusi",
+        "Tambahkan gerbang persetujuan untuk tindakan sensitif atau ambigu"
+      ],
+      "stack": [
+        "TypeScript",
+        "Worker Antrean",
+        "REST API",
+        "PostgreSQL",
+        "Integrasi Webhook"
+      ]
+    }
+  }
+}
