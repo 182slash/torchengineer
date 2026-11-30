@@ -1,0 +1,106 @@
+{
+  "published": true,
+  "pinned": false,
+  "featured": false,
+  "order": 5,
+  "slug": "potupartners",
+  "year": "2026",
+  "category": "web",
+  "client": "Potu & Partners Law Office",
+  "url": "https://potupartners.site",
+  "cover": "cover",
+  "screenshots": [
+    {
+      "file": "shot-1",
+      "en": "Home / hero",
+      "id": "Beranda / hero"
+    },
+    {
+      "file": "shot-2",
+      "en": "Partners",
+      "id": "Mitra"
+    },
+    {
+      "file": "shot-3",
+      "en": "Services",
+      "id": "Layanan"
+    },
+    {
+      "file": "shot-4",
+      "en": "Appointment",
+      "id": "Janji temu"
+    }
+  ],
+  "stack": [
+    "Next.js",
+    "Google Maps",
+    "WhatsApp",
+    "Multilingual"
+  ],
+  "en": {
+    "title": "PotuPartners Law Office",
+    "tagline": "A multilingual law-office site with appointments, legal articles and a client chat.",
+    "summary": "A multilingual law-office site with appointments, legal articles and a client chat.",
+    "industry": "Legal services",
+    "role": "Design, development",
+    "duration": "",
+    "overview": [
+      "PotuPartners (Potu & Partners Law Office) presents its vision, partners, services and case highlights under the line \"Excellence Without Compromise\".",
+      "Visitors can request an appointment, read legal articles, follow firm events and sign in to a legal chat."
+    ],
+    "challenge": "",
+    "solution": "",
+    "features": [
+      {
+        "title": "Multilingual",
+        "text": "Language selector with Indonesian, Dutch and Chinese options."
+      },
+      {
+        "title": "Appointment form",
+        "text": "Consultation requests plus WhatsApp contact."
+      },
+      {
+        "title": "Partner and service cards",
+        "text": "Hover-to-reveal profiles and practice areas."
+      },
+      {
+        "title": "Articles and events",
+        "text": "Paginated article library and dated firm agenda."
+      }
+    ],
+    "results": []
+  },
+  "id": {
+    "title": "PotuPartners Law Office",
+    "tagline": "Website kantor hukum multibahasa dengan janji temu, artikel hukum, dan chat klien.",
+    "summary": "Website kantor hukum multibahasa dengan janji temu, artikel hukum, dan chat klien.",
+    "industry": "Jasa hukum",
+    "role": "Desain, pengembangan",
+    "duration": "",
+    "overview": [
+      "PotuPartners (Potu & Partners Law Office) menampilkan visi, mitra, layanan, dan sorotan perkara dengan slogan \"Excellence Without Compromise\".",
+      "Pengunjung dapat meminta janji temu, membaca artikel hukum, mengikuti agenda kantor, dan masuk ke chat hukum."
+    ],
+    "challenge": "",
+    "solution": "",
+    "features": [
+      {
+        "title": "Multibahasa",
+        "text": "Pemilih bahasa dengan opsi Indonesia, Belanda, dan Mandarin."
+      },
+      {
+        "title": "Formulir janji temu",
+        "text": "Permintaan konsultasi plus kontak WhatsApp."
+      },
+      {
+        "title": "Kartu mitra dan layanan",
+        "text": "Profil dan bidang praktik yang muncul saat disorot."
+      },
+      {
+        "title": "Artikel dan agenda",
+        "text": "Pustaka artikel berhalaman dan agenda kantor bertanggal."
+      }
+    ],
+    "results": []
+  }
+}

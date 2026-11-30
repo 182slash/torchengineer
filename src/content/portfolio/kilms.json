@@ -1,0 +1,107 @@
+{
+  "published": true,
+  "pinned": true,
+  "featured": true,
+  "order": 1,
+  "slug": "kilms",
+  "year": "2026",
+  "category": "web",
+  "client": "KILMS",
+  "url": "https://kilms.my.id",
+  "cover": "cover",
+  "screenshots": [
+    {
+      "file": "shot-1",
+      "en": "Home / hero",
+      "id": "Beranda / hero"
+    },
+    {
+      "file": "shot-2",
+      "en": "Music",
+      "id": "Musik"
+    },
+    {
+      "file": "shot-3",
+      "en": "Band story",
+      "id": "Kisah band"
+    },
+    {
+      "file": "shot-4",
+      "en": "Newsletter",
+      "id": "Newsletter"
+    }
+  ],
+  "stack": [
+    "Next.js",
+    "Spotify",
+    "Apple Music",
+    "YouTube",
+    "Newsletter"
+  ],
+  "en": {
+    "title": "KILMS Official Website",
+    "tagline": "A dark, high-energy home for a post-hardcore band: music, story, tickets and newsletter in one place.",
+    "summary": "A dark, high-energy home for a post-hardcore band: music, story, tickets and newsletter in one place.",
+    "industry": "Music & entertainment",
+    "role": "Design, development",
+    "duration": "",
+    "overview": [
+      "Official website of KILMS (formerly Killing Me Inside), a post-hardcore and emo rock band from South Jakarta, active since 2005.",
+      "The site promotes the latest single, presents the discography and band story, and drives listens, ticket enquiries and newsletter sign-ups."
+    ],
+    "challenge": "",
+    "solution": "",
+    "features": [
+      {
+        "title": "Featured release",
+        "text": "Latest single with an embedded video and Spotify / Apple Music links."
+      },
+      {
+        "title": "Discography and story",
+        "text": "Music and band sections with member profiles."
+      },
+      {
+        "title": "Fan growth",
+        "text": "Newsletter sign-up and ticket / contact call-to-action."
+      },
+      {
+        "title": "Social links",
+        "text": "Instagram, YouTube, Spotify and Apple Music in one place."
+      }
+    ],
+    "results": []
+  },
+  "id": {
+    "title": "Website Resmi KILMS",
+    "tagline": "Rumah digital yang gelap dan bertenaga untuk band post-hardcore: musik, cerita, tiket, dan newsletter di satu tempat.",
+    "summary": "Rumah digital yang gelap dan bertenaga untuk band post-hardcore: musik, cerita, tiket, dan newsletter di satu tempat.",
+    "industry": "Musik & hiburan",
+    "role": "Desain, pengembangan",
+    "duration": "",
+    "overview": [
+      "Website resmi KILMS (dahulu Killing Me Inside), band post-hardcore dan emo rock dari Jakarta Selatan yang aktif sejak 2005.",
+      "Situs ini mempromosikan single terbaru, menampilkan diskografi dan kisah band, serta mendorong pendengar, pertanyaan tiket, dan pendaftaran newsletter."
+    ],
+    "challenge": "",
+    "solution": "",
+    "features": [
+      {
+        "title": "Rilisan unggulan",
+        "text": "Single terbaru dengan video tersemat serta tautan Spotify / Apple Music."
+      },
+      {
+        "title": "Diskografi dan kisah",
+        "text": "Bagian musik dan band dengan profil anggota."
+      },
+      {
+        "title": "Pertumbuhan penggemar",
+        "text": "Pendaftaran newsletter dan ajakan tiket / kontak."
+      },
+      {
+        "title": "Tautan sosial",
+        "text": "Instagram, YouTube, Spotify, dan Apple Music di satu tempat."
+      }
+    ],
+    "results": []
+  }
+}

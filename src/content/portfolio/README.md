@@ -12,6 +12,7 @@ Page: `/portfolio/` (list) and `/portfolio/<slug>/` (one page per project). The 
 |---|---|
 | `published` | `true` shows the project, `false` hides it (draft). Hidden projects are not in the page, sitemap or search. |
 | `order` | Position in the list (1 = first). |
+| `pinned` | `true` pins the project to the top of the list with a "Pinned" badge (pinned ones are sorted by `order` first). |
 | `featured` | Reserved for highlighting; keep `true` or `false`. |
 | `slug` | The web address: `/portfolio/<slug>/`. Must match the file name and the image folder name. |
 | `year`, `client`, `category` | Shown in the project header. `category` is always `web` (the portfolio is website-only, see `src/components/pages/portfolio-labels.ts`). |

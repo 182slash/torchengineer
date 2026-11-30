@@ -1,0 +1,105 @@
+{
+  "published": true,
+  "pinned": true,
+  "featured": true,
+  "order": 2,
+  "slug": "ntrl",
+  "year": "2026",
+  "category": "web",
+  "client": "NTRL",
+  "url": "https://ntrl.my.id",
+  "cover": "cover",
+  "screenshots": [
+    {
+      "file": "shot-1",
+      "en": "Home / hero",
+      "id": "Beranda / hero"
+    },
+    {
+      "file": "shot-2",
+      "en": "About us",
+      "id": "Tentang kami"
+    },
+    {
+      "file": "shot-3",
+      "en": "Discography",
+      "id": "Diskografi"
+    },
+    {
+      "file": "shot-4",
+      "en": "Contact and booking",
+      "id": "Kontak dan booking"
+    }
+  ],
+  "stack": [
+    "Next.js",
+    "Spotify",
+    "YouTube"
+  ],
+  "en": {
+    "title": "NTRL Official Website",
+    "tagline": "A punk-rock identity online: illustrated members, discography, media and booking for a band active since 1992.",
+    "summary": "A punk-rock identity online: illustrated members, discography, media and booking for a band active since 1992.",
+    "industry": "Music & entertainment",
+    "role": "Design, development",
+    "duration": "",
+    "overview": [
+      "Official website of NTRL (formerly Netral), a Jakarta punk rock band active since 1992, together with its independent label Kancut Records.",
+      "The site presents the band, its discography and media, and gives promoters a clear route to contact and booking."
+    ],
+    "challenge": "",
+    "solution": "",
+    "features": [
+      {
+        "title": "Illustrated members",
+        "text": "Character-style profiles of each band member."
+      },
+      {
+        "title": "Career in numbers",
+        "text": "Years active, albums and cities played, front and centre."
+      },
+      {
+        "title": "Discography and media",
+        "text": "Featured track plus a full discography section."
+      },
+      {
+        "title": "Contact and booking",
+        "text": "A direct path for fans and promoters to get in touch."
+      }
+    ],
+    "results": []
+  },
+  "id": {
+    "title": "Website Resmi NTRL",
+    "tagline": "Identitas punk-rock di dunia maya: anggota dalam ilustrasi, diskografi, media, dan booking untuk band yang aktif sejak 1992.",
+    "summary": "Identitas punk-rock di dunia maya: anggota dalam ilustrasi, diskografi, media, dan booking untuk band yang aktif sejak 1992.",
+    "industry": "Musik & hiburan",
+    "role": "Desain, pengembangan",
+    "duration": "",
+    "overview": [
+      "Website resmi NTRL (dahulu Netral), band punk rock Jakarta yang aktif sejak 1992, bersama label independennya, Kancut Records.",
+      "Situs ini memperkenalkan band, diskografi, dan media, serta memberi promotor jalur kontak dan booking yang jelas."
+    ],
+    "challenge": "",
+    "solution": "",
+    "features": [
+      {
+        "title": "Anggota dalam ilustrasi",
+        "text": "Profil bergaya karakter untuk setiap anggota band."
+      },
+      {
+        "title": "Perjalanan dalam angka",
+        "text": "Tahun aktif, album, dan kota yang disinggahi tampil menonjol."
+      },
+      {
+        "title": "Diskografi dan media",
+        "text": "Lagu unggulan plus bagian diskografi lengkap."
+      },
+      {
+        "title": "Kontak dan booking",
+        "text": "Jalur langsung bagi penggemar dan promotor untuk menghubungi."
+      }
+    ],
+    "results": []
+  }
+}

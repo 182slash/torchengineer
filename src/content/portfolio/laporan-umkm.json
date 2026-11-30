@@ -1,0 +1,92 @@
+{
+  "published": true,
+  "pinned": false,
+  "featured": false,
+  "order": 3,
+  "slug": "laporan-umkm",
+  "year": "2026",
+  "category": "web",
+  "client": "Laporan UMKM",
+  "url": "https://laporanumkm.com",
+  "cover": "cover",
+  "screenshots": [
+    {
+      "file": "shot-1",
+      "en": "Home / hero",
+      "id": "Beranda / hero"
+    },
+    {
+      "file": "shot-2",
+      "en": "Services",
+      "id": "Layanan"
+    },
+    {
+      "file": "shot-3",
+      "en": "Why bookkeeping matters",
+      "id": "Pentingnya pembukuan"
+    }
+  ],
+  "stack": [
+    "SEO",
+    "Open Graph",
+    "Responsive"
+  ],
+  "en": {
+    "title": "Laporan UMKM",
+    "tagline": "A clean, trustworthy site for bookkeeping, financial reporting and tax help for small businesses.",
+    "summary": "A clean, trustworthy site for bookkeeping, financial reporting and tax help for small businesses.",
+    "industry": "Accounting & finance",
+    "role": "Design, development, SEO",
+    "duration": "",
+    "overview": [
+      "Laporan UMKM offers professional bookkeeping and financial reporting for small and medium enterprises (UMKM) in Indonesia, aligned with Accurate accounting standards.",
+      "The website explains why proper bookkeeping matters and turns visitors into service enquiries, with search and social sharing in mind."
+    ],
+    "challenge": "",
+    "solution": "",
+    "features": [
+      {
+        "title": "Clear service message",
+        "text": "Positions accurate, efficient reporting as the answer to UMKM tax and reporting problems."
+      },
+      {
+        "title": "SEO foundations",
+        "text": "Descriptive titles, metadata and Open Graph tags."
+      },
+      {
+        "title": "Mobile friendly",
+        "text": "Responsive layout with a soft, professional palette."
+      }
+    ],
+    "results": []
+  },
+  "id": {
+    "title": "Laporan UMKM",
+    "tagline": "Situs yang bersih dan tepercaya untuk pembukuan, laporan keuangan, dan bantuan pajak bagi usaha kecil.",
+    "summary": "Situs yang bersih dan tepercaya untuk pembukuan, laporan keuangan, dan bantuan pajak bagi usaha kecil.",
+    "industry": "Akuntansi & keuangan",
+    "role": "Desain, pengembangan, SEO",
+    "duration": "",
+    "overview": [
+      "Laporan UMKM menyediakan jasa pembukuan dan laporan keuangan profesional bagi UMKM di Indonesia, sesuai standar Accurate.",
+      "Website menjelaskan pentingnya pembukuan yang benar dan mengubah pengunjung menjadi permintaan layanan, dengan memperhatikan pencarian dan berbagi di media sosial."
+    ],
+    "challenge": "",
+    "solution": "",
+    "features": [
+      {
+        "title": "Pesan layanan yang jelas",
+        "text": "Menempatkan laporan akurat dan efisien sebagai solusi masalah pajak dan pelaporan UMKM."
+      },
+      {
+        "title": "Fondasi SEO",
+        "text": "Judul deskriptif, metadata, dan tag Open Graph."
+      },
+      {
+        "title": "Ramah seluler",
+        "text": "Tata letak responsif dengan palet lembut yang profesional."
+      }
+    ],
+    "results": []
+  }
+}

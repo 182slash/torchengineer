@@ -23,6 +23,7 @@ export type Shot = { src: string; en: string; id: string }
 export type PortfolioProject = {
   slug: string
   featured: boolean
+  pinned?: boolean                         // pinned projects always come first
   order: number
   year: string
   category: string
@@ -34,7 +35,7 @@ export type PortfolioProject = {
   en: PortfolioText
   id: PortfolioText
 }
-export type PortfolioMeta = Pick<PortfolioProject, 'slug' | 'featured' | 'year' | 'category' | 'cover' | 'stack'> & {
+export type PortfolioMeta = Pick<PortfolioProject, 'slug' | 'featured' | 'pinned' | 'year' | 'category' | 'cover' | 'stack'> & {
   en: Pick<PortfolioText, 'title' | 'tagline' | 'industry'>
   id: Pick<PortfolioText, 'title' | 'tagline' | 'industry'>
 }
@@ -63,12 +64,12 @@ function all(): PortfolioProject[] {
       cover: image(r.slug, r.cover || 'cover'),
       screenshots: (r.screenshots ?? []).map(s => ({ src: image(r.slug, s.file), en: s.en ?? '', id: s.id ?? s.en ?? '' })).filter(s => s.src),
     }))
-  list.sort((a, b) => a.order - b.order || b.year.localeCompare(a.year))
+  list.sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned) || a.order - b.order || b.year.localeCompare(a.year))
   return (cache = list)
 }
 
 const meta = (p: PortfolioProject): PortfolioMeta => ({
-  slug: p.slug, featured: p.featured, year: p.year, category: p.category, cover: p.cover, stack: p.stack,
+  slug: p.slug, featured: p.featured, pinned: !!p.pinned, year: p.year, category: p.category, cover: p.cover, stack: p.stack,
   en: { title: p.en.title, tagline: p.en.tagline, industry: p.en.industry },
   id: { title: p.id.title, tagline: p.id.tagline, industry: p.id.industry },
 })

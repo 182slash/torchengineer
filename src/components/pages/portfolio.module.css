@@ -47,3 +47,5 @@
 .lbClose { top: 1rem; right: 1rem; }
 .lbPrev { left: 1rem; top: 50%; transform: translateY(-50%); }
 .lbNext { right: 1rem; top: 50%; transform: translateY(-50%); }
+
+.pin { position: absolute; right: .8rem; top: .8rem; z-index: 1; display: inline-flex; align-items: center; gap: .3rem; font-family: var(--font-mono); font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; padding: .3rem .6rem; border-radius: 999px; background: var(--fg); color: var(--bg); }

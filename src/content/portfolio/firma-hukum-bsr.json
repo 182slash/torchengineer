@@ -1,0 +1,106 @@
+{
+  "published": true,
+  "pinned": false,
+  "featured": false,
+  "order": 4,
+  "slug": "firma-hukum-bsr",
+  "year": "2026",
+  "category": "web",
+  "client": "Firma Hukum BS&R",
+  "url": "https://firmahukumbsr.com",
+  "cover": "cover",
+  "screenshots": [
+    {
+      "file": "shot-1",
+      "en": "Home / hero",
+      "id": "Beranda / hero"
+    },
+    {
+      "file": "shot-2",
+      "en": "Practice areas",
+      "id": "Bidang praktik"
+    },
+    {
+      "file": "shot-3",
+      "en": "Cases",
+      "id": "Perkara"
+    },
+    {
+      "file": "shot-4",
+      "en": "Consultation form",
+      "id": "Formulir konsultasi"
+    }
+  ],
+  "stack": [
+    "Google Maps",
+    "WhatsApp",
+    "WebP",
+    "Responsive"
+  ],
+  "en": {
+    "title": "Firma Hukum BS&R",
+    "tagline": "A law firm website that presents six practice areas and turns visitors into consultation requests.",
+    "summary": "A law firm website that presents six practice areas and turns visitors into consultation requests.",
+    "industry": "Legal services",
+    "role": "Design, development",
+    "duration": "",
+    "overview": [
+      "Firma Hukum BS&R (Bintomawi Siregar & Rekan) is a litigation law firm in Kelapa Gading, North Jakarta, founded in 2021.",
+      "The site covers practice areas, the founder, case highlights and legal articles, and guides visitors to book a consultation."
+    ],
+    "challenge": "",
+    "solution": "",
+    "features": [
+      {
+        "title": "Six practice areas",
+        "text": "Civil, criminal, PKPU and bankruptcy, victim protection, plantation and State Administrative Law."
+      },
+      {
+        "title": "Consultation form",
+        "text": "Practice-area selector, date and time, with validation."
+      },
+      {
+        "title": "Direct contact",
+        "text": "Phone, WhatsApp, email, embedded map and business hours."
+      },
+      {
+        "title": "Cases and articles",
+        "text": "Case summaries with press links and legal commentary."
+      }
+    ],
+    "results": []
+  },
+  "id": {
+    "title": "Firma Hukum BS&R",
+    "tagline": "Website firma hukum yang menyajikan enam bidang praktik dan mengubah pengunjung menjadi permintaan konsultasi.",
+    "summary": "Website firma hukum yang menyajikan enam bidang praktik dan mengubah pengunjung menjadi permintaan konsultasi.",
+    "industry": "Jasa hukum",
+    "role": "Desain, pengembangan",
+    "duration": "",
+    "overview": [
+      "Firma Hukum BS&R (Bintomawi Siregar & Rekan) adalah firma hukum litigasi di Kelapa Gading, Jakarta Utara, berdiri sejak 2021.",
+      "Situs mencakup bidang praktik, profil pendiri, sorotan perkara, dan artikel hukum, serta memandu pengunjung memesan konsultasi."
+    ],
+    "challenge": "",
+    "solution": "",
+    "features": [
+      {
+        "title": "Enam bidang praktik",
+        "text": "Perdata, pidana, PKPU dan kepailitan, perlindungan korban, perkebunan, dan Hukum Tata Usaha Negara."
+      },
+      {
+        "title": "Formulir konsultasi",
+        "text": "Pilihan bidang, tanggal dan jam, dengan validasi."
+      },
+      {
+        "title": "Kontak langsung",
+        "text": "Telepon, WhatsApp, email, peta tersemat, dan jam kerja."
+      },
+      {
+        "title": "Perkara dan artikel",
+        "text": "Ringkasan perkara dengan tautan pers dan ulasan hukum."
+      }
+    ],
+    "results": []
+  }
+}

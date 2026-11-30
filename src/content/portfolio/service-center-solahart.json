@@ -1,0 +1,105 @@
+{
+  "published": true,
+  "pinned": false,
+  "featured": false,
+  "order": 6,
+  "slug": "service-center-solahart",
+  "year": "2026",
+  "category": "web",
+  "client": "PT. Surya Indo Tehnik",
+  "url": "https://servicecenterrsolahart.com",
+  "cover": "cover",
+  "screenshots": [
+    {
+      "file": "shot-1",
+      "en": "Home / hero",
+      "id": "Beranda / hero"
+    },
+    {
+      "file": "shot-2",
+      "en": "Services",
+      "id": "Layanan"
+    },
+    {
+      "file": "shot-3",
+      "en": "Service area",
+      "id": "Area layanan"
+    },
+    {
+      "file": "shot-4",
+      "en": "Contact",
+      "id": "Kontak"
+    }
+  ],
+  "stack": [
+    "Static HTML",
+    "WhatsApp",
+    "SEO"
+  ],
+  "en": {
+    "title": "Solahart Service Center",
+    "tagline": "A lead-focused landing site for an authorised Solahart dealer: service, new units and genuine parts.",
+    "summary": "A lead-focused landing site for an authorised Solahart dealer: service, new units and genuine parts.",
+    "industry": "Home services",
+    "role": "Design, development, SEO",
+    "duration": "",
+    "overview": [
+      "Landing site for PT. Surya Indo Tehnik, an authorised Solahart dealer serving Jakarta and the surrounding Jabodetabek area.",
+      "It explains services, the four-step process and service areas, and puts WhatsApp booking one tap away."
+    ],
+    "challenge": "",
+    "solution": "",
+    "features": [
+      {
+        "title": "Click-to-chat booking",
+        "text": "WhatsApp buttons throughout, plus phone and email."
+      },
+      {
+        "title": "Common complaints",
+        "text": "No hot water, low pressure, leaks and damaged panels addressed up front."
+      },
+      {
+        "title": "Simple process",
+        "text": "Contact, schedule, diagnosis, completion."
+      },
+      {
+        "title": "Service area and FAQ",
+        "text": "Jakarta, Tangerang, Depok, Bogor and Bekasi, with gallery and FAQ."
+      }
+    ],
+    "results": []
+  },
+  "id": {
+    "title": "Service Center Solahart",
+    "tagline": "Situs landing berfokus prospek untuk dealer resmi Solahart: servis, unit baru, dan suku cadang asli.",
+    "summary": "Situs landing berfokus prospek untuk dealer resmi Solahart: servis, unit baru, dan suku cadang asli.",
+    "industry": "Jasa rumah tangga",
+    "role": "Desain, pengembangan, SEO",
+    "duration": "",
+    "overview": [
+      "Situs landing PT. Surya Indo Tehnik, dealer resmi Solahart yang melayani Jakarta dan sekitarnya (Jabodetabek).",
+      "Memuat layanan, empat langkah proses, dan area layanan, dengan pemesanan lewat WhatsApp hanya satu ketukan."
+    ],
+    "challenge": "",
+    "solution": "",
+    "features": [
+      {
+        "title": "Pemesanan via WhatsApp",
+        "text": "Tombol WhatsApp di seluruh halaman, plus telepon dan email."
+      },
+      {
+        "title": "Keluhan umum",
+        "text": "Air tidak panas, tekanan kecil, bocor, dan panel rusak dibahas di awal."
+      },
+      {
+        "title": "Proses sederhana",
+        "text": "Hubungi, jadwalkan, diagnosa, selesai."
+      },
+      {
+        "title": "Area layanan dan FAQ",
+        "text": "Jakarta, Tangerang, Depok, Bogor, dan Bekasi, dengan galeri dan FAQ."
+      }
+    ],
+    "results": []
+  }
+}

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Pin } from 'lucide-react'
 import { PageShell } from '@/components/ui/PageShell'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { categoryLabel } from '@/components/pages/portfolio-labels'
@@ -48,6 +48,7 @@ export function PortfolioView({ projects, page }: { projects: PortfolioMeta[]; p
             <Link key={x.slug} href={`/portfolio/${x.slug}/`} className={s.card}>
               <div className={s.thumb}>
                 <span className={s.badge}>{categoryLabel(x.category, locale)}</span>
+                {x.pinned && <span className={s.pin}><Pin size={10} /> {id ? 'Disematkan' : 'Pinned'}</span>}
                 {x.cover && /* eslint-disable-next-line @next/next/no-img-element */ <img src={x.cover} alt={x[locale].title} loading="lazy" />}
               </div>
               <div className={s.cbody}>
