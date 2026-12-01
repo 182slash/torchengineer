@@ -1,0 +1,121 @@
+'use client'
+
+import { useMemo, useState } from 'react'
+import Link from 'next/link'
+import { ArrowUpRight, Pin } from 'lucide-react'
+import { PageShell } from '@/components/ui/PageShell'
+import { useLanguage } from '@/lib/i18n/LanguageContext'
+import data from '@/content/showcase.json'
+import s from './showcase.module.css'
+
+type Loc = { name: string; aka: string; sectorLabel: string; line: string; concept: string; tags: string[] }
+type Client = { slug: string; motif: string; accent: string; photo?: string; logo: string; sector: string; en: Loc; id: Loc }
+const CLIENTS = data.clients as Client[]
+const SECTORS: Record<string, { en: string; id: string }> = {
+  entertainment: { en: 'Entertainment', id: 'Hiburan' }, legal: { en: 'Legal', id: 'Hukum' }, finance: { en: 'Finance', id: 'Keuangan' }, home: { en: 'Home services', id: 'Jasa rumah' },
+}
+
+/** One abstract drawing per client concept. Pure SVG in the card's accent (currentColor); hover animates it. */
+function Motif({ kind }: { kind: string }) {
+  const V = '0 0 320 200'
+  switch (kind) {
+    case 'punk': return (
+      <svg viewBox={V} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="currentColor" opacity=".9"><path className={s.slide} d="M-10 150 L30 110 L60 150 L100 105 L135 150 L175 100 L210 150 L250 105 L285 150 L330 100 L330 210 L-10 210Z" opacity=".35" /><path d="M-10 175 L30 140 L60 175 L100 135 L135 175 L175 130 L210 175 L250 135 L285 175 L330 130 L330 210 L-10 210Z" /></g>
+        <g stroke="currentColor" strokeWidth="2" opacity=".5">{[40, 80, 120, 160, 200, 240, 280].map(x => <path key={x} d={`M${x} 20 v${30 + (x % 3) * 12}`} />)}</g>
+        <text x="160" y="92" textAnchor="middle" fontSize="64" fontWeight="800" letterSpacing="6" fill="none" stroke="currentColor" strokeWidth="2">NTRL</text>
+      </svg>)
+    case 'law': return (
+      <svg viewBox={V} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="currentColor" strokeWidth="2" opacity=".85">
+          <path d="M70 40 H250 L160 12Z" /><path d="M60 170 H260" /><path d="M70 150 H250" />
+          {[88, 124, 160, 196, 232].map(x => <path key={x} d={`M${x} 48 V142`} strokeWidth="7" opacity=".6" />)}
+        </g>
+        <g className={s.pulse} fill="none" stroke="currentColor" strokeWidth="1.5" opacity=".35"><circle cx="160" cy="95" r="86" /><circle cx="160" cy="95" r="64" /></g>
+      </svg>)
+    case 'crest': return (
+      <svg viewBox={V} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g className={s.spin} fill="none" stroke="currentColor" opacity=".5">{[0, 1, 2, 3, 4, 5].map(i => <rect key={i} x="110" y="45" width="100" height="100" rx="6" transform={`rotate(${i * 15} 160 95)`} strokeWidth="1.2" />)}</g>
+        <text x="160" y="124" textAnchor="middle" fontSize="92" fontWeight="300" fill="currentColor" opacity=".95" fontFamily="Georgia, serif">P</text>
+        <path d="M60 175 H260" stroke="currentColor" strokeWidth="1.5" opacity=".6" />
+      </svg>)
+    case 'bars': return (
+      <svg viewBox={V} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="currentColor">{[34, 58, 46, 82, 70, 112, 96, 140].map((h, i) => <rect key={i} className={s.rise} x={50 + i * 27} y={170 - h} width="16" height={h} rx="3" opacity={0.35 + i * 0.08} style={{ animationDelay: `${i * 0.08}s` }} />)}</g>
+        <path d="M44 150 L100 118 L150 128 L205 78 L258 50" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" opacity=".85" /><circle cx="258" cy="50" r="5" fill="#fff" />
+        <path d="M40 172 H280" stroke="currentColor" strokeWidth="1.5" opacity=".6" />
+      </svg>)
+    case 'sun': return (
+      <svg viewBox={V} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g className={s.spin} stroke="currentColor" strokeWidth="4" strokeLinecap="round" opacity=".85">{Array.from({ length: 16 }, (_, i) => <path key={i} d="M160 100 m0 -62 v-18" transform={`rotate(${i * 22.5} 160 100)`} />)}</g>
+        <circle className={s.pulse} cx="160" cy="100" r="34" fill="currentColor" />
+        <path d="M60 170 q50 -18 100 0 t100 0" fill="none" stroke="currentColor" strokeWidth="2.5" opacity=".6" />
+      </svg>)
+    default: return null
+  }
+}
+
+export function ShowcaseView() {
+  const { locale } = useLanguage()
+  const id = locale === 'id'
+  const p = data.page[locale]
+  const [cat, setCat] = useState('all')
+  const sectors = useMemo(() => Array.from(new Set(CLIENTS.map(c => c.sector))), [])
+  const shown = CLIENTS.filter(c => cat === 'all' || c.sector === cat)
+  const lead = shown.find(c => c.photo)
+  const rest = shown.filter(c => c !== lead)
+  const css = (c: Client) => ({ ['--ac' as string]: c.accent }) as React.CSSProperties
+
+  return (
+    <PageShell wide eyebrow={p.eyebrow} title={p.title} footerLink={{ href: '/contact/', label: p.ctaButton }}>
+      <p className="max-w-2xl text-lg font-light leading-relaxed sm:text-xl" style={{ color: 'var(--body-text)' }}>{p.intro}</p>
+      <div className={s.chips} role="group" aria-label={id ? 'Filter sektor' : 'Filter by sector'}>
+        {['all', ...sectors].map(k => (
+          <button key={k} type="button" className={`chip chip-btn ${cat === k ? 'on' : ''}`} aria-pressed={cat === k} onClick={() => setCat(k)}>
+            {k === 'all' ? p.all : SECTORS[k]?.[locale] ?? k}
+          </button>
+        ))}
+      </div>
+      <p className={s.note}>{p.note}</p>
+
+      {lead && (() => { const t = lead[locale]; return (
+        <article className={s.feature} style={css(lead)}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className={s.photo} src={lead.photo} alt={`${t.name} ${t.aka}`} />
+          <span className={`${s.tag} ${s.pinBadge}`}><Pin size={10} className="mr-1 inline" /> {id ? 'Disematkan' : 'Pinned'}</span>
+          <div className={s.fbody}>
+            <span className={s.aka}>{t.sectorLabel}</span>
+            <h2 className={s.big}>{t.name}<span className="block text-[.32em] font-light tracking-[.04em]" style={{ color: 'var(--ac)' }}>{t.aka}</span></h2>
+            <p className={s.line}>{t.line}</p>
+            <p className="max-w-xl text-sm leading-[1.75]" style={{ color: '#d9cfd0' }}>{t.concept}</p>
+            <div className="flex flex-wrap gap-2">{t.tags.map(x => <span key={x} className="chip" style={{ color: '#fff', borderColor: 'rgba(255,255,255,.3)' }}>{x}</span>)}</div>
+          </div>
+        </article>) })()}
+
+      <div className={s.grid}>
+        {rest.map(c => { const t = c[locale]; return (
+          <article key={c.slug} className={s.card} style={css(c)}>
+            <div className={s.art}>
+              <span className={s.tag}>{p.concept}</span>
+              <Motif kind={c.motif} />
+              {c.logo ? /* eslint-disable-next-line @next/next/no-img-element */ <img className={s.logo} src={c.logo} alt="" /> : null}
+            </div>
+            <div className={s.cbody}>
+              <div className={s.cmeta}><span className="t-eyebrow">{t.sectorLabel}</span></div>
+              <h2 className={s.cname}>{t.name}{t.aka && <span className="block text-xs font-normal opacity-60" style={{ fontFamily: 'var(--font-mono)', letterSpacing: '.12em', textTransform: 'uppercase' }}>{t.aka}</span>}</h2>
+              <p className={s.cline}>{t.line}</p>
+              <p className={s.ccon}>{t.concept}</p>
+              <div className={s.built}><p className="t-eyebrow mb-2">{p.built}</p><div className="flex flex-wrap gap-2">{t.tags.map(x => <span key={x} className="chip">{x}</span>)}</div></div>
+            </div>
+          </article>) })}
+        {cat === 'all' && (
+          <aside className={s.cta}>
+            <h2 className="text-[clamp(1.4rem,2.6vw,1.9rem)] font-light tracking-tight">{p.cta}</h2>
+            <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>{p.ctaText}</p>
+            <Link href="/contact/" className="btn btn-solid self-start">{p.ctaButton} <ArrowUpRight size={14} /></Link>
+          </aside>
+        )}
+      </div>
+    </PageShell>
+  )
+}
