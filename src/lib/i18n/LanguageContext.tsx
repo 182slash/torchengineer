@@ -13,10 +13,12 @@ import { translations, type Locale, type Translations } from './translations'
  * language and the EN/ID toggle is hidden. The visitor's saved language is NOT changed, so every other page keeps
  * following their choice. Keys are the first path segment.
  *
+ *   showcase      ->  'en'   hidden client showcase (src/components/pages/ShowcaseView.tsx, text in src/content/showcase.json).
+ *                            English only. Owner's decision.
  *   website-form  ->  'id'   hidden website order form (src/components/pages/WebsiteOrderView.tsx, text in
  *                            src/lib/website-order.ts). Indonesian only. Owner's decision.
  */
-export const LOCKED_LOCALES: Record<string, Locale> = { 'website-form': 'id' }
+export const LOCKED_LOCALES: Record<string, Locale> = { 'website-form': 'id', showcase: 'en' }
 
 // Only a language the visitor CHOSE with the EN/ID toggle is saved. Auto-detected language is never saved, so it keeps
 // following the browser/device language setting on every visit. (New name: the old 'torch_locale' cookie also held

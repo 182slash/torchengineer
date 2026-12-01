@@ -54,7 +54,8 @@
 .gcard { position: relative; width: 100%; text-shadow: 0 1px 14px rgba(0,0,0,.55); }
 .gglass { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.04) 45%, color-mix(in srgb, var(--ac) 14%, rgba(8,4,5,.55))); backdrop-filter: blur(18px) saturate(1.25); -webkit-backdrop-filter: blur(18px) saturate(1.25); transition: opacity .3s ease; }
 .gline { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
-.gline path { stroke: rgba(255,255,255,.34); stroke-width: 1; }
+.gstroke { fill: none; stroke: rgba(255,255,255,.34); stroke-width: 1; }
+.gchip { color: #fff; border-color: rgba(255,255,255,.35); background: rgba(0,0,0,.3); }
 .gbody { position: relative; display: flex; flex-direction: column; gap: .8rem; padding: clamp(1.2rem, 2.6vw, 2rem) clamp(1.2rem, 2.6vw, 2.2rem) clamp(1.2rem, 2.4vw, 1.8rem); }
 .gtags { padding-right: var(--nw); }
 .gbtns { position: absolute; right: 0; bottom: 0; display: flex; gap: .5rem; text-shadow: none; }
@@ -77,3 +78,22 @@
   .feature::before { background: linear-gradient(180deg, transparent 0, transparent 38vw, rgba(6,3,4,.9) 66vw, #060304 100%); }
   .fbody { justify-content: flex-start; padding-top: 44vw; }
 }
+
+/* ───────── neo-brutalist variant (NTRL): flat colour, thick black outline, hard offset shadow, square corners ───────── */
+.brutalFeature { border-radius: 0; border: 4px solid #000; margin-bottom: 14px; box-shadow: 10px 10px 0 var(--ac); }
+.brutalFeature:hover { border-color: #000; box-shadow: 14px 14px 0 var(--ac); }
+.brutalFeature::before { background: linear-gradient(0deg, rgba(0,0,0,.55), transparent 45%); }
+.brutalFeature .photo { filter: contrast(1.08) saturate(1.1); }
+.brutalFeature .tag { border-radius: 0; background: var(--ac); color: #000; border: 3px solid #000; font-weight: 800; backdrop-filter: none; box-shadow: 3px 3px 0 #000; }
+.brutalCard { text-shadow: none; color: #000; }
+.bfill { fill: var(--ac); stroke: #000; stroke-width: 4; stroke-linejoin: miter; }
+.bshadow { fill: #000; }
+.brutalCard .aka { display: inline-block; align-self: flex-start; background: #000; color: var(--ac); padding: .3rem .55rem; font-weight: 700; }
+.brutalCard .big { color: #000; font-weight: 900; text-transform: uppercase; letter-spacing: -.045em; line-height: .88; font-size: clamp(3rem, 8vw, 6rem); }
+.brutalCard .big span { margin-top: .5rem; display: inline-block; background: #000; color: #fff !important; font-weight: 700 !important; font-size: clamp(.8rem, 1.4vw, 1.05rem) !important; letter-spacing: .08em !important; text-transform: uppercase; padding: .3rem .6rem; }
+.brutalCard .line { color: #000; font-weight: 800; font-size: clamp(1.1rem, 2vw, 1.5rem); line-height: 1.25; }
+.brutalCard .fcon { color: #111; font-weight: 500; }
+.brutalCard .gchip { background: #fff; color: #000; border: 2.5px solid #000; border-radius: 0; font-weight: 700; box-shadow: 3px 3px 0 #000; }
+.bpill { display: inline-flex; align-items: center; gap: .5rem; height: 44px; padding: 0 1rem; background: #fff; color: #000; border: 3px solid #000; border-radius: 0; box-shadow: 5px 5px 0 #000; font-family: var(--font-mono); font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; transition: transform .12s ease, box-shadow .12s ease, background .12s ease, color .12s ease; }
+.bpill:hover, .bpill:focus-visible { transform: translate(4px, 4px); box-shadow: 1px 1px 0 #000; background: #000; color: var(--ac); }
+@media (max-width: 640px) { .brutalFeature .photo { filter: none; } .bpill { height: 40px; padding: 0 .7rem; font-size: .62rem; } }

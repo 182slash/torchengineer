@@ -11,18 +11,6 @@
       "ctaText": "Tell us about your idea. We will turn it into a concept you can see.",
       "ctaButton": "Start a conversation",
       "note": "Concept view. No private client information is shown."
-    },
-    "id": {
-      "eyebrow": "Showcase",
-      "title": "Kisah klien.",
-      "intro": "Sekilas ide di balik website yang kami bangun untuk klien. Hanya konsep: data, akses, dan detail privat klien tetap kami jaga.",
-      "all": "Semua",
-      "concept": "Konsep",
-      "built": "Yang kami bentuk",
-      "cta": "Kisah Anda berikutnya",
-      "ctaText": "Ceritakan ide Anda. Kami ubah menjadi konsep yang bisa Anda lihat.",
-      "ctaButton": "Mulai percakapan",
-      "note": "Tampilan konsep. Tidak ada informasi privat klien yang ditampilkan."
     }
   },
   "clients": [
@@ -46,24 +34,13 @@
           "Ticketing and merch"
         ]
       },
-      "id": {
-        "name": "KILMS",
-        "aka": "dahulu Killing Me Inside",
-        "sectorLabel": "Musik & hiburan",
-        "line": "Band post-hardcore dari Jakarta, diberi rumah yang sekeras rekaman mereka.",
-        "concept": "Identitas merah-hitam yang gelap dengan logo goresan tangan band, memuat musik, sejarah, tiket, dan merchandise di satu tempat, agar penggemar beralih dari mendengarkan menjadi hadir.",
-        "tags": [
-          "Desain berbasis identitas",
-          "Perjalanan penggemar",
-          "Tiket dan merchandise"
-        ]
-      },
       "links": {
         "instagram": "https://www.instagram.com/kilms.official/?hl=en",
         "site": "https://kilms.my.id",
         "handle": "@kilms.official",
         "domain": "kilms.my.id"
-      }
+      },
+      "style": "glass"
     },
     {
       "slug": "ntrl",
@@ -84,25 +61,14 @@
           "Booking path"
         ]
       },
-      "id": {
-        "name": "NTRL",
-        "aka": "dahulu Netral",
-        "sectorLabel": "Musik & hiburan",
-        "line": "Punk rock Jakarta sejak 1992, lantang di setiap layar.",
-        "concept": "Situs bergaya poster yang mentah, dengan anggota dalam ilustrasi, perjalanan dalam angka, dan jalur booking yang membawa energi panggung tiga dekade.",
-        "tags": [
-          "Profil ilustrasi",
-          "Perjalanan dalam angka",
-          "Jalur booking"
-        ]
-      },
       "photo": "/showcase/ntrl.jpg",
       "links": {
         "instagram": "https://www.instagram.com/ntrl.official/?hl=en",
         "site": "https://ntrl.my.id",
         "handle": "@ntrl.official",
         "domain": "ntrl.my.id"
-      }
+      },
+      "style": "brutal"
     },
     {
       "slug": "bsr",
@@ -122,18 +88,6 @@
           "Trust signals",
           "Consultation flow"
         ]
-      },
-      "id": {
-        "name": "Firma Hukum BS&R",
-        "aka": "",
-        "sectorLabel": "Jasa hukum",
-        "line": "Firma litigasi yang tampil setenang cara mereka berargumen.",
-        "concept": "Kehadiran yang tenang dan berwibawa yang menata enam bidang praktik, menampilkan pendiri dan perkara, dan mengubah pengunjung yang cemas menjadi permintaan konsultasi.",
-        "tags": [
-          "Bidang praktik",
-          "Sinyal kepercayaan",
-          "Alur konsultasi"
-        ]
       }
     },
     {
@@ -145,7 +99,7 @@
       "year": "2026",
       "en": {
         "name": "PotuPartners",
-        "aka": "Law Office",
+        "aka": "",
         "sectorLabel": "Legal services",
         "line": "Excellence without compromise, in four languages.",
         "concept": "A refined multilingual law-office presence with partner profiles, practice areas, appointments and legal articles that show expertise before the first meeting.",
@@ -153,18 +107,6 @@
           "Multilingual",
           "Partner profiles",
           "Appointments"
-        ]
-      },
-      "id": {
-        "name": "PotuPartners",
-        "aka": "Law Office",
-        "sectorLabel": "Jasa hukum",
-        "line": "Keunggulan tanpa kompromi, dalam empat bahasa.",
-        "concept": "Kehadiran kantor hukum multibahasa yang elegan dengan profil mitra, bidang praktik, janji temu, dan artikel hukum yang menunjukkan keahlian sebelum pertemuan pertama.",
-        "tags": [
-          "Multibahasa",
-          "Profil mitra",
-          "Janji temu"
         ]
       }
     },
@@ -186,18 +128,6 @@
           "Service clarity",
           "Search-ready"
         ]
-      },
-      "id": {
-        "name": "Laporan UMKM",
-        "aka": "",
-        "sectorLabel": "Akuntansi & keuangan",
-        "line": "Pembukuan yang akhirnya bisa dipahami usaha kecil.",
-        "concept": "Situs yang bersih dan ramah, menjelaskan mengapa pembukuan yang benar penting dan membuat bantuan laporan dan pajak terasa cukup mudah untuk dimulai hari ini.",
-        "tags": [
-          "Pesan bahasa sederhana",
-          "Kejelasan layanan",
-          "Siap pencarian"
-        ]
       }
     },
     {
@@ -217,18 +147,6 @@
           "Click-to-chat",
           "Problem-first copy",
           "Local service area"
-        ]
-      },
-      "id": {
-        "name": "Service Center Solahart",
-        "aka": "PT. Surya Indo Tehnik",
-        "sectorLabel": "Jasa rumah tangga",
-        "line": "Masalah air panas, satu ketukan dari selesai.",
-        "concept": "Situs landing cepat berfokus prospek yang menyebut masalah umum, menjelaskan proses dalam empat langkah, dan menaruh pemesanan WhatsApp di mana-mana.",
-        "tags": [
-          "Chat sekali ketuk",
-          "Salin berbasis masalah",
-          "Area layanan lokal"
         ]
       }
     }
