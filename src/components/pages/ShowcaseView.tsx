@@ -62,8 +62,8 @@ export function ShowcaseView() {
   const [cat, setCat] = useState('all')
   const sectors = useMemo(() => Array.from(new Set(CLIENTS.map(c => c.sector))), [])
   const shown = CLIENTS.filter(c => cat === 'all' || c.sector === cat)
-  const lead = shown.find(c => c.photo)
-  const rest = shown.filter(c => c !== lead)
+  const leads = shown.filter(c => c.photo)
+  const rest = shown.filter(c => !c.photo)
   const css = (c: Client) => ({ ['--ac' as string]: c.accent }) as React.CSSProperties
 
   return (
@@ -78,19 +78,19 @@ export function ShowcaseView() {
       </div>
       <p className={s.note}>{p.note}</p>
 
-      {lead && (() => { const t = lead[locale]; return (
-        <article className={s.feature} style={css(lead)}>
+      {leads.map(lead => { const t = lead[locale]; return (
+        <article key={lead.slug} className={s.feature} style={css(lead)}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className={s.photo} src={lead.photo} alt={`${t.name} ${t.aka}`} />
-          <span className={`${s.tag} ${s.pinBadge}`}><Pin size={10} className="mr-1 inline" /> {id ? 'Disematkan' : 'Pinned'}</span>
+          <span className={`${s.tag} ${s.pinBadge}`}><Pin size={10} className="mr-1 inline" /> {id ? 'Unggulan' : 'Featured'}</span>
           <div className={s.fbody}>
             <span className={s.aka}>{t.sectorLabel}</span>
-            <h2 className={s.big}>{t.name}<span className="block text-[.32em] font-light tracking-[.04em]" style={{ color: 'var(--ac)' }}>{t.aka}</span></h2>
+            <h2 className={s.big}>{t.name}{t.aka && <span className="block text-[.32em] font-light tracking-[.04em]" style={{ color: 'var(--ac)' }}>{t.aka}</span>}</h2>
             <p className={s.line}>{t.line}</p>
-            <p className="max-w-xl text-sm leading-[1.75]" style={{ color: '#d9cfd0' }}>{t.concept}</p>
-            <div className="flex flex-wrap gap-2">{t.tags.map(x => <span key={x} className="chip" style={{ color: '#fff', borderColor: 'rgba(255,255,255,.3)' }}>{x}</span>)}</div>
+            <p className={s.fcon}>{t.concept}</p>
+            <div className="flex flex-wrap gap-2">{t.tags.map(x => <span key={x} className="chip" style={{ color: '#fff', borderColor: 'rgba(255,255,255,.35)', background: 'rgba(0,0,0,.35)' }}>{x}</span>)}</div>
           </div>
-        </article>) })()}
+        </article>) })}
 
       <div className={s.grid}>
         {rest.map(c => { const t = c[locale]; return (

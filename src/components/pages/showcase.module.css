@@ -1,15 +1,22 @@
 /* Showcase (hidden client concepts). Theme colours come from the site's CSS variables; each card sets --ac (its accent). */
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2.2rem; }
 .note { margin-top: 1.4rem; font-family: var(--font-mono); font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
-.feature { position: relative; display: block; margin-top: 2.4rem; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; isolation: isolate; min-height: clamp(340px, 34vw, 470px); background: #120708; color: #fff; }
-.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; z-index: -2; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
-.feature:hover .photo { transform: scale(1.04); }
-.feature::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10,4,5,.92) 0%, rgba(10,4,5,.62) 42%, rgba(10,4,5,.05) 75%), linear-gradient(0deg, rgba(10,4,5,.7), transparent 45%); }
-.fbody { display: flex; flex-direction: column; justify-content: flex-end; gap: .9rem; height: 100%; min-height: inherit; padding: clamp(1.4rem, 3.2vw, 2.8rem); max-width: 640px; }
+.feature { position: relative; display: block; margin-top: 1.6rem; border: 1px solid color-mix(in srgb, var(--ac) 55%, transparent); border-radius: 22px; overflow: hidden; isolation: isolate; min-height: clamp(430px, 40vw, 580px); background: #0a0506; color: #fff; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ac) 18%, transparent), 0 24px 80px -30px color-mix(in srgb, var(--ac) 65%, transparent); transition: box-shadow .5s ease, border-color .5s ease; }
+.feature:first-of-type { margin-top: 2.4rem; }
+.feature:hover { border-color: var(--ac); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ac) 40%, transparent), 0 30px 100px -26px color-mix(in srgb, var(--ac) 85%, transparent); }
+.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; z-index: -2; transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
+.feature:hover .photo { transform: scale(1.035); }
+/* readability: a dark floor under the text (tinted with the accent) fading up into the photo, plus a soft left shade */
+.feature::before { content: ''; position: absolute; inset: 0; z-index: -1; background:
+  linear-gradient(0deg, rgba(6,3,4,.97) 0%, rgba(6,3,4,.9) 26%, color-mix(in srgb, #060304 70%, transparent) 46%, transparent 72%),
+  linear-gradient(90deg, rgba(6,3,4,.72) 0%, rgba(6,3,4,.3) 38%, transparent 62%),
+  linear-gradient(0deg, color-mix(in srgb, var(--ac) 22%, transparent), transparent 40%); }
+.fbody { display: flex; flex-direction: column; justify-content: flex-end; gap: .85rem; height: 100%; min-height: inherit; padding: clamp(1.4rem, 3.2vw, 2.8rem); max-width: 720px; text-shadow: 0 2px 18px rgba(0,0,0,.65); }
+.fcon { max-width: 38rem; font-size: .92rem; line-height: 1.75; color: #e6dcdd; }
 .pinBadge { left: auto; right: 1rem; top: 1rem; width: max-content; }
-.big { font-size: clamp(2.2rem, 6vw, 4.2rem); font-weight: 300; letter-spacing: -.03em; line-height: 1; }
+.big { font-size: clamp(2.4rem, 6.5vw, 4.6rem); font-weight: 300; letter-spacing: -.03em; line-height: 1; }
 .aka { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ac); }
-.line { font-size: clamp(1.05rem, 2vw, 1.35rem); font-weight: 300; line-height: 1.45; color: #f1e9ea; }
+.line { font-size: clamp(1.05rem, 2vw, 1.4rem); font-weight: 300; line-height: 1.45; color: #fff; }
 .grid { display: grid; gap: 1.4rem; margin-top: 1.4rem; grid-template-columns: 1fr; }
 @media (min-width: 720px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
