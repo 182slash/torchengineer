@@ -46,6 +46,13 @@ const GROUPS: { title: string; note: string; items: Item[] }[] = [
     ],
   },
   {
+    title: 'Reusable templates', note: 'Ready-made pieces to drop into a client project when needed.',
+    items: [
+      { label: 'Locked page (preview)', path: '/lock-template/', note: 'Payment lock screen with the hanging padlock. The password box cannot unlock anything here' },
+      { label: 'Locked page kit (ZIP)', path: '/lock-template/torch-lock-kit.zip', note: 'middleware.js + lock page + setup steps for a Vercel project' },
+    ],
+  },
+  {
     title: 'Search & install files', note: 'What search engines and phones read.',
     items: [
       { label: 'XML sitemap', path: '/sitemap.xml' },

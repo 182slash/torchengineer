@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<title>Website locked · torch.</title>
+<link rel="icon" href="/__torch-lock/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#000;--fg:#fff;--muted:rgba(255,255,255,.62);--faint:rgba(255,255,255,.42);--line:rgba(255,255,255,.14);--line-strong:rgba(255,255,255,.4);--s:1;--pad:clamp(14px,4vw,56px);
+--sans:'Helvetica Neue',Helvetica,'Inter','Segoe UI',system-ui,-apple-system,Arial,sans-serif;
+--mono:ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+/* one screen, no scroll: everything is sized in rem and --s is fitted to the viewport by script */
+html{font-size:calc(16px * var(--s))}
+html,body{height:100%;overflow:hidden;background:var(--bg);overscroll-behavior:none}
+body{position:fixed;inset:0;width:100%;color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--fg);color:var(--bg)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:1px solid var(--fg);outline-offset:3px}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 38%,#000 100%)}
+.grab{position:fixed;left:0;top:0;z-index:4;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;will-change:transform}
+.grab.dn{cursor:grabbing}
+.eyebrow{font-family:var(--mono);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+@keyframes blink{50%{opacity:.25}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.4s}.d5{animation-delay:.5s}
+
+/* ---------- shell (narrow = column, .wide = 3-column grid) ---------- */
+.shell{position:relative;z-index:2;height:100%;display:flex;flex-direction:column}
+.ticker{flex:none;height:calc(1.9rem + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid var(--line);overflow:hidden;display:flex;align-items:center;
+ font-family:var(--mono);font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--faint);background:#000}
+.run{display:flex;width:max-content;white-space:pre;animation:run 70s linear infinite;will-change:transform}
+@keyframes run{to{transform:translateX(-50%)}}
+header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem var(--pad)}
+header img{height:1.75rem;display:block}
+.right{display:flex;align-items:center;gap:.9rem}
+.live{display:flex;align-items:center;gap:.5rem}
+.live-dot{width:.4rem;height:.4rem;border-radius:50%;background:var(--fg);animation:blink 2s ease-in-out infinite}
+.lang{font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:.4rem .85rem;cursor:pointer;transition:color .3s,border-color .3s,background .3s,transform .3s}
+.lang:hover{color:var(--bg);background:var(--fg);border-color:var(--fg)}
+.lang:active{transform:scale(.97)}
+
+/* ---------- contact (header area) ---------- */
+.contact{flex:none;padding:0 var(--pad) .7rem}
+.lede{display:flex;align-items:center;gap:1rem;color:var(--fg);font-size:.8rem;line-height:1.4;text-align:center;margin-bottom:.6rem}
+.lede::before,.lede::after{content:"";flex:1;height:1px;background:var(--line)}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:1rem;overflow:hidden;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cell{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:.3rem;padding:.7rem 1rem;border-right:1px solid var(--line);transition:color .45s}
+.cell:last-child{border-right:0}
+.cell::before{content:"";position:absolute;inset:0;background:var(--fg);transform:scaleY(0);transform-origin:bottom;transition:transform .6s cubic-bezier(.7,0,.2,1);z-index:-1}
+.cell small{font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);transition:color .45s}
+.cell .lbl{font-size:.85rem;font-weight:300;letter-spacing:-.01em;word-break:break-word}
+.cell .arr{position:absolute;top:.6rem;right:.7rem;width:1rem;height:1rem;opacity:.45;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.cell:hover,.cell:focus-visible{color:var(--bg)}
+.cell:hover::before,.cell:focus-visible::before{transform:scaleY(1)}
+.cell:hover small,.cell:focus-visible small{color:rgba(0,0,0,.55)}
+.cell:hover .arr,.cell:focus-visible .arr{opacity:1;transform:translate(3px,-3px)}
+
+/* ---------- hero ---------- */
+.hero{flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 var(--pad)}
+.hang{flex:1 1 0;min-height:0;width:100%}   /* the padlock hangs in here; script measures it */
+.stack{flex:none;display:flex;flex-direction:column;align-items:center;width:100%;padding-bottom:.5rem}
+.stamp{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line-strong);border-radius:999px;padding:.4rem .95rem;background:rgba(0,0,0,.5)}
+.stamp::before{content:"";width:.38rem;height:.38rem;border-radius:50%;background:var(--fg);animation:blink 1.6s ease-in-out infinite}
+h1{font-weight:300;letter-spacing:-.035em;line-height:1.04;font-size:clamp(1.55rem,6.6vw,2.7rem);margin:.65rem 0 .5rem}
+h1 .w{display:inline-block;white-space:nowrap}
+h1 span{display:inline-block;transition:transform .4s cubic-bezier(.2,.7,.2,1),color .3s,-webkit-text-stroke-color .3s;-webkit-text-stroke:1px transparent}
+h1 span:hover{color:transparent;-webkit-text-stroke:1px var(--fg);transform:translateY(-6px)}
+.lead{color:var(--muted);font-size:.84rem;line-height:1.55;max-width:30rem}
+.lead a{color:var(--fg);border-bottom:1px solid var(--line-strong);transition:border-color .3s}
+.lead a:hover{border-color:var(--fg)}
+.pwbox{display:flex;align-items:center;gap:.5rem;width:min(100%,25rem);margin-top:.9rem;padding:.28rem .28rem .28rem 1.2rem;border:1px solid var(--line-strong);border-radius:999px;background:rgba(0,0,0,.55);
+ -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:border-color .3s,box-shadow .3s,background .3s}
+.pwbox:hover{border-color:rgba(255,255,255,.65)}
+.pwbox:focus-within{border-color:var(--fg);box-shadow:0 0 0 .35rem rgba(255,255,255,.06)}
+.pwbox.err{background:repeating-linear-gradient(135deg,rgba(0,0,0,.55) 0 6px,rgba(255,255,255,.07) 6px 7px)}
+.field{flex:1;min-width:0;background:transparent;color:var(--fg);border:0;padding:.55rem 0;font:inherit;font-size:max(16px,1rem);letter-spacing:.14em;outline:none}
+.field::placeholder{color:var(--faint);letter-spacing:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.4rem;padding:0 1.4rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+ border:1px solid var(--fg);color:var(--bg);background:var(--fg);border-radius:999px;cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.btn:hover{background:transparent;color:var(--fg)}
+.btn:active{transform:scale(.97)}
+.msg{min-height:1rem;margin-top:.45rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.msg.err{color:var(--fg)}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
+/* ---------- meta (wide only) + footer ---------- */
+.meta{display:none;font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);text-align:right;min-width:11rem}
+.meta div{padding:.6rem 0;border-bottom:1px solid var(--line)}
+.meta div:first-child{border-top:1px solid var(--line)}
+.meta dt{opacity:.7}.meta dd{margin:.25rem 0 0;color:var(--muted)}
+.foot{flex:none;padding:.5rem var(--pad) calc(.55rem + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);text-align:center}
+.foot .eyebrow{font-size:.54rem;color:var(--faint);line-height:1.6}
+.foot a:hover{color:var(--fg)}
+
+/* ---------- wide: contact on the left, status on the right, padlock + form in the middle ---------- */
+.wide .shell{display:grid;grid-template-columns:var(--pad) minmax(0,1fr) min(33rem,46vw) minmax(0,1fr) var(--pad);grid-template-rows:auto auto minmax(0,1fr) auto}
+.wide .ticker{grid-area:1/1/2/-1}
+.wide header{grid-area:2/2/3/5;padding-inline:0}
+.wide .contact{grid-area:3/2/4/3;align-self:center;padding:0;margin-right:1.4rem;max-width:19rem;width:100%}
+.wide .hero{grid-area:3/3/4/4;padding:0}
+.wide .meta{grid-area:3/4/4/5;display:block;align-self:center;justify-self:end;margin-left:1.4rem}
+.wide .foot{grid-area:4/2/5/5;padding-inline:0}
+.wide .lede{justify-content:flex-start;text-align:left;font-size:.82rem;margin-bottom:.8rem}
+.wide .lede::before,.wide .lede::after{display:none}
+.wide .cgrid{grid-template-columns:1fr;border-radius:1.1rem}
+.wide .cell{border-right:0;border-bottom:1px solid var(--line);padding:.9rem 1.1rem}
+.wide .cell:last-child{border-bottom:0}
+.wide .cell .lbl{font-size:.95rem}
+.wide h1{font-size:2.7rem}
+
+/* ---------- compact ---------- */
+.tight .stamp{display:none}
+.tight .lead{font-size:.78rem;line-height:1.45}
+@media(max-width:859px){
+ .cell{padding:.6rem .3rem;align-items:center;justify-content:center;text-align:center;gap:0}
+ .cell .lbl,.cell .arr,.cell small i{display:none}
+ .cell small{font-size:.62rem;letter-spacing:.14em;color:var(--muted)}
+}
+@media(max-width:699px){.lede::before,.lede::after{display:none}.foot .long{display:none}}
+@media(max-height:460px){.stamp,.lead{display:none}}
+@media(hover:none){.cell:hover{color:var(--fg)}.cell:hover::before{transform:scaleY(0)}.cell:hover small{color:var(--faint)}.cell:hover .arr{opacity:.45;transform:none}
+ .cell:active::before{transform:scaleY(1)}.cell:active{color:var(--bg)}.cell:active small{color:rgba(0,0,0,.55)}h1 span:hover{color:inherit;-webkit-text-stroke:1px transparent;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas><div class="vig"></div><div class="grab" id="grab" aria-hidden="true"></div>
+
+<div class="shell">
+ <div class="ticker" id="tick" aria-hidden="true"><div class="run" id="tape"></div></div>
+
+ <header class="rise">
+  <img src="/__torch-lock/torch-logo.png" alt="torch.">
+  <div class="right">
+   <span class="live eyebrow"><i class="live-dot"></i><span data-i="status">Locked</span></span>
+   <button class="lang" id="lang" type="button" aria-label="Language">EN / ID</button>
+  </div>
+ </header>
+
+ <aside class="contact rise d5">
+  <div class="lede"><span data-i="contactP">To unlock this website, please contact the Torch Engineer team:</span></div>
+  <div class="cgrid">
+   <a class="cell" id="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp +62 851 2166 1116"><small><i>01 — </i>WhatsApp</small><span class="lbl">+62 851 2166 1116</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+   <a class="cell" href="mailto:support@torchengineer.com?subject=Website%20unlock%20request" aria-label="Email support@torchengineer.com"><small><i>02 — </i>Email</small><span class="lbl">support@torchengineer.com</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+   <a class="cell" href="https://www.torchengineer.com" target="_blank" rel="noopener" aria-label="Website www.torchengineer.com"><small><i>03 — </i>Website</small><span class="lbl">www.torchengineer.com</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  </div>
+ </aside>
+
+ <main class="hero" id="hero">
+  <div class="hang" id="hang"></div>
+  <div class="stack">
+   <div class="stamp rise d1"><span data-i="eyebrow">Access restricted</span></div>
+   <h1 id="title" class="rise d2">This website is locked.</h1>
+   <p class="lead rise d3" id="lead"></p>
+   <form id="f" class="pwbox rise d4" autocomplete="off">
+    <input class="field" id="pw" type="password" placeholder="Access password" aria-label="Access password">
+    <button class="btn" type="submit"><span data-i="btn">Unlock</span></button>
+   </form>
+   <div class="msg" id="msg" role="status"></div>
+  </div>
+ </main>
+
+ <dl class="meta rise d5" aria-hidden="true">
+  <div><dt>Status</dt><dd>Locked</dd></div>
+  <div><dt>Response</dt><dd>HTTP 401</dd></div>
+  <div><dt>Auth</dt><dd>Password required</dd></div>
+  <div><dt>Release</dt><dd>Awaiting deployment</dd></div>
+ </dl>
+
+ <footer class="foot">
+  <span class="eyebrow">© torch.<span class="long"> — Engineering Solutions. Empowering Business.</span> · <a href="https://www.torchengineer.com" target="_blank" rel="noopener">www.torchengineer.com</a></span>
+ </footer>
+</div>
+
+<script>
+/* ---------- i18n (EN / ID) ---------- */
+const T={
+ en:{status:'Locked',eyebrow:'Access restricted',title:'This website is locked.',
+  lead:'This website is currently locked by <a href="https://www.torchengineer.com" target="_blank" rel="noopener">www.torchengineer.com</a>. It will be available once the project is completed and finalised.',
+  ph:'Access password',btn:'Unlock',contactP:'To unlock this website, please contact the Torch Engineer team:',
+  wait:'Verifying…',bad:'Incorrect password',ok:'Access granted — opening website…',wamsg:'Hello Torch Engineer, I would like to unlock my website.',
+  tape:'LOCKED  •  ACCESS RESTRICTED  •  401 UNAUTHORIZED  •  DO NOT ENTER  •  '},
+ id:{status:'Terkunci',eyebrow:'Akses dibatasi',title:'Website ini terkunci.',
+  lead:'Website ini saat ini dikunci oleh <a href="https://www.torchengineer.com" target="_blank" rel="noopener">www.torchengineer.com</a> dan akan tersedia setelah proyek selesai dan difinalisasi.',
+  ph:'Kata sandi akses',btn:'Buka',contactP:'Untuk membuka akses website ini, silakan hubungi tim Torch Engineer:',
+  wait:'Memverifikasi…',bad:'Kata sandi salah',ok:'Akses diberikan — membuka website…',wamsg:'Halo Torch Engineer, saya ingin membuka kunci website saya.',
+  tape:'TERKUNCI  •  AKSES DIBATASI  •  401 TIDAK DIIZINKAN  •  DILARANG MASUK  •  '}
+};
+let L=(navigator.language||'').toLowerCase().startsWith('id')?'id':'en';
+try{const v=localStorage.getItem('tl');if(v==='en'||v==='id')L=v}catch(_){}
+const $=id=>document.getElementById(id),msg=$('msg'),pw=$('pw');
+function splitTitle(s){$('title').innerHTML=s.split(' ').map(w=>'<b class="w" style="font-weight:inherit">'+[...w].map(c=>'<span>'+c+'</span>').join('')+'</b>').join(' ')}
+function apply(){
+ const t=T[L];document.documentElement.lang=L;
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t[e.dataset.i]);
+ pw.placeholder=t.ph;pw.setAttribute('aria-label',t.ph);$('lead').innerHTML=t.lead;splitTitle(t.title);
+ $('wa').href='https://wa.me/6285121661116?text='+encodeURIComponent(t.wamsg);
+ $('lang').textContent=L==='en'?'EN / id':'en / ID';msg.textContent='';msg.className='msg';
+ const g=t.tape.repeat(4);$('tape').innerHTML='<span>'+g+'</span><span>'+g+'</span>';
+}
+$('lang').onclick=()=>{L=L==='en'?'id':'en';try{localStorage.setItem('tl',L)}catch(_){}apply();layout()};
+apply();
+
+/* =====================================================================
+   Hanging padlock
+   - verlet chain (alternating-order constraint solve, heavy end node)
+   - lock body = rigid pendulum hinged at the chain end: gravity torque +
+     inertial torque from the hinge acceleration + air/joint friction + swing limit
+   - latch/shackle is a spring-damper driven by the real hinge acceleration
+   - smooth wind field (no random teleports), fixed 240 Hz steps, render interpolation
+   ===================================================================== */
+const cv=$('c'),ctx=cv.getContext('2d'),grab=$('grab'),hang=$('hang'),tick=$('tick'),root=document.documentElement,TAU=Math.PI*2;
+const N=14,G=2400,HS=1/240,IM_END=.12,IT=16,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,dpr,u=1,seg=18,piv={x:0,y:36},pts=[],qx=[],qy=[],rp=[];
+let ang=0,angV=0,qa=0,sOff=0,sVel=0,qs=0,flash=0,drag=false,off={x:0,y:0},tgt={x:0,y:0};
+let ah={x:0,y:0},hv={x:0,y:0},tPrev=0,wx=0,brush={x:0,y:0};
+let m={x:-999,y:-999,tx:-999,ty:-999,px:null,py:null},acc=0,last=0,t=0,nextTug=2.6;
+const RA={ang:0,s:0};            /* interpolated render state */
+
+function snap(){for(let i=0;i<=N;i++){qx[i]=pts[i].x;qy[i]=pts[i].y}qa=ang;qs=sOff}
+function initChain(){pts=[];const a=reduce?0:.4;
+ for(let i=0;i<=N;i++){const x=piv.x+Math.sin(a)*seg*i,y=piv.y+Math.cos(a)*seg*i;pts.push({x,y,px:x,py:y})}
+ ang=a;angV=0;sOff=0;sVel=0;hv.x=hv.y=ah.x=ah.y=0;tPrev=a;snap()}
+
+/* ---- fit everything into one screen: fonts, padlock scale and chain length ---- */
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function layout(){
+ W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);
+ cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ const wide=(W>=1100&&H>=520)||(W>=640&&W/H>1.7&&H<520&&false);
+ root.classList.toggle('wide',wide);root.classList.remove('tight');
+ const cap=wide?1.12:1.05,s0=clamp(wide?Math.min(cap,W/1280,H/780):Math.min(cap,W/400,H/760),.52,cap);
+ let s=s0,avail=0,need=0;
+ const measure=()=>{
+  const hr=hang.getBoundingClientRect(),tk=tick.getBoundingClientRect();
+  piv.y=wide?tk.bottom+6:hr.top+4;avail=hr.bottom-piv.y-6;
+  const uu=clamp(s,.5,1.05);need=(wide?90:54)*uu+206*uu};
+ const pass=()=>{for(;s>=.52;s-=.02){root.style.setProperty('--s',s.toFixed(3));measure();if(avail>=need)return true}
+  s=.52;root.style.setProperty('--s','.52');measure();return false};
+ if(!pass()){root.classList.add('tight');s=s0;pass()}
+ u=clamp(s,.42,1.05);
+ if(avail<need)u=clamp((avail-(wide?60:40)*u)/206,.38,u);
+ const nl=clamp(avail-206*u,36,420),ns=nl/N;
+ piv.x=W/2;
+ grab.style.width=150*u+'px';grab.style.height=205*u+'px';
+ if(!pts.length){seg=ns;initChain()}
+ else{ /* keep the swing going: shift to the new pivot, then rescale the chain */
+  const dx=piv.x-pts[0].x,dy=piv.y-pts[0].y;
+  for(const p of pts){p.x+=dx;p.px+=dx;p.y+=dy;p.py+=dy}
+  if(Math.abs(ns-seg)>.2){const r=ns/seg;for(const p of pts){p.x=piv.x+(p.x-piv.x)*r;p.y=piv.y+(p.y-piv.y)*r;p.px=piv.x+(p.px-piv.x)*r;p.py=piv.y+(p.py-piv.y)*r}seg=ns}
+  snap()}
+ if(reduce)draw(1)}
+
+const downV=a=>({x:-Math.sin(a),y:Math.cos(a)});
+function center(){const p=rp[N]||pts[N],d=downV(RA.ang);return{x:p.x+d.x*132*u,y:p.y+d.y*132*u}}
+function clunk(v){flash=1;angV+=(Math.random()-.5)*Math.min(2.2,v/130)}
+const windAcc=()=>230*(.55*Math.sin(t*.47)+.3*Math.sin(t*1.13+1.9)+.15*Math.sin(t*2.3+.6))*(.55+.45*Math.sin(t*.13+.8));
+
+function solve(i){
+ const a=pts[i],b=pts[i+1],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1e-4,df=(d-seg)/d;
+ const wa=i===0?0:1,wb=(i+1===N)?(drag?0:IM_END):1,s=wa+wb;if(!s)return;
+ a.x+=dx*df*wa/s;a.y+=dy*df*wa/s;b.x-=dx*df*wb/s;b.y-=dy*df*wb/s}
+
+function step(h){
+ const e=pts[N],ex0=e.x,ey0=e.y,wk=1-Math.exp(-h/.012);
+ /* chain nodes: verlet + light damping + a little quadratic air drag + wind that grows toward the free end */
+ for(let i=1;i<=N;i++){if(i===N&&drag)continue;const p=pts[i];let vx=(p.x-p.px)*.9995,vy=(p.y-p.py)*.9995;
+  const sp=Math.hypot(vx,vy)/h,q=1/(1+.0003*sp*h*60);vx*=q;vy*=q;
+  p.px=p.x;p.py=p.y;p.x+=vx+wx*h*h*(.35+.65*i/N);p.y+=vy+G*h*h}
+ /* soft push from the pointer (spread over a few steps) */
+ if(!drag&&(brush.x||brush.y)){e.px-=brush.x*.2;e.py-=brush.y*.2;brush.x*=.8;brush.y*=.8;if(Math.abs(brush.x)<.01)brush.x=0;if(Math.abs(brush.y)<.01)brush.y=0}
+ if(drag){const ox=e.x,oy=e.y;e.x+=(tgt.x-e.x)*.22;e.y+=(tgt.y-e.y)*.22;
+  let vx=e.x-ox,vy=e.y-oy;const v=Math.hypot(vx,vy);if(v>16){vx*=16/v;vy*=16/v}e.px=e.x-vx;e.py=e.y-vy}
+ for(let k=0;k<IT;k++){
+  pts[0].x=piv.x;pts[0].y=piv.y;
+  if(k&1){for(let i=N-1;i>=0;i--)solve(i)}else{for(let i=0;i<N;i++)solve(i)}}
+ pts[0].x=piv.x;pts[0].y=piv.y;
+
+ /* hinge (chain end) acceleration, low-passed */
+ const vx1=(e.x-ex0)/h,vy1=(e.y-ey0)/h;
+ ah.x+=((vx1-hv.x)/h-ah.x)*wk;ah.y+=((vy1-hv.y)/h-ah.y)*wk;hv.x=vx1;hv.y=vy1;
+
+ /* lock body: physical pendulum about the hinge, COM at R below it */
+ const R=125*u,K2=2400*u*u,c=Math.cos(ang),sn=Math.sin(ang);
+ const gx=wx-ah.x,gy=G-ah.y;                         /* effective gravity in the hinge frame (+wind) */
+ const alpha=R*(-gx*c-gy*sn)/(R*R+K2);
+ angV+=alpha*h;
+ const a=pts[N-1],b=pts[N],target=Math.atan2(-(b.x-a.x),(b.y-a.y));
+ let dT=target-tPrev;if(dT>Math.PI)dT-=TAU;else if(dT<-Math.PI)dT+=TAU;
+ const ropeW=dT/h;tPrev=target;
+ angV-=(angV-ropeW)*(1-Math.exp(-1.6*h));            /* joint friction vs. the chain link */
+ angV*=1-.35*h;                                      /* air drag */
+ ang+=angV*h;
+ const lim=1.15;let rel=ang-target;                  /* swing limit against the last link */
+ if(rel>lim){ang=target+lim;if(angV>ropeW)angV=ropeW-(angV-ropeW)*.25}
+ else if(rel<-lim){ang=target-lim;if(angV<ropeW)angV=ropeW-(angV-ropeW)*.25}
+
+ /* shackle in its latch: driven by the hinge acceleration along the lock axis */
+ const d=downV(ang),aAx=ah.x*d.x+ah.y*d.y;
+ sVel+=(-1400*sOff-15*sVel-aAx*.9)*h;sOff+=sVel*h;
+ if(sOff<0){const v=-sVel;if(v>70)clunk(v);sOff=0;sVel=v*.32}
+ if(sOff>11){sOff=11;sVel*=-.25}
+}
+
+/* pointer: brush the padlock to nudge it, grab it to drag and fling */
+function pointerMove(e){
+ if(m.px!==null&&!drag){const c=center(),dist=Math.hypot(e.clientX-c.x,e.clientY-c.y),R=95*u;
+  if(dist<R){const k=(1-dist/R)*.09;brush.x+=(e.clientX-m.px)*k;brush.y+=(e.clientY-m.py)*k}}
+ m.px=m.x=e.clientX;m.py=m.y=e.clientY;
+ if(drag){tgt.x=e.clientX+off.x;tgt.y=e.clientY+off.y}
+}
+addEventListener('pointermove',pointerMove);
+grab.addEventListener('pointerdown',e=>{e.preventDefault();drag=true;grab.setPointerCapture(e.pointerId);grab.classList.add('dn');
+ off.x=pts[N].x-e.clientX;off.y=pts[N].y-e.clientY;tgt.x=pts[N].x;tgt.y=pts[N].y});
+const release=()=>{drag=false;grab.classList.remove('dn')};
+grab.addEventListener('pointerup',release);grab.addEventListener('pointercancel',release);
+
+/* drawing (unchanged look) */
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function shackle(){ctx.beginPath();ctx.moveTo(-36,100);ctx.lineTo(-36,36);ctx.arc(0,36,36,Math.PI,TAU);ctx.lineTo(36,100)}
+function lin(x0,y0,x1,y1,st){const g=ctx.createLinearGradient(x0,y0,x1,y1);st.forEach(s=>g.addColorStop(s[0],s[1]));return g}
+function drawLock(){
+ const bt=72+RA.s;
+ shackle();ctx.lineWidth=16;ctx.strokeStyle='#161616';ctx.lineJoin='round';ctx.stroke();
+ shackle();ctx.lineWidth=12;ctx.strokeStyle=lin(-44,0,44,0,[[0,'#868686'],[.22,'#f4f4f4'],[.5,'#b4b4b4'],[.78,'#eeeeee'],[1,'#767676']]);ctx.stroke();
+ if(flash>0){shackle();ctx.lineWidth=3;ctx.strokeStyle='rgba(255,255,255,'+flash*.9+')';ctx.stroke()}
+ ctx.save();ctx.shadowColor='rgba(255,255,255,.2)';ctx.shadowBlur=36;rr(-62,bt,124,118,16);
+ ctx.fillStyle=lin(0,bt,0,bt+118,[[0,'#f2f2f2'],[.18,'#cdcdcd'],[.6,'#8a8a8a'],[1,'#b6b6b6']]);ctx.fill();ctx.restore();
+ ctx.save();rr(-62,bt,124,118,16);ctx.clip();
+ const sx=Math.max(-90,Math.min(90,RA.ang*170));   // light sheen slides as the lock swings
+ ctx.fillStyle=lin(sx-34,bt,sx+34,bt+50,[[0,'rgba(255,255,255,0)'],[.5,'rgba(255,255,255,.5)'],[1,'rgba(255,255,255,0)']]);ctx.fillRect(-62,bt,124,118);ctx.restore();
+ rr(-62,bt,124,118,16);ctx.lineWidth=1.2;ctx.strokeStyle='rgba(255,255,255,.8)';ctx.stroke();
+ rr(-57,bt+5,114,108,12);ctx.lineWidth=1;ctx.strokeStyle='rgba(0,0,0,.3)';ctx.stroke();
+ ctx.fillStyle='#0a0a0a';ctx.beginPath();ctx.arc(0,bt+48,10,0,TAU);ctx.fill();
+ ctx.beginPath();ctx.moveTo(-5,bt+54);ctx.lineTo(5,bt+54);ctx.lineTo(8,bt+82);ctx.lineTo(-8,bt+82);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='rgba(255,255,255,.4)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,bt+48,13.5,0,TAU);ctx.stroke();
+ ctx.fillStyle='rgba(0,0,0,.4)';for(const x of[-48,48]){ctx.beginPath();ctx.arc(x,bt+14,2.4,0,TAU);ctx.fill()}
+ ctx.font='9px ui-monospace,Menlo,Consolas,monospace';ctx.textAlign='center';ctx.fillText('torch.',0,bt+104);
+}
+function drawChain(){
+ ctx.strokeStyle='#cfcfcf';ctx.fillStyle='#fff';
+ ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(piv.x-26*u,piv.y-3);ctx.lineTo(piv.x+26*u,piv.y-3);ctx.stroke();
+ ctx.beginPath();ctx.arc(piv.x,piv.y,4,0,TAU);ctx.fill();
+ for(let i=0;i<N;i++){const a=rp[i],b=rp[i+1],ln=seg*1.42,lw=7*u;
+  ctx.save();ctx.translate((a.x+b.x)/2,(a.y+b.y)/2);ctx.rotate(Math.atan2(b.y-a.y,b.x-a.x));
+  if(i%2===0){rr(-ln/2,-lw/2,ln,lw,lw/2);ctx.lineWidth=1.8;ctx.strokeStyle='rgba(255,255,255,.85)';ctx.stroke()}
+  else{ctx.lineWidth=3;ctx.lineCap='round';ctx.strokeStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.moveTo(-ln/2+2,0);ctx.lineTo(ln/2-2,0);ctx.stroke()}
+  ctx.restore()}
+}
+function draw(al){
+ /* interpolate between the previous and current physics state for jitter-free motion */
+ for(let i=0;i<=N;i++){const p=pts[i];rp[i]={x:qx[i]+(p.x-qx[i])*al,y:qy[i]+(p.y-qy[i])*al}}
+ RA.ang=qa+(ang-qa)*al;RA.s=qs+(sOff-qs)*al;
+ ctx.clearRect(0,0,W,H);
+ m.tx+=(m.x-m.tx)*.06;m.ty+=(m.y-m.ty)*.06;
+ const c=center();
+ ctx.fillStyle='#fff';const g=30;
+ for(let y=g/2;y<H;y+=g)for(let x=g/2;x<W;x+=g){
+  const dm=Math.hypot(x-m.tx,y-m.ty),ds=Math.hypot(x-c.x,y-c.y);
+  let a=.06+.05*Math.sin(ds/80-t*1.1),r=.65+.45*Math.sin(ds/80-t*1.1);
+  if(dm<170){const k=1-dm/170;r+=k*k*3.2;a+=k*.45}
+  ctx.globalAlpha=Math.max(0,Math.min(.9,a));ctx.beginPath();ctx.arc(x,y,Math.max(.3,r),0,TAU);ctx.fill()}
+ ctx.globalAlpha=1;
+ const gr=ctx.createRadialGradient(c.x,c.y,10*u,c.x,c.y,340*u);gr.addColorStop(0,'rgba(255,255,255,.11)');gr.addColorStop(1,'rgba(255,255,255,0)');
+ ctx.fillStyle=gr;ctx.fillRect(c.x-350*u,c.y-350*u,700*u,700*u);
+ drawChain();
+ const p=rp[N];ctx.save();ctx.translate(p.x,p.y);ctx.rotate(RA.ang);ctx.scale(u,u);drawLock();ctx.restore();
+ grab.style.transform='translate('+(c.x-75*u)+'px,'+(c.y-102*u)+'px) rotate('+RA.ang+'rad)';
+}
+function frame(ts){
+ const now=ts/1000,dt=Math.min(.05,Math.max(0,now-last));last=now;t=now;
+ let al=1;
+ if(!reduce){
+  if(t>nextTug&&!drag){sVel+=320+Math.random()*140;nextTug=t+4.5+Math.random()*4.5;pts[N].px-=(Math.random()-.5)*.8}
+  wx=windAcc();
+  acc+=dt;let n=0;while(acc>=HS&&n<16){snap();step(HS);acc-=HS;n++}if(n>=16)acc=0;
+  al=acc/HS;flash=Math.max(0,flash-dt*2.5)}
+ draw(al);
+ if(!reduce)requestAnimationFrame(frame)}
+
+layout();last=performance.now()/1000;
+let rz=0;const relayout=()=>{if(document.activeElement===pw&&innerWidth===W)return;cancelAnimationFrame(rz);rz=requestAnimationFrame(layout)};
+addEventListener('resize',relayout);addEventListener('orientationchange',()=>setTimeout(layout,150));
+addEventListener('load',layout);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);setTimeout(layout,250);
+requestAnimationFrame(frame);
+
+/* ---------- password check (server side, Vercel middleware) ---------- */
+$('f').addEventListener('submit',async e=>{
+ e.preventDefault();const t=T[L],box=$('f');box.classList.remove('err');msg.className='msg';msg.textContent=t.wait;
+ let ok=false;
+ try{const r=await fetch('/__torch-lock/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw.value})});ok=r.ok}catch(_){}
+ if(ok){msg.className='msg err';msg.textContent=t.ok;setTimeout(()=>location.replace('/'),700)}
+ else{msg.className='msg err';msg.textContent=t.bad;box.classList.add('err');box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');pw.select()}
+});
+</script>
+</body>
+</html>

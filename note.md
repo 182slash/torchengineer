@@ -30,3 +30,7 @@ https://www.torchengineer.com/billings/
 
 # Portfolio (hidden, share the link privately; also in Site tools)
 https://www.torchengineer.com/portfolio/
+
+# Locked page (payment lock) preview + kit ZIP, also in Site tools
+https://www.torchengineer.com/lock-template/
+https://www.torchengineer.com/lock-template/torch-lock-kit.zip

@@ -28,7 +28,7 @@ export const SHORTCUTS: Shortcut[] = [
   { href: '/chat/', label: 'Admin Chat', note: 'Live support inbox', Icon: MessageSquare },
   { href: '/quick-reply/', label: 'Quick Reply', note: 'Ready-to-send message templates: answers, follow up, reminders, billing and confirmations', Icon: Reply },
   { href: '/outreach/', label: 'D2C - Outreach', note: 'Send template messages, track approved / rejected', Icon: Send, wide: true },
-  { href: '/site-tools/', label: 'Site tools', note: 'Error-page previews, company profile, sitemap and other site files', Icon: Wrench },
+  { href: '/site-tools/', label: 'Site tools', note: 'Error-page previews, company profile, sitemap, locked-page kit and other site files', Icon: Wrench },
 ]
 
 /** Which cards are wide so that no grid cell is left empty (see the note above). Preferred wide cards win; if more are needed, the first normal ones are promoted. */
