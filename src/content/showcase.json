@@ -73,7 +73,7 @@
     {
       "slug": "bsr",
       "motif": "law",
-      "accent": "#c9a86a",
+      "accent": "#b9c76a",
       "logo": "/clients/bsr.png",
       "sector": "legal",
       "year": "2026",
@@ -88,7 +88,9 @@
           "Trust signals",
           "Consultation flow"
         ]
-      }
+      },
+      "theme": "bsr",
+      "cardLogo": "/clients/card-bsr.png"
     },
     {
       "slug": "potupartners",
@@ -108,18 +110,20 @@
           "Partner profiles",
           "Appointments"
         ]
-      }
+      },
+      "theme": "potu",
+      "cardLogo": "/clients/card-potupartners.png"
     },
     {
       "slug": "laporan-umkm",
       "motif": "bars",
-      "accent": "#4c8dff",
+      "accent": "#2dffb4",
       "logo": "",
       "sector": "finance",
       "year": "2026",
       "en": {
         "name": "Laporan UMKM",
-        "aka": "",
+        "aka": "PT SOLUSI ACCURATE INDONESIA",
         "sectorLabel": "Accounting & finance",
         "line": "Bookkeeping that small businesses can finally understand.",
         "concept": "A clean, friendly site that explains why proper books matter and makes reporting and tax help feel simple enough to start today.",
@@ -128,12 +132,14 @@
           "Service clarity",
           "Search-ready"
         ]
-      }
+      },
+      "theme": "umkm",
+      "cardLogo": "/clients/card-laporan-umkm.png"
     },
     {
       "slug": "solahart",
       "motif": "sun",
-      "accent": "#ff8a1f",
+      "accent": "#4a9dff",
       "logo": "",
       "sector": "home",
       "year": "2026",
@@ -148,7 +154,9 @@
           "Problem-first copy",
           "Local service area"
         ]
-      }
+      },
+      "theme": "solahart",
+      "cardLogo": "/clients/card-solahart.png"
     }
   ]
 }

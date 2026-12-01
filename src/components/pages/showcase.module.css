@@ -97,3 +97,33 @@
 .bpill { display: inline-flex; align-items: center; gap: .5rem; height: 44px; padding: 0 1rem; background: #fff; color: #000; border: 3px solid #000; border-radius: 0; box-shadow: 5px 5px 0 #000; font-family: var(--font-mono); font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; transition: transform .12s ease, box-shadow .12s ease, background .12s ease, color .12s ease; }
 .bpill:hover, .bpill:focus-visible { transform: translate(4px, 4px); box-shadow: 1px 1px 0 #000; background: #000; color: var(--ac); }
 @media (max-width: 640px) { .brutalFeature .photo { filter: none; } .bpill { height: 40px; padding: 0 .7rem; font-size: .62rem; } }
+
+/* ---- logo cards: the client's own logo is the card image, one shared stage so every logo reads at the same scale ---- */
+.artLogo { display: grid; place-items: center; background: var(--stage, #0b0b0d); }
+.artLogo::before { background: none; }
+.artLogo::after { opacity: .35; }
+.mark { position: relative; z-index: 2; width: var(--mw, 44%); max-width: 78%; height: auto; max-height: 52%; object-fit: contain; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.card:hover .mark { transform: scale(1.045); }
+.card[class*="t_"] .art { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ac) 28%, transparent); }
+.card[class*="t_"] { background: #09090b; border-color: color-mix(in srgb, var(--ac) 30%, var(--line)); color: #f1efe9; }
+.card[class*="t_"] .cname { color: #fff; }
+.card[class*="t_"] .cline { color: #ece9e1; }
+.card[class*="t_"] .ccon { color: #a9a8a1; }
+.card[class*="t_"] .cmeta :global(.t-eyebrow) { color: var(--ac); }
+.card[class*="t_"] .built :global(.chip) { border-color: color-mix(in srgb, var(--ac) 40%, transparent); color: #e8e6df; background: color-mix(in srgb, var(--ac) 8%, transparent); }
+.card[class*="t_"] .built :global(.t-eyebrow) { color: #8d8c86; }
+.card[class*="t_"] .cname span { color: var(--ac); opacity: .9; }
+
+/* Potu & Partners: black + elegant gold */
+.t_potu { --mw: 46%; --stage: #080706; }
+.t_potu .art { border-bottom-color: rgba(212,175,55,.35); }
+/* BSR: black + soft green taken from its logo */
+.t_bsr { --mw: 30%; --stage: #08090a; }
+.t_bsr .art { border-bottom-color: rgba(185,199,106,.32); }
+/* Laporan UMKM: black + neon green */
+.t_umkm { --mw: 72%; --stage: #050807; }
+.t_umkm .art { border-bottom-color: rgba(45,255,180,.45); }
+/* Solahart: black + blue gradient accent */
+.t_solahart { --mw: 36%; --stage: #05070c; }
+.t_solahart .art { border-bottom-color: rgba(47,140,255,.4); }
+.t_solahart .cname span { background: linear-gradient(90deg, #2f8cff, #4fd2ff); -webkit-background-clip: text; background-clip: text; color: transparent; }

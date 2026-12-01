@@ -9,7 +9,7 @@ import s from './showcase.module.css'
 
 type Loc = { name: string; aka: string; sectorLabel: string; line: string; concept: string; tags: string[] }
 type Links = { instagram: string; site: string; handle: string; domain: string }
-type Client = { links?: Links; slug: string; motif: string; accent: string; photo?: string; logo: string; sector: string; style?: 'glass' | 'brutal'; en: Loc }
+type Client = { links?: Links; slug: string; motif: string; accent: string; photo?: string; logo: string; cardLogo?: string; theme?: string; sector: string; style?: 'glass' | 'brutal'; en: Loc }
 const CLIENTS = data.clients as Client[]
 const SECTORS: Record<string, string> = { entertainment: 'Entertainment', legal: 'Legal', finance: 'Finance', home: 'Home services' }
 
@@ -141,11 +141,13 @@ export function ShowcaseView() {
 
       <div className={s.grid}>
         {rest.map(c => { const t = c.en; return (
-          <article key={c.slug} className={s.card} style={css(c)}>
-            <div className={s.art}>
+          <article key={c.slug} className={`${s.card} ${c.theme ? s[`t_${c.theme}`] : ''}`} style={css(c)}>
+            <div className={`${s.art} ${c.cardLogo ? s.artLogo : ''}`}>
               <span className={s.tag}>{p.concept}</span>
-              <Motif kind={c.motif} />
-              {c.logo ? /* eslint-disable-next-line @next/next/no-img-element */ <img className={s.logo} src={c.logo} alt="" /> : null}
+              {c.cardLogo
+                ? /* eslint-disable-next-line @next/next/no-img-element */ <img className={s.mark} src={c.cardLogo} alt={t.name} />
+                : <Motif kind={c.motif} />}
+              {!c.cardLogo && c.logo ? /* eslint-disable-next-line @next/next/no-img-element */ <img className={s.logo} src={c.logo} alt="" /> : null}
             </div>
             <div className={s.cbody}>
               <div className={s.cmeta}><span className="t-eyebrow">{t.sectorLabel}</span></div>
