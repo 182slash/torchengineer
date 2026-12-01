@@ -173,6 +173,32 @@
         "url": "https://servicecenterrsolahart.com",
         "domain": "servicecenterrsolahart.com"
       }
+    },
+    {
+      "slug": "global-cargo",
+      "motif": "bars",
+      "accent": "#38a8ff",
+      "logo": "",
+      "cardLogo": "/clients/card-global-cargo.png",
+      "theme": "cargo",
+      "sector": "logistics",
+      "year": "2026",
+      "en": {
+        "name": "Global Cargo",
+        "aka": "PT DevLokal Global Cargo",
+        "sectorLabel": "Logistics & cargo",
+        "line": "Delivering beyond expectations, across every border.",
+        "concept": "A confident freight and cargo presence that explains services and coverage clearly and turns shippers into quote requests.",
+        "tags": [
+          "Service clarity",
+          "Quote flow",
+          "Mobile friendly"
+        ]
+      },
+      "web": {
+        "url": "https://globalcargo.my.id",
+        "domain": "globalcargo.my.id"
+      }
     }
   ]
 }

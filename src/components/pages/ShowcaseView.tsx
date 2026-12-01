@@ -11,7 +11,7 @@ type Loc = { name: string; aka: string; sectorLabel: string; line: string; conce
 type Links = { instagram: string; site: string; handle: string; domain: string }
 type Client = { links?: Links; slug: string; motif: string; accent: string; photo?: string; logo: string; cardLogo?: string; theme?: string; web?: { url: string; domain: string }; sector: string; style?: 'glass' | 'brutal'; en: Loc }
 const CLIENTS = data.clients as Client[]
-const SECTORS: Record<string, string> = { entertainment: 'Entertainment', legal: 'Legal', finance: 'Finance', home: 'Home services' }
+const SECTORS: Record<string, string> = { entertainment: 'Entertainment', legal: 'Legal', finance: 'Finance', home: 'Home services', logistics: 'Logistics' }
 
 /** One abstract drawing per client concept. Pure SVG in the card's accent (currentColor); hover animates it. */
 function Motif({ kind }: { kind: string }) {
