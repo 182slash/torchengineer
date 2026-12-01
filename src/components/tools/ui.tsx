@@ -14,7 +14,7 @@ export function useTx() {
 }
 
 /** Shared frame for every tool page: title, switcher between tools, "runs in your browser" note. */
-export function ToolShell({ current, children }: { current: ToolSlug; children: React.ReactNode }) {
+export function ToolShell({ current, children, note }: { current: ToolSlug; children: React.ReactNode; note?: string }) {
   const { locale } = useLanguage()
   const tx = useTx()
   const tool = TOOLS.find(t => t.slug === current)!
@@ -29,7 +29,7 @@ export function ToolShell({ current, children }: { current: ToolSlug; children: 
             </Link>
           ))}
         </nav>
-        <p className="tool-k flex items-center gap-2"><ShieldCheck size={14} /> {tx('Runs in your browser. Nothing is uploaded.', 'Berjalan di browser Anda. Tidak ada yang diunggah.')}</p>
+        <p className="tool-k flex items-center gap-2"><ShieldCheck size={14} /> {note ?? tx('Runs in your browser. Nothing is uploaded.', 'Berjalan di browser Anda. Tidak ada yang diunggah.')}</p>
       </div>
       <div className="mt-8">{children}</div>
     </PageShell>

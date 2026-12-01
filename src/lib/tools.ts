@@ -1,7 +1,7 @@
-import { AppWindow, Dices, FileOutput, FileType2, Hash, Network, QrCode, Replace, Stamp, type LucideIcon } from 'lucide-react'
+import { AppWindow, Dices, FileArchive, FileOutput, FileType2, Hash, Network, QrCode, Replace, Stamp, type LucideIcon } from 'lucide-react'
 
 /** Free online tools. One entry per tool: it drives the labelled icon row on the home page, the "Free tools" menu on inner pages, the /tools/ index, the sitemap and site search. */
-export type ToolSlug = 'hash' | 'qr' | 'subnet' | 'favicon' | 'docx-to-pdf' | 'pdf-to-word' | 'image-converter' | 'watermark' | 'dice'
+export type ToolSlug = 'hash' | 'qr' | 'subnet' | 'favicon' | 'docx-to-pdf' | 'pdf-to-word' | 'image-converter' | 'watermark' | 'compress-pdf' | 'dice'
 export type Tool = {
   slug: ToolSlug
   path: string
@@ -33,8 +33,8 @@ export const TOOLS: Tool[] = [
   },
   {
     slug: 'docx-to-pdf', path: '/tools/docx-to-pdf/', Icon: FileOutput,
-    en: { name: 'DOCX to PDF Converter', short: 'DOCX → PDF', desc: 'Turn a Word document (.docx) into a PDF in your browser. Your file never leaves your device.' },
-    id: { name: 'Konverter DOCX ke PDF', short: 'DOCX → PDF', desc: 'Ubah dokumen Word (.docx) menjadi PDF di browser. File Anda tidak pernah meninggalkan perangkat.' },
+    en: { name: 'DOCX to PDF Converter', short: 'DOCX → PDF', desc: 'Turn a Word document (.docx) into a PDF that keeps the page layout and selectable text. Free, no sign-up.' },
+    id: { name: 'Konverter DOCX ke PDF', short: 'DOCX → PDF', desc: 'Ubah dokumen Word (.docx) menjadi PDF dengan tata letak halaman dan teks yang bisa dipilih. Gratis, tanpa daftar.' },
   },
   {
     slug: 'pdf-to-word', path: '/tools/pdf-to-word/', Icon: FileType2,
@@ -50,6 +50,11 @@ export const TOOLS: Tool[] = [
     slug: 'watermark', path: '/tools/watermark/', Icon: Stamp,
     en: { name: 'Watermark Image & PDF', short: 'Watermark', desc: 'Add a text or logo watermark to images and PDFs. Choose position, tiling, opacity and rotation.' },
     id: { name: 'Watermark Gambar & PDF', short: 'Watermark', desc: 'Tambahkan watermark teks atau logo ke gambar dan PDF. Atur posisi, pola berulang, transparansi dan rotasi.' },
+  },
+  {
+    slug: 'compress-pdf', path: '/tools/compress-pdf/', Icon: FileArchive,
+    en: { name: 'Compress PDF', short: 'Compress PDF', desc: 'Make a PDF smaller for email and uploads. Pick a level, see the size before you download. Runs in your browser, nothing is uploaded.' },
+    id: { name: 'Kompres PDF', short: 'Kompres PDF', desc: 'Perkecil ukuran PDF untuk email dan unggahan. Pilih level, lihat ukurannya sebelum mengunduh. Berjalan di browser, tidak ada yang diunggah.' },
   },
   {
     slug: 'dice', path: '/tools/dice/', Icon: Dices,

@@ -4,7 +4,7 @@
 // so the home page never changes shape. A new tool added in torch-content shows up here with no deploy of torch-main.
 // (torch-content has a different copy of this file. See SHARED-CODE.md.)
 import { useEffect, useState } from 'react'
-import { AppWindow, Dices, FileOutput, FileType2, Hash, Network, QrCode, Replace, Stamp, type LucideIcon } from 'lucide-react'
+import { AppWindow, Dices, FileArchive, FileOutput, FileType2, Hash, Network, QrCode, Replace, Stamp, type LucideIcon } from 'lucide-react'
 
 type Text = { name: string; short: string; desc: string }
 export type ToolItem = { slug: string; path: string; Icon?: LucideIcon; svg?: string; en: Text; id: Text }
@@ -18,9 +18,10 @@ const FALLBACK: ToolItem[] = [
   { slug: 'pdf-to-word', path: '/tools/pdf-to-word/', Icon: FileType2, en: { name: 'PDF to Word Converter', short: 'PDF → Word', desc: '' }, id: { name: 'Konverter PDF ke Word', short: 'PDF → Word', desc: '' } },
   { slug: 'image-converter', path: '/tools/image-converter/', Icon: Replace, en: { name: 'Image Format Converter', short: 'Image Convert', desc: '' }, id: { name: 'Konverter Format Gambar', short: 'Konversi Gambar', desc: '' } },
   { slug: 'watermark', path: '/tools/watermark/', Icon: Stamp, en: { name: 'Watermark Image & PDF', short: 'Watermark', desc: '' }, id: { name: 'Watermark Gambar & PDF', short: 'Watermark', desc: '' } },
+  { slug: 'compress-pdf', path: '/tools/compress-pdf/', Icon: FileArchive, en: { name: 'Compress PDF', short: 'Compress PDF', desc: '' }, id: { name: 'Kompres PDF', short: 'Kompres PDF', desc: '' } },
   { slug: 'dice', path: '/tools/dice/', Icon: Dices, en: { name: 'Toss the Dice & Random Name Picker', short: 'Dice & Picker', desc: '' }, id: { name: 'Lempar Dadu & Pengundi Nama', short: 'Dadu & Undian', desc: '' } },
 ]
-const ICONS: Record<string, LucideIcon> = { Hash, QrCode, Network, AppWindow, FileOutput, FileType2, Replace, Stamp, Dices }
+const ICONS: Record<string, LucideIcon> = { Hash, QrCode, Network, AppWindow, FileOutput, FileType2, Replace, Stamp, Dices, FileArchive }
 
 const okText = (t: unknown): t is Text => !!t && typeof t === 'object' && typeof (t as Text).name === 'string' && typeof (t as Text).short === 'string'
 function parse(json: unknown): ToolItem[] | null {

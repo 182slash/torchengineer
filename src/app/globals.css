@@ -1890,6 +1890,9 @@ html[data-theme='light'] .ti-card:hover, html[data-theme='light'] .ti-card:focus
 .ta-size { transform-origin: left center; }
 :is(.ti-card:hover, .ti-card:focus-visible) .ta-size { animation: taSize 9s ease-in-out infinite; } @keyframes taSize { 0%, 28% { transform: scaleX(1); } 36%, 60% { transform: scaleX(.34); } 68%, 94% { transform: scaleX(.13); } 100% { transform: scaleX(1); } }
 :is(.ti-card:hover, .ti-card:focus-visible) .ta-pixel { animation: taPixel 9s ease-in-out infinite; } @keyframes taPixel { 0%, 28% { opacity: 0; } 34%, 60% { opacity: .5; } 66%, 94% { opacity: .22; } 100% { opacity: 0; } }
+/* compress pdf */
+.ta-squeeze { transform-origin: 160px 95px; }
+:is(.ti-card:hover, .ti-card:focus-visible) .ta-squeeze { animation: taSqueeze 4s ease-in-out infinite; } @keyframes taSqueeze { 0%, 20% { transform: scale(1); } 45%, 75% { transform: scale(.62, .78); } 100% { transform: scale(1); } }
 /* watermark */
 :is(.ti-card:hover, .ti-card:focus-visible) .ta-wm { animation: taWm 5s ease-in-out infinite; } @keyframes taWm { 0%, 38% { opacity: 0; transform: scale(1.4); } 48%, 84% { opacity: .38; transform: scale(1); } 96%, 100% { opacity: 0; } }
 :is(.ti-card:hover, .ti-card:focus-visible) .ta-stamp { animation: taStamp 5s cubic-bezier(.5,0,.3,1) infinite; } @keyframes taStamp { 0%, 14% { transform: translate(0, 0); } 36%, 44% { transform: translate(-128px, 60px); } 62%, 100% { transform: translate(0, 0); } }

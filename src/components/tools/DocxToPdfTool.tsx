@@ -1,14 +1,19 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Download, FileText, Printer } from 'lucide-react'
 import { DropZone, ToolShell, baseName, download, fmtBytes, useTx } from './ui'
 
-// DOCX -> PDF, all in the browser. docx-preview lays the document out as pages; then either
+// DOCX -> PDF. Best result: when NEXT_PUBLIC_CONVERT_URL points to the convert-api service (LibreOffice, see convert-api/README.md) the file
+// is converted there, giving real selectable text and the Word page layout. The file is deleted right after. If the service is not set up or
+// is unreachable, everything below runs in the browser instead (nothing is uploaded).
+// Browser mode: docx-preview lays the document out as pages; then either
 //  (1) "Download PDF": each page is drawn to an image and packed into a PDF (looks like the page, text is not selectable), or
 //  (2) "Print / Save as PDF": the browser prints the same pages, which keeps real selectable text.
 
 const OPTS = { className: 'docx', inWrapper: true, ignoreWidth: false, ignoreHeight: false, breakPages: true, renderHeaders: true, renderFooters: true, renderFootnotes: true } as const
+
+const CONVERT = (process.env.NEXT_PUBLIC_CONVERT_URL ?? '').replace(/\/$/, '')
 
 export function DocxToPdfTool() {
   const tx = useTx()
@@ -17,18 +22,30 @@ export function DocxToPdfTool() {
   const [busy, setBusy] = useState<'' | 'open' | 'pdf'>('')
   const [progress, setProgress] = useState('')
   const [err, setErr] = useState('')
+  const [exact, setExact] = useState<{ url: string; blob: Blob } | null>(null)
   const host = useRef<HTMLDivElement>(null)
   const buf = useRef<ArrayBuffer | null>(null)
 
+  useEffect(() => () => { if (exact) URL.revokeObjectURL(exact.url) }, [exact])
+
   const open = async (files: File[]) => {
     const f = files[0]; if (!f) return
-    setErr(''); setPages(0)
+    setErr(''); setPages(0); setExact(null)
     if (!/\.docx$/i.test(f.name)) {
       return setErr(/\.doc$/i.test(f.name) ? tx('Old .doc files are not supported. Open it in Word and save as .docx first.', 'File .doc lama tidak didukung. Buka di Word dan simpan sebagai .docx dulu.') : tx('Please choose a .docx file.', 'Pilih file .docx.'))
     }
     setBusy('open'); setFile(f)
     try {
       buf.current = await f.arrayBuffer()
+      if (CONVERT) {   // exact mode: LibreOffice on the convert-api service; any failure falls through to the browser converter below
+        try {
+          setProgress(tx('Converting…', 'Mengonversi…'))
+          const r = await fetch(`${CONVERT}/convert`, { method: 'POST', body: buf.current, headers: { 'Content-Type': 'application/octet-stream' } })
+          if (!r.ok) throw new Error(String(r.status))
+          const blob = await r.blob()
+          if (blob.type === 'application/pdf' && blob.size > 100) { setExact({ url: URL.createObjectURL(blob), blob }); return }
+        } catch { /* fall back to the in-browser converter */ } finally { setProgress('') }
+      }
       const { renderAsync } = await import('docx-preview')
       if (host.current) host.current.innerHTML = ''
       await renderAsync(buf.current, host.current!, host.current!, OPTS)
@@ -78,22 +95,30 @@ export function DocxToPdfTool() {
   }
 
   return (
-    <ToolShell current="docx-to-pdf">
+    <ToolShell current="docx-to-pdf" note={CONVERT ? tx('Converted on our server, deleted right after. Falls back to your browser if offline.', 'Dikonversi di server kami, langsung dihapus. Beralih ke browser jika server tidak tersedia.') : undefined}>
       <DropZone accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onFiles={open}
         title={file ? file.name : tx('Drop a .docx file here or click to choose', 'Tarik file .docx ke sini atau klik untuk memilih')}
         hint={file ? `${fmtBytes(file.size)}${pages ? ` · ${pages} ${tx('page(s)', 'halaman')}` : ''}` : tx('Word documents only (.docx).', 'Hanya dokumen Word (.docx).')}>
         <FileText size={28} strokeWidth={1.4} />
       </DropZone>
-      {busy === 'open' && <p className="t-eyebrow mt-4" role="status">{tx('Reading document…', 'Membaca dokumen…')}</p>}
+      {busy === 'open' && <p className="t-eyebrow mt-4" role="status">{progress || tx('Reading document…', 'Membaca dokumen…')}</p>}
       {err && <p role="alert" className="mt-4 text-sm">↳ {err}</p>}
 
-      <div className="mt-5 flex flex-wrap items-center gap-3" style={{ display: pages ? undefined : 'none' }}>
+      {exact && file && (
+        <div className="mt-5">
+          <button type="button" className="btn btn-solid" onClick={() => download(exact.blob, `${baseName(file.name)}.pdf`)}><Download size={15} /> {tx('Download PDF', 'Unduh PDF')} · {fmtBytes(exact.blob.size)}</button>
+          <p className="mt-3 max-w-3xl text-sm" style={{ color: 'var(--faint)' }}>{tx('Converted with the Word page layout, with selectable, searchable text. The file is deleted from the server right after conversion.', 'Dikonversi dengan tata letak halaman Word, dengan teks yang bisa dipilih dan dicari. File dihapus dari server segera setelah konversi.')}</p>
+          <iframe title={tx('PDF preview', 'Pratinjau PDF')} src={exact.url} className="mt-5 w-full rounded-2xl border" style={{ borderColor: 'var(--line)', height: '80vh', background: '#e5e7eb' }} />
+        </div>
+      )}
+
+      <div className="mt-5 flex flex-wrap items-center gap-3" style={{ display: pages && !exact ? undefined : 'none' }}>
         <button type="button" className="btn btn-solid" onClick={makePdf} disabled={busy !== ''}><Download size={15} /> {busy === 'pdf' ? `${tx('Building', 'Membuat')} ${progress}…` : tx('Download PDF', 'Unduh PDF')}</button>
         <button type="button" className="btn" onClick={print} disabled={busy !== ''}><Printer size={15} /> {tx('Print / Save as PDF (selectable text)', 'Cetak / Simpan sebagai PDF (teks bisa dipilih)')}</button>
       </div>
-      {pages > 0 && <p className="mt-3 max-w-3xl text-sm" style={{ color: 'var(--faint)' }}>{tx('“Download PDF” keeps the exact look of each page but the text becomes part of the picture. For a PDF with selectable, searchable text, use the print option and choose “Save as PDF” as the printer. Fonts you do not have installed are replaced, so check the preview.', '“Unduh PDF” menjaga tampilan persis tiap halaman, tetapi teks menjadi bagian dari gambar. Untuk PDF dengan teks yang bisa dipilih dan dicari, gunakan opsi cetak lalu pilih “Simpan sebagai PDF”. Font yang tidak terpasang akan diganti, jadi periksa pratinjau.')}</p>}
+      {pages > 0 && !exact && <p className="mt-3 max-w-3xl text-sm" style={{ color: 'var(--faint)' }}>{tx('“Download PDF” keeps the exact look of each page but the text becomes part of the picture. For a PDF with selectable, searchable text, use the print option and choose “Save as PDF” as the printer. Fonts you do not have installed are replaced, so check the preview.', '“Unduh PDF” menjaga tampilan persis tiap halaman, tetapi teks menjadi bagian dari gambar. Untuk PDF dengan teks yang bisa dipilih dan dicari, gunakan opsi cetak lalu pilih “Simpan sebagai PDF”. Font yang tidak terpasang akan diganti, jadi periksa pratinjau.')}</p>}
 
-      <div className="docx-host mt-6 overflow-auto rounded-2xl border" style={{ borderColor: 'var(--line)', background: '#e5e7eb', maxHeight: '80vh', display: pages ? undefined : 'none' }}>
+      <div className="docx-host mt-6 overflow-auto rounded-2xl border" style={{ borderColor: 'var(--line)', background: '#e5e7eb', maxHeight: '80vh', display: pages && !exact ? undefined : 'none' }}>
         <div ref={host} />
       </div>
     </ToolShell>

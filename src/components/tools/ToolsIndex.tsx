@@ -14,7 +14,7 @@ import { useLanguage } from '@/lib/i18n/LanguageContext'
 const TAG: Record<ToolSlug, { en: string; id: string }> = {
   hash: { en: 'Security', id: 'Keamanan' }, qr: { en: 'Create', id: 'Buat' }, subnet: { en: 'Network', id: 'Jaringan' },
   favicon: { en: 'Design', id: 'Desain' }, 'docx-to-pdf': { en: 'Documents', id: 'Dokumen' }, 'pdf-to-word': { en: 'Documents', id: 'Dokumen' },
-  'image-converter': { en: 'Images', id: 'Gambar' }, watermark: { en: 'Documents', id: 'Dokumen' }, dice: { en: 'Random', id: 'Acak' },
+  'image-converter': { en: 'Images', id: 'Gambar' }, watermark: { en: 'Documents', id: 'Dokumen' }, 'compress-pdf': { en: 'Documents', id: 'Dokumen' }, dice: { en: 'Random', id: 'Acak' },
 }
 
 export function ToolsIndex() {

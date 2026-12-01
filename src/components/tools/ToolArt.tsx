@@ -287,9 +287,24 @@ function WatermarkArt() {
   )
 }
 
+/* ───────────── compress pdf: a page is squeezed smaller ───────────── */
+function CompressPdfArt() {
+  return (
+    <svg viewBox={V} aria-hidden="true">
+      <g className="ta-squeeze">
+        <rect className="ln" x="104" y="20" width="112" height="150" rx="10" strokeWidth="1.4" />
+        {[46, 62, 78, 94, 110, 126, 142].map((y, k) => <path key={y} className="ln o3" d={`M120 ${y} h${[80, 64, 80, 48, 72, 80, 40][k]}`} />)}
+      </g>
+      <path className="ln o3" d="M70 95 h22 m-6 -6 l6 6 l-6 6" />
+      <path className="ln o3" d="M250 95 h-22 m6 -6 l-6 6 l6 6" />
+      <text className="o2" x="298" y="170" textAnchor="end" fontSize="8" letterSpacing="2">-70%</text>
+    </svg>
+  )
+}
+
 const ART: Record<ToolSlug, () => React.JSX.Element> = {
   hash: HashArt, qr: QrArt, subnet: SubnetArt, favicon: FaviconArt, dice: DiceArt,
-  'docx-to-pdf': DocxToPdfArt, 'pdf-to-word': PdfToWordArt, 'image-converter': ImageArt, watermark: WatermarkArt,
+  'docx-to-pdf': DocxToPdfArt, 'pdf-to-word': PdfToWordArt, 'image-converter': ImageArt, watermark: WatermarkArt, 'compress-pdf': CompressPdfArt,
 }
 
 export function ToolArt({ slug }: { slug: ToolSlug }) {

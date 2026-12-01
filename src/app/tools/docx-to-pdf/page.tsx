@@ -3,7 +3,7 @@ import { pageMeta } from '@/lib/seo'
 
 export const metadata = pageMeta({
   title: 'Free DOCX to PDF Converter | Word to PDF Online',
-  description: 'Convert a Word document (.docx) to PDF in your browser. Free, no sign-up, and your file is never uploaded.',
+  description: 'Convert a Word document (.docx) to PDF with the original page layout and selectable text. Free, no sign-up.',
   path: '/tools/docx-to-pdf/',
 })
 
