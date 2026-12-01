@@ -6,101 +6,141 @@
   "slug": "kilms",
   "year": "2026",
   "category": "web",
-  "client": "KILMS",
+  "client": "KILMS (formerly Killing Me Inside)",
   "url": "https://kilms.my.id",
   "cover": "cover",
   "screenshots": [
     {
       "file": "shot-1",
-      "en": "Home / hero",
-      "id": "Beranda / hero"
+      "en": "Home: hero",
+      "id": "Beranda: hero"
     },
     {
       "file": "shot-2",
-      "en": "Music",
-      "id": "Musik"
+      "en": "Home: two decades of fire",
+      "id": "Beranda: dua dekade api"
     },
     {
       "file": "shot-3",
-      "en": "Band story",
-      "id": "Kisah band"
+      "en": "Band: current members",
+      "id": "Band: anggota saat ini"
     },
     {
       "file": "shot-4",
-      "en": "Newsletter",
-      "id": "Newsletter"
+      "en": "Band: history timeline, 2005 to 2025",
+      "id": "Band: lini masa sejarah, 2005 sampai 2025"
+    },
+    {
+      "file": "shot-5",
+      "en": "Discography: albums, EPs and singles",
+      "id": "Diskografi: album, EP, dan single"
+    },
+    {
+      "file": "shot-6",
+      "en": "Mobile view",
+      "id": "Tampilan seluler"
+    },
+    {
+      "file": "shot-7",
+      "en": "Newsletter: join the chaos",
+      "id": "Newsletter: join the chaos"
+    },
+    {
+      "file": "shot-8",
+      "en": "Contact: bookings and direct channels",
+      "id": "Kontak: booking dan kanal langsung"
     }
   ],
   "stack": [
-    "Next.js",
-    "Spotify",
-    "Apple Music",
-    "YouTube",
-    "Newsletter"
+    "Next.js 14",
+    "TypeScript",
+    "Tailwind CSS",
+    "Prisma",
+    "PostgreSQL",
+    "Stripe",
+    "NextAuth",
+    "Framer Motion",
+    "PWA"
   ],
   "en": {
-    "title": "KILMS Official Website",
-    "tagline": "A dark, high-energy home for a post-hardcore band: music, story, tickets and newsletter in one place.",
-    "summary": "A dark, high-energy home for a post-hardcore band: music, story, tickets and newsletter in one place.",
+    "title": "KILMS | formerly Killing Me Inside",
+    "tagline": "The official site of a Jakarta post-hardcore band: music, band history, ticketing, merch and a full admin, in a dark red and black identity.",
+    "summary": "Official KILMS website: band story, discography, contact, plus a Stripe ticket and merch shop with an admin dashboard. Built with Next.js, Prisma and PostgreSQL.",
     "industry": "Music & entertainment",
     "role": "Design, development",
     "duration": "",
     "overview": [
-      "Official website of KILMS (formerly Killing Me Inside), a post-hardcore and emo rock band from South Jakarta, active since 2005.",
-      "The site promotes the latest single, presents the discography and band story, and drives listens, ticket enquiries and newsletter sign-ups."
+      "KILMS (formerly Killing Me Inside) is a post-hardcore and emo rock band from South Jakarta, formed in 2005, with Josaphat Klemens, Melody Alcassia and Chandra Erin in the current line-up.",
+      "We built a full-stack official site around their identity: a hand-drawn logo hero, the latest single, a band timeline from 2005 to 2025, a filterable discography and a contact page for bookings and press. Under the surface it also includes ticketing, a merch shop and an admin area, so the band can run shows and sales themselves."
     ],
     "challenge": "",
     "solution": "",
     "features": [
-      {
-        "title": "Featured release",
-        "text": "Latest single with an embedded video and Spotify / Apple Music links."
-      },
-      {
-        "title": "Discography and story",
-        "text": "Music and band sections with member profiles."
-      },
-      {
-        "title": "Fan growth",
-        "text": "Newsletter sign-up and ticket / contact call-to-action."
-      },
-      {
-        "title": "Social links",
-        "text": "Instagram, YouTube, Spotify and Apple Music in one place."
-      }
+      [
+        "Band story and timeline",
+        "Member profiles and a year-by-year history from the 2005 formation to the 2025 single."
+      ],
+      [
+        "Discography",
+        "Albums, EPs and singles with an All / Albums / EP / Singles filter and streaming links."
+      ],
+      [
+        "Tickets and merch",
+        "Stripe checkout for show tickets and merchandise, with webhook order handling."
+      ],
+      [
+        "Admin dashboard",
+        "Protected area to manage events, products and orders, with an overview of sales and subscribers."
+      ],
+      [
+        "Newsletter and contact",
+        "Fan sign-up (\"Join the chaos\") and a booking / press form with direct channels."
+      ],
+      [
+        "SEO and PWA",
+        "Structured data, dynamic Open Graph images, sitemap, and an installable mobile app experience."
+      ]
     ],
     "results": []
   },
   "id": {
-    "title": "Website Resmi KILMS",
-    "tagline": "Rumah digital yang gelap dan bertenaga untuk band post-hardcore: musik, cerita, tiket, dan newsletter di satu tempat.",
-    "summary": "Rumah digital yang gelap dan bertenaga untuk band post-hardcore: musik, cerita, tiket, dan newsletter di satu tempat.",
+    "title": "KILMS | formerly Killing Me Inside",
+    "tagline": "Website resmi band post-hardcore Jakarta: musik, sejarah band, tiket, merchandise, dan admin lengkap, dalam identitas merah dan hitam.",
+    "summary": "Website resmi KILMS: kisah band, diskografi, kontak, plus toko tiket dan merchandise Stripe dengan dashboard admin. Dibangun dengan Next.js, Prisma, dan PostgreSQL.",
     "industry": "Musik & hiburan",
     "role": "Desain, pengembangan",
     "duration": "",
     "overview": [
-      "Website resmi KILMS (dahulu Killing Me Inside), band post-hardcore dan emo rock dari Jakarta Selatan yang aktif sejak 2005.",
-      "Situs ini mempromosikan single terbaru, menampilkan diskografi dan kisah band, serta mendorong pendengar, pertanyaan tiket, dan pendaftaran newsletter."
+      "KILMS (dahulu Killing Me Inside) adalah band post-hardcore dan emo rock dari Jakarta Selatan, terbentuk tahun 2005, dengan Josaphat Klemens, Melody Alcassia, dan Chandra Erin dalam formasi saat ini.",
+      "Kami membangun situs resmi full-stack di sekitar identitas mereka: hero logo goresan tangan, single terbaru, lini masa band dari 2005 sampai 2025, diskografi yang bisa difilter, dan halaman kontak untuk booking dan pers. Di baliknya ada juga tiket, toko merchandise, dan area admin, sehingga band bisa mengelola pertunjukan dan penjualan sendiri."
     ],
     "challenge": "",
     "solution": "",
     "features": [
-      {
-        "title": "Rilisan unggulan",
-        "text": "Single terbaru dengan video tersemat serta tautan Spotify / Apple Music."
-      },
-      {
-        "title": "Diskografi dan kisah",
-        "text": "Bagian musik dan band dengan profil anggota."
-      },
-      {
-        "title": "Pertumbuhan penggemar",
-        "text": "Pendaftaran newsletter dan ajakan tiket / kontak."
-      },
-      {
-        "title": "Tautan sosial",
-        "text": "Instagram, YouTube, Spotify, dan Apple Music di satu tempat."
-      }
+      [
+        "Kisah dan lini masa band",
+        "Profil anggota dan sejarah per tahun sejak pembentukan 2005 hingga single 2025."
+      ],
+      [
+        "Diskografi",
+        "Album, EP, dan single dengan filter Semua / Album / EP / Single serta tautan streaming."
+      ],
+      [
+        "Tiket dan merchandise",
+        "Checkout Stripe untuk tiket konser dan merchandise, dengan penanganan pesanan lewat webhook."
+      ],
+      [
+        "Dashboard admin",
+        "Area terproteksi untuk mengelola acara, produk, dan pesanan, dengan ringkasan penjualan dan pelanggan."
+      ],
+      [
+        "Newsletter dan kontak",
+        "Pendaftaran penggemar (\"Join the chaos\") dan formulir booking / pers dengan kanal langsung."
+      ],
+      [
+        "SEO dan PWA",
+        "Data terstruktur, gambar Open Graph dinamis, sitemap, dan pengalaman aplikasi seluler yang bisa dipasang."
+      ]
     ],
     "results": []
   }
