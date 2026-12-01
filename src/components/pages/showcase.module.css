@@ -127,3 +127,17 @@
 .t_solahart { --mw: 36%; --stage: #05070c; }
 .t_solahart .art { border-bottom-color: rgba(47,140,255,.4); }
 .t_solahart .cname span { background: linear-gradient(90deg, #2f8cff, #4fd2ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ---- top-right notch card: card + website button as one shape with an empty gap (flat, no glass) ---- */
+.twrap { position: relative; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+.twrap:hover { transform: translateY(-4px); }
+.twrap > .tclip { border: 0; border-radius: 0; transform: none; height: 100%; }
+.twrap > .tclip:hover { transform: none; }
+.twrap > .tclip .art { box-shadow: none; }
+.tline { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.tstroke { fill: none; stroke: color-mix(in srgb, var(--ac) 38%, #2a2a2e); stroke-width: 1; transition: stroke .3s ease; }
+.twrap:hover .tstroke { stroke: var(--ac); }
+.tbtn { position: absolute; text-decoration: none; top: 0; right: 0; z-index: 3; display: inline-flex; align-items: center; gap: .5rem; height: 42px; padding: 0 1rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--ac) 55%, #2a2a2e); background: #09090b; color: var(--ac); font-family: var(--font-mono); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; transition: background .25s ease, color .25s ease, border-color .25s ease; }
+.tbtn span { text-decoration: none; }
+.tbtn:hover, .tbtn:focus-visible { text-decoration: none; background: var(--ac); border-color: var(--ac); color: #09090b; }
+@media (max-width: 640px) { .tbtn { height: 38px; padding: 0 .8rem; font-size: .6rem; } }

@@ -90,7 +90,11 @@
         ]
       },
       "theme": "bsr",
-      "cardLogo": "/clients/card-bsr.png"
+      "cardLogo": "/clients/card-bsr.png",
+      "web": {
+        "url": "https://firmahukumbsr.com",
+        "domain": "firmahukumbsr.com"
+      }
     },
     {
       "slug": "potupartners",
@@ -112,7 +116,11 @@
         ]
       },
       "theme": "potu",
-      "cardLogo": "/clients/card-potupartners.png"
+      "cardLogo": "/clients/card-potupartners.png",
+      "web": {
+        "url": "https://potupartners.site",
+        "domain": "potupartners.site"
+      }
     },
     {
       "slug": "laporan-umkm",
@@ -134,7 +142,11 @@
         ]
       },
       "theme": "umkm",
-      "cardLogo": "/clients/card-laporan-umkm.png"
+      "cardLogo": "/clients/card-laporan-umkm.png",
+      "web": {
+        "url": "https://laporanumkm.com",
+        "domain": "laporanumkm.com"
+      }
     },
     {
       "slug": "solahart",
@@ -156,7 +168,11 @@
         ]
       },
       "theme": "solahart",
-      "cardLogo": "/clients/card-solahart.png"
+      "cardLogo": "/clients/card-solahart.png",
+      "web": {
+        "url": "https://servicecenterrsolahart.com",
+        "domain": "servicecenterrsolahart.com"
+      }
     }
   ]
 }

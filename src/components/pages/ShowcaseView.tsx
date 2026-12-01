@@ -9,7 +9,7 @@ import s from './showcase.module.css'
 
 type Loc = { name: string; aka: string; sectorLabel: string; line: string; concept: string; tags: string[] }
 type Links = { instagram: string; site: string; handle: string; domain: string }
-type Client = { links?: Links; slug: string; motif: string; accent: string; photo?: string; logo: string; cardLogo?: string; theme?: string; sector: string; style?: 'glass' | 'brutal'; en: Loc }
+type Client = { links?: Links; slug: string; motif: string; accent: string; photo?: string; logo: string; cardLogo?: string; theme?: string; web?: { url: string; domain: string }; sector: string; style?: 'glass' | 'brutal'; en: Loc }
 const CLIENTS = data.clients as Client[]
 const SECTORS: Record<string, string> = { entertainment: 'Entertainment', legal: 'Legal', finance: 'Finance', home: 'Home services' }
 
@@ -102,6 +102,37 @@ function NotchCard({ links, brutal, children }: { links?: Links; brutal: boolean
   )
 }
 
+
+/** Regular card with a notch cut from its top-right corner; the website button sits in the notch as its own solid pill, separated from the
+ *  card by an empty gap (same construction as the KILMS card, mirrored to the top, flat colours - no glass). Card edge = clip-path + SVG outline. */
+function topNotchPath(w: number, h: number, nw: number, nh: number, R: number, r: number, rc: number) {
+  return `M${R} 0H${w - nw - r}A${r} ${r} 0 0 1 ${w - nw} ${r}V${nh - rc}A${rc} ${rc} 0 0 0 ${w - nw + rc} ${nh}H${w - r}A${r} ${r} 0 0 1 ${w} ${nh + r}V${h - R}A${R} ${R} 0 0 1 ${w - R} ${h}H${R}A${R} ${R} 0 0 1 0 ${h - R}V${R}A${R} ${R} 0 0 1 ${R} 0Z`
+}
+function TopNotchCard({ web, className, style, children }: { web: { url: string; domain: string }; className: string; style: React.CSSProperties; children: React.ReactNode }) {
+  const box = useRef<HTMLElement>(null), btn = useRef<HTMLAnchorElement>(null)
+  const [d, setD] = useState<Dim | null>(null)
+  useLayoutEffect(() => {
+    const b = box.current, k = btn.current
+    const measure = () => { if (b && k) setD({ w: b.offsetWidth, h: b.offsetHeight, bw: k.offsetWidth, bh: k.offsetHeight }) }
+    measure()
+    const ro = new ResizeObserver(measure); if (b) ro.observe(b); if (k) ro.observe(k)
+    return () => ro.disconnect()
+  }, [])
+  const R = 18
+  let path = ''
+  if (d) {
+    const nw = d.bw + GAP, nh = d.bh + GAP, rc = d.bh / 2 + GAP
+    path = topNotchPath(d.w, d.h, nw, nh, R, Math.max(4, Math.min(R, nh - rc)), rc)
+  }
+  return (
+    <div className={s.twrap} style={style}>
+      <article ref={box} className={`${className} ${s.tclip}`} style={path ? { clipPath: `path('${path}')` } : undefined}>{children}</article>
+      {d && <svg className={s.tline} width={d.w} height={d.h} viewBox={`0 0 ${d.w} ${d.h}`} aria-hidden="true"><path d={path} className={s.tstroke} /></svg>}
+      <a ref={btn} className={s.tbtn} href={web.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${web.domain}`}><Globe size={15} /> <span>{web.domain}</span><ArrowUpRight size={13} /></a>
+    </div>
+  )
+}
+
 export function ShowcaseView() {
   const p = data.page.en
   const [cat, setCat] = useState('all')
@@ -140,8 +171,8 @@ export function ShowcaseView() {
         </article>) })}
 
       <div className={s.grid}>
-        {rest.map(c => { const t = c.en; return (
-          <article key={c.slug} className={`${s.card} ${c.theme ? s[`t_${c.theme}`] : ''}`} style={css(c)}>
+        {rest.map(c => { const t = c.en
+          const body = (<>
             <div className={`${s.art} ${c.cardLogo ? s.artLogo : ''}`}>
               <span className={s.tag}>{p.concept}</span>
               {c.cardLogo
@@ -156,7 +187,12 @@ export function ShowcaseView() {
               <p className={s.ccon}>{t.concept}</p>
               <div className={s.built}><p className="t-eyebrow mb-2">{p.built}</p><div className="flex flex-wrap gap-2">{t.tags.map(x => <span key={x} className="chip">{x}</span>)}</div></div>
             </div>
-          </article>) })}
+          </>)
+          const cls = `${s.card} ${c.theme ? s[`t_${c.theme}`] : ''}`
+          return c.web
+            ? <TopNotchCard key={c.slug} web={c.web} className={cls} style={css(c)}>{body}</TopNotchCard>
+            : <article key={c.slug} className={cls} style={css(c)}>{body}</article>
+        })}
         {cat === 'all' && (
           <aside className={s.cta}>
             <h2 className="text-[clamp(1.4rem,2.6vw,1.9rem)] font-light tracking-tight">{p.cta}</h2>
