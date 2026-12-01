@@ -142,7 +142,6 @@
 .tbtn:hover, .tbtn:focus-visible { text-decoration: none; background: var(--ac); border-color: var(--ac); color: #09090b; }
 @media (max-width: 640px) { .tbtn { height: 38px; padding: 0 .8rem; font-size: .6rem; } }
 
-/* Global Cargo: black + sky blue; the navy logo sits on a soft light plate so it stays readable */
-.t_cargo { --mw: 70%; --stage: #05070c; }
+/* Global Cargo: black + sky blue; the logo is backgroundless with a soft white outline baked into the PNG */
+.t_cargo { --mw: 66%; --stage: #05070c; }
 .t_cargo .art { border-bottom-color: rgba(56,168,255,.4); }
-.t_cargo .mark { background: #f3f7fd; padding: 1rem 1.3rem; border-radius: 16px; box-sizing: border-box; max-height: 62%; }
