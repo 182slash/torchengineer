@@ -1,15 +1,16 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
-import { ArrowUpRight, Pin } from 'lucide-react'
+import { ArrowUpRight, Globe, Instagram, Pin } from 'lucide-react'
 import { PageShell } from '@/components/ui/PageShell'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import data from '@/content/showcase.json'
 import s from './showcase.module.css'
 
 type Loc = { name: string; aka: string; sectorLabel: string; line: string; concept: string; tags: string[] }
-type Client = { slug: string; motif: string; accent: string; photo?: string; logo: string; sector: string; en: Loc; id: Loc }
+type Links = { instagram: string; site: string; handle: string; domain: string }
+type Client = { links?: Links; slug: string; motif: string; accent: string; photo?: string; logo: string; sector: string; en: Loc; id: Loc }
 const CLIENTS = data.clients as Client[]
 const SECTORS: Record<string, { en: string; id: string }> = {
   entertainment: { en: 'Entertainment', id: 'Hiburan' }, legal: { en: 'Legal', id: 'Hukum' }, finance: { en: 'Finance', id: 'Keuangan' }, home: { en: 'Home services', id: 'Jasa rumah' },
@@ -55,6 +56,38 @@ function Motif({ kind }: { kind: string }) {
   }
 }
 
+/** Frosted-glass card whose bottom-right corner is cut away (a notch). The link buttons sit in the notch as their own glass pills,
+ *  separated from the card by an empty gap. The outline is an SVG path rebuilt from the measured size, so it stays exact at any width. */
+const R = 26, r = 16, rc = 16, GAP = 14
+function notchPath(w: number, h: number, nw: number, nh: number) {
+  return `M${R} 0H${w - R}A${R} ${R} 0 0 1 ${w} ${R}V${h - nh - r}A${r} ${r} 0 0 1 ${w - r} ${h - nh}H${w - nw + rc}A${rc} ${rc} 0 0 0 ${w - nw} ${h - nh + rc}V${h - r}A${r} ${r} 0 0 1 ${w - nw - r} ${h}H${R}A${R} ${R} 0 0 1 0 ${h - R}V${R}A${R} ${R} 0 0 1 ${R} 0Z`
+}
+function GlassCard({ links, id, children }: { links?: Links; id: boolean; children: React.ReactNode }) {
+  const box = useRef<HTMLDivElement>(null), btns = useRef<HTMLDivElement>(null)
+  const [d, setD] = useState<{ w: number; h: number; nw: number; nh: number } | null>(null)
+  useLayoutEffect(() => {
+    const b = box.current, k = btns.current
+    const measure = () => { if (b) setD({ w: b.offsetWidth, h: b.offsetHeight, nw: k ? k.offsetWidth + GAP : 0, nh: k ? k.offsetHeight + GAP : 0 }) }
+    measure()
+    const ro = new ResizeObserver(measure); if (b) ro.observe(b); if (k) ro.observe(k)
+    return () => ro.disconnect()
+  }, [])
+  const path = d ? (d.nw ? notchPath(d.w, d.h, d.nw, d.nh) : notchPath(d.w, d.h, 0.001, 0.001)) : ''
+  return (
+    <div ref={box} className={s.gcard} style={{ ['--nw' as string]: `${d?.nw ?? 0}px`, ['--nh' as string]: `${d?.nh ?? 0}px` } as React.CSSProperties}>
+      <div className={s.gglass} style={{ clipPath: path ? `path('${path}')` : undefined, opacity: d ? 1 : 0 }} />
+      {d && <svg className={s.gline} width={d.w} height={d.h} viewBox={`0 0 ${d.w} ${d.h}`} aria-hidden="true"><path d={path} fill="none" /></svg>}
+      <div className={s.gbody}>{children}</div>
+      {links && (
+        <div ref={btns} className={s.gbtns}>
+          <a className={s.gpill} href={links.instagram} target="_blank" rel="noopener noreferrer" aria-label={`Instagram ${links.handle}`}><Instagram size={15} /> <span>Instagram</span><ArrowUpRight size={13} /></a>
+          <a className={s.gpill} href={links.site} target="_blank" rel="noopener noreferrer" aria-label={id ? `Kunjungi ${links.domain}` : `Visit ${links.domain}`}><Globe size={15} /> <span>{links.domain}</span><ArrowUpRight size={13} /></a>
+        </div>
+      )}
+    </div>
+  )
+}
+
 export function ShowcaseView() {
   const { locale } = useLanguage()
   const id = locale === 'id'
@@ -84,11 +117,13 @@ export function ShowcaseView() {
           <img className={s.photo} src={lead.photo} alt={`${t.name} ${t.aka}`} />
           <span className={`${s.tag} ${s.pinBadge}`}><Pin size={10} className="mr-1 inline" /> {id ? 'Unggulan' : 'Featured'}</span>
           <div className={s.fbody}>
-            <span className={s.aka}>{t.sectorLabel}</span>
-            <h2 className={s.big}>{t.name}{t.aka && <span className="block text-[.32em] font-light tracking-[.04em]" style={{ color: 'var(--ac)' }}>{t.aka}</span>}</h2>
-            <p className={s.line}>{t.line}</p>
-            <p className={s.fcon}>{t.concept}</p>
-            <div className="flex flex-wrap gap-2">{t.tags.map(x => <span key={x} className="chip" style={{ color: '#fff', borderColor: 'rgba(255,255,255,.35)', background: 'rgba(0,0,0,.35)' }}>{x}</span>)}</div>
+            <GlassCard links={lead.links} id={id}>
+              <span className={s.aka}>{t.sectorLabel}</span>
+              <h2 className={s.big}>{t.name}{t.aka && <span className="block text-[.32em] font-light tracking-[.04em]" style={{ color: 'var(--ac)' }}>{t.aka}</span>}</h2>
+              <p className={s.line}>{t.line}</p>
+              <p className={s.fcon}>{t.concept}</p>
+              <div className={`flex flex-wrap gap-2 ${s.gtags}`}>{t.tags.map(x => <span key={x} className="chip" style={{ color: '#fff', borderColor: 'rgba(255,255,255,.35)', background: 'rgba(0,0,0,.3)' }}>{x}</span>)}</div>
+            </GlassCard>
           </div>
         </article>) })}
 

@@ -57,6 +57,12 @@
           "Perjalanan penggemar",
           "Tiket dan merchandise"
         ]
+      },
+      "links": {
+        "instagram": "https://www.instagram.com/kilms.official/?hl=en",
+        "site": "https://kilms.my.id",
+        "handle": "@kilms.official",
+        "domain": "kilms.my.id"
       }
     },
     {
@@ -90,7 +96,13 @@
           "Jalur booking"
         ]
       },
-      "photo": "/showcase/ntrl.jpg"
+      "photo": "/showcase/ntrl.jpg",
+      "links": {
+        "instagram": "https://www.instagram.com/ntrl.official/?hl=en",
+        "site": "https://ntrl.my.id",
+        "handle": "@ntrl.official",
+        "domain": "ntrl.my.id"
+      }
     },
     {
       "slug": "bsr",

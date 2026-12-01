@@ -1,17 +1,17 @@
 /* Showcase (hidden client concepts). Theme colours come from the site's CSS variables; each card sets --ac (its accent). */
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2.2rem; }
 .note { margin-top: 1.4rem; font-family: var(--font-mono); font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
-.feature { position: relative; display: block; margin-top: 1.6rem; border: 1px solid color-mix(in srgb, var(--ac) 55%, transparent); border-radius: 22px; overflow: hidden; isolation: isolate; min-height: clamp(430px, 40vw, 580px); background: #0a0506; color: #fff; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ac) 18%, transparent), 0 24px 80px -30px color-mix(in srgb, var(--ac) 65%, transparent); transition: box-shadow .5s ease, border-color .5s ease; }
+.feature { position: relative; display: block; margin-top: 1.6rem; border: 1px solid color-mix(in srgb, var(--ac) 55%, transparent); border-radius: 22px; overflow: hidden; isolation: isolate; min-height: clamp(560px, 47vw, 690px); background: #0a0506; color: #fff; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ac) 18%, transparent), 0 24px 80px -30px color-mix(in srgb, var(--ac) 65%, transparent); transition: box-shadow .5s ease, border-color .5s ease; }
 .feature:first-of-type { margin-top: 2.4rem; }
 .feature:hover { border-color: var(--ac); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ac) 40%, transparent), 0 30px 100px -26px color-mix(in srgb, var(--ac) 85%, transparent); }
-.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; z-index: -2; transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
+.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; z-index: -2; transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
 .feature:hover .photo { transform: scale(1.035); }
 /* readability: a dark floor under the text (tinted with the accent) fading up into the photo, plus a soft left shade */
 .feature::before { content: ''; position: absolute; inset: 0; z-index: -1; background:
   linear-gradient(0deg, rgba(6,3,4,.97) 0%, rgba(6,3,4,.9) 26%, color-mix(in srgb, #060304 70%, transparent) 46%, transparent 72%),
   linear-gradient(90deg, rgba(6,3,4,.72) 0%, rgba(6,3,4,.3) 38%, transparent 62%),
   linear-gradient(0deg, color-mix(in srgb, var(--ac) 22%, transparent), transparent 40%); }
-.fbody { display: flex; flex-direction: column; justify-content: flex-end; gap: .85rem; height: 100%; min-height: inherit; padding: clamp(1.4rem, 3.2vw, 2.8rem); max-width: 720px; text-shadow: 0 2px 18px rgba(0,0,0,.65); }
+.fbody { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; height: 100%; min-height: inherit; padding: clamp(1rem, 2.6vw, 2rem); }
 .fcon { max-width: 38rem; font-size: .92rem; line-height: 1.75; color: #e6dcdd; }
 .pinBadge { left: auto; right: 1rem; top: 1rem; width: max-content; }
 .big { font-size: clamp(2.4rem, 6.5vw, 4.6rem); font-weight: 300; letter-spacing: -.03em; line-height: 1; }
@@ -49,3 +49,31 @@
 @keyframes rise { from { transform: scaleY(.8); } to { transform: scaleY(1.06); } }
 @keyframes pulse { from { transform: scale(.94); opacity: .75; } to { transform: scale(1.06); opacity: 1; } }
 @keyframes slide { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
+
+/* glass card with a notch for the link pills */
+.gcard { position: relative; width: 100%; text-shadow: 0 1px 14px rgba(0,0,0,.55); }
+.gglass { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.04) 45%, color-mix(in srgb, var(--ac) 14%, rgba(8,4,5,.55))); backdrop-filter: blur(18px) saturate(1.25); -webkit-backdrop-filter: blur(18px) saturate(1.25); transition: opacity .3s ease; }
+.gline { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.gline path { stroke: rgba(255,255,255,.34); stroke-width: 1; }
+.gbody { position: relative; display: flex; flex-direction: column; gap: .8rem; padding: clamp(1.2rem, 2.6vw, 2rem) clamp(1.2rem, 2.6vw, 2.2rem) clamp(1.2rem, 2.4vw, 1.8rem); }
+.gtags { padding-right: var(--nw); }
+.gbtns { position: absolute; right: 0; bottom: 0; display: flex; gap: .5rem; text-shadow: none; }
+.gpill { display: inline-flex; align-items: center; gap: .5rem; height: 42px; padding: 0 1rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.34); background: linear-gradient(135deg, rgba(255,255,255,.2), rgba(255,255,255,.05)); backdrop-filter: blur(16px) saturate(1.25); -webkit-backdrop-filter: blur(16px) saturate(1.25); color: #fff; font-family: var(--font-mono); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; transition: background .25s ease, color .25s ease, border-color .25s ease, transform .3s ease; }
+.gpill:hover, .gpill:focus-visible { background: var(--ac); border-color: var(--ac); color: #0a0506; transform: translateY(-2px); }
+@media (max-width: 640px) { .gtags { padding-right: 0; } .gbody { padding-bottom: calc(var(--nh) + .9rem); } .gpill { height: 38px; padding: 0 .8rem; font-size: .6rem; } }
+
+/* wide, short glass bar: title on the left, story on the right, so the faces in the photo stay clear above it */
+@media (min-width: 900px) {
+  .gbody { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); column-gap: 3rem; align-items: end; }
+  .gbody > .aka { grid-column: 1; grid-row: 1; align-self: start; }
+  .gbody > .big { grid-column: 1; grid-row: 2 / span 3; align-self: end; }
+  .gbody > .line, .gbody > .fcon, .gbody > .gtags { grid-column: 2; }
+  .gbody > .line { grid-row: 1; } .gbody > .fcon { grid-row: 2; } .gbody > .gtags { grid-row: 3; }
+}
+/* phones: the photo sits on top, the glass card below it */
+@media (max-width: 640px) {
+  .feature { min-height: 0; }
+  .photo { inset: 0 0 auto 0; height: 66vw; object-position: center 10%; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+  .feature::before { background: linear-gradient(180deg, transparent 0, transparent 38vw, rgba(6,3,4,.9) 66vw, #060304 100%); }
+  .fbody { justify-content: flex-start; padding-top: 44vw; }
+}
