@@ -2270,51 +2270,39 @@ html .wt-page.wt-dash.ps-pinned .ps-scroll > div { padding-top: .8rem; padding-b
 .wd-tools a { position: relative; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px 0 4px; overflow: hidden; border: 1px solid var(--wd-ln); background: rgba(var(--ink), .03); color: var(--fg); text-decoration: none; transition: background-color .2s, border-color .2s, color .2s; }
 .wd-ti { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--wd-ln); background: rgba(var(--ink), .06); color: var(--wd-cy); transition: background-color .2s, color .2s, border-color .2s; }
 .wd-tn { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; }
-.wd-ta { flex: none; opacity: .4; font-family: var(--font-mono); font-size: 11px; transition: opacity .2s; }
+.wd-ta { flex: none; opacity: .4; transition: opacity .2s; }
 .wd-tools a:hover, .wd-tools a:focus-visible { background: var(--fg); color: var(--bg); border-color: var(--fg); outline: none; }   /* hover = plain colour invert, nothing moves */
 .wd-tools a:hover .wd-ti, .wd-tools a:focus-visible .wd-ti { background: var(--bg); color: var(--fg); border-color: var(--bg); }
 .wd-tools a:hover .wd-ta, .wd-tools a:focus-visible .wd-ta { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) { .wd-tools li { animation: none; } .wd-tools a, .wd-ti, .wd-ta { transition: none; } }
 
-/* ── WatchTower dashboard, round 3: grayscale only, ASCII touches, calmer buttons ───────────────────────────────── */
+/* ── WatchTower dashboard, round 3: grayscale only, calmer buttons, more breathing space ───────────────────────────────── */
 /* title link */
 .wd-nano { color: var(--fg); text-decoration: none; text-transform: none; font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; }
 .wd-nano:hover, .wd-nano:focus-visible { background: var(--fg); color: var(--bg); outline: none; }
 
-/* ASCII: panel headers get a block marker and a run of slashes, text bars and sparklines, bracketed readouts, prompt-style table rows */
-.wd-pt-t { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-.wd-asc { font-style: normal; font-family: var(--font-mono); color: var(--fg); }
-.wd-fill-a { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; font-family: var(--font-mono); font-size: 9px; letter-spacing: .3em; color: var(--faint); opacity: .45; }
-.wd-id-big { min-width: 86px; }
-.wd-id-big pre { margin: 0; font-family: var(--font-mono); font-size: 9px; line-height: 1.05; letter-spacing: 0; color: var(--fg); }
-.wd-id-big small { margin-top: 6px; color: var(--muted); }
-.wd-th, .wd-list a { grid-template-columns: 36px minmax(0, 1fr) auto; }
-.wd-n { font-family: var(--font-mono); font-size: 10px; font-weight: 400; }
-.wd-rd { color: var(--muted); }
+/* grayscale touches that stay (no ASCII): plain readouts, dashed peak marker, ringed peak dot */
 .wd-list a:hover, .wd-list a:focus-visible { box-shadow: inset 2px 0 0 var(--fg); }
 .wd-list a.attn .wd-n { color: var(--fg); }
 .wd-list a.attn .wd-rd { padding: 1px 5px; background: var(--fg); color: var(--bg); }   /* needs attention = inverted readout */
-.wd-hb { grid-template-columns: 70px minmax(0, 1fr) 62px; }
-.wd-hb-t { height: auto; background: none; overflow: hidden; white-space: nowrap; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0; color: var(--faint); }
-.wd-hb-t b { display: inline; height: auto; background: none; font-weight: 400; color: var(--fg); transition: none; }
-.wd-hb-t b.dim { color: var(--muted); background: none; }
-.wd-hb-t b.red { color: var(--fg); background: none; }
-.wd-wave { display: block; height: auto; overflow: hidden; white-space: nowrap; font-family: var(--font-mono); font-size: 14px; line-height: 1; letter-spacing: 0; color: var(--fg); }
-.wd-wave.idle { margin: 0; border: 0; color: var(--faint); font-size: 10px; }
-.wd-tbl td:first-child::before { content: '> '; color: var(--faint); }
+.wd-rd { color: var(--muted); }
+.wd-hb-t b.red { background: var(--fg); }
+.wd-hb-t b.dim { background: rgba(var(--ink), .5); }
 .wd-peak { stroke-dasharray: 3 3; }
 .wd-peak-l { color: var(--fg); border-color: var(--fg); }
 .wd-pt.pk { background: var(--bg); box-shadow: 0 0 0 1.5px var(--fg); }
-.wd-badge { border-color: transparent; padding: 2px 4px; }
-.wd-clock { background: none; padding: 2px 4px; }
-.wd-chips span { background: none; padding: 0; }
 .wd-kk { color: var(--faint); }
+.wd-chips span { background: none; padding: 0; }
 
-/* heading: prompt before the title and an ASCII ruler instead of the plain line */
-html .wt-page.wt-dash.ps-pinned .ps-head { border-bottom: 0; padding-bottom: 0; }
-html .wt-page.wt-dash.ps-pinned .ps-title::before { content: '>_ '; color: var(--faint); }
-html .wt-page.wt-dash.ps-pinned .ps-head::after { content: '+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+'; order: 4; flex: 1 0 100%; overflow: hidden; white-space: nowrap; margin-top: .55rem; font-family: var(--font-mono); font-size: 9px; line-height: 1; letter-spacing: 0; color: var(--faint); }
+/* breathing space: the Install / Lock bar, the alerts and the free-tools bars were too tight */
+html .wt-page.wt-dash.ps-pinned .ps-head { padding-bottom: .9rem; border-bottom: 1px solid var(--wd-ln); }
+html .wt-page.wt-dash.ps-pinned .ps-bar { margin-top: 1rem; }
+html .wt-page.wt-dash.ps-pinned .ps-bar .wt-alerts { margin-top: .8rem; }
+html .wt-page.wt-dash.ps-pinned .ps-scroll > div { padding-top: 1.3rem; }
+.wd-tl .wd-pb { padding: 12px; }
+.wd-tools { gap: 8px; }
+.wd-tools a { height: 34px; gap: 10px; padding: 0 10px 0 5px; }
 
 /* alert chips: no red on this page; "bad" is the inverted chip */
 .wt-dash .wt-chip-bad { background: var(--fg); color: var(--bg); border-color: var(--fg); }

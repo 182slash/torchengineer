@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import { ArrowUpRight } from 'lucide-react'
 import { SHORTCUTS } from '@/lib/watchtower-modules'
 import { TOOLS } from '@/lib/tools'
 import { Graph } from '@/components/pages/ConnectionView'
@@ -21,7 +22,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
 function Panel({ title, right, className, children, tabs }: { title: React.ReactNode; right?: React.ReactNode; className?: string; children: React.ReactNode; tabs?: React.ReactNode }) {
   return (
     <section className={`wd-panel${className ? ` ${className}` : ''}`}>
-      <header className="wd-ph"><span className="wd-pt-t"><i className="wd-asc" aria-hidden="true">▌</i>{title}</span><span className="wd-fill-a" aria-hidden="true">{'/'.repeat(120)}</span>{right && <span className="wd-ph-r">{right}</span>}</header>
+      <header className="wd-ph"><span>{title}</span>{right && <span className="wd-ph-r">{right}</span>}</header>
       {tabs}
       <div className="wd-pb">{children}</div>
     </section>
@@ -74,30 +75,29 @@ function AreaChart({ data, labels, unit }: { data: (number | null)[]; labels?: s
   )
 }
 
-/** Text sparkline (▁▂▃▄▅▆▇█): the "signal" panel. The glyph height follows the data, with a little deterministic texture. */
-const BLOCKS = '▁▂▃▄▅▆▇█'
-function Wave({ data, slots = 64 }: { data: number[]; slots?: number }) {
+/** Mirrored bar waveform (like an audio level): the "signal" panel. */
+function Wave({ data, slots = 56 }: { data: number[]; slots?: number }) {
   const max = Math.max(...data, 0)
-  if (!data.length || max <= 0) return <div className="wd-wave idle" aria-hidden="true">{'· '.repeat(slots)}</div>
-  let out = ''
-  for (let i = 0; i < slots; i++) {
+  if (!data.length || max <= 0) return <div className="wd-wave idle" />
+  const pts = Array.from({ length: slots }, (_, i) => {
     const t = (i / (slots - 1)) * (data.length - 1), a = Math.floor(t), b = Math.min(data.length - 1, a + 1)
     const v = data[a] + (data[b] - data[a]) * (t - a)
-    const jitter = 0.55 + 0.45 * Math.abs(Math.sin(i * 12.9898 + data.length))
-    out += BLOCKS[Math.min(BLOCKS.length - 1, Math.floor((v / max) * jitter * BLOCKS.length))]
-  }
-  return <div className="wd-wave" aria-hidden="true">{out}</div>
+    const jitter = 0.55 + 0.45 * Math.abs(Math.sin(i * 12.9898 + data.length))   // deterministic texture, the height still follows the data
+    return Math.max(0.06, (v / max) * jitter)
+  })
+  return (
+    <div className="wd-wave" aria-hidden="true">
+      {pts.map((h, i) => <i key={i} className={i > slots - 7 ? 'hot' : undefined} style={{ height: `${Math.round(h * 100)}%` }} />)}
+    </div>
+  )
 }
 
-/** One labelled horizontal bar drawn with text blocks (value 0..1): full █, dim ▒, hatched ▓. */
-const BAR_N = 22
+/** One labelled horizontal bar (value 0..1). */
 function HBar({ label, value, shown, tone }: { label: string; value: number; shown: string; tone?: 'red' | 'dim' }) {
-  const n = Math.max(0, Math.min(BAR_N, Math.round(value * BAR_N)))
-  const ch = tone === 'dim' ? '▒' : tone === 'red' ? '▓' : '█'
   return (
     <div className="wd-hb">
       <span>{label}</span>
-      <div className="wd-hb-t" aria-hidden="true">[<b className={tone}>{ch.repeat(n)}</b>{'·'.repeat(BAR_N - n)}]</div>
+      <div className="wd-hb-t"><b className={tone} style={{ width: `${Math.max(2, Math.min(100, value * 100))}%` }} /></div>
       <em>{shown}</em>
     </div>
   )
@@ -113,7 +113,7 @@ function ToolBars() {
           <a href={path} target="_blank" rel="noopener noreferrer" title={en.name}>
             <span className="wd-ti"><Icon size={14} strokeWidth={1.6} aria-hidden="true" /></span>
             <span className="wd-tn">{en.short}</span>
-            <span className="wd-ta" aria-hidden="true">&gt;</span>
+            <ArrowUpRight size={12} className="wd-ta" aria-hidden="true" />
           </a>
         </li>
       ))}
@@ -190,11 +190,11 @@ export function WtDashboard({ t }: { t: Telemetry }) {
       <div className="wd-col">
         <div className="wd-id wd-panel">
           <Brackets />
-          <div className="wd-id-big"><pre aria-hidden="true">{`   ^\n  /|\\\n /_|_\\\n |[_]|\n |_|_|`}</pre><small>{pad(SHORTCUTS.length)} MODULES</small></div>
+          <div className="wd-id-big"><b>{pad(SHORTCUTS.length)}</b><small>MODULES</small></div>
           <div className="wd-id-txt">
             <span className="wd-kk">TORCH ENGINEER</span>
             <strong>WATCHTOWER</strong>
-            <div className="wd-chips"><span>[{state}]</span><span>[REFRESH 10S]</span><span>[{wib} WIB]</span></div>
+            <div className="wd-chips"><span>{state}</span><span>REFRESH 10S</span><span>{wib} WIB</span></div>
           </div>
         </div>
 
@@ -204,7 +204,7 @@ export function WtDashboard({ t }: { t: Telemetry }) {
             {SHORTCUTS.map(({ href, label, Icon }, i) => (
               <li key={href}>
                 <a href={href} target="_blank" rel="noopener noreferrer" onClick={e => openTab(e, href)} className={attn.has(href) ? 'attn' : undefined} title={`${label} (opens in a new tab)`}>
-                  <span className="wd-n">[{pad(i + 1)}]</span>
+                  <span className="wd-n">{pad(i + 1)}</span>
                   <span className="wd-nm"><Icon size={13} strokeWidth={1.6} /><span>{label}</span></span>
                   <span className="wd-rd">{ro[href] ?? ''}</span>
                 </a>
@@ -220,7 +220,7 @@ export function WtDashboard({ t }: { t: Telemetry }) {
 
       {/* ── centre column ─────────────────────────────────────── */}
       <div className="wd-col">
-        <Panel title="CONNECTION GRAPH" className="wd-grow wd-mapp" right={<><span className="wd-clock">[{elapsed}]</span><span className="wd-badge">[{t.state === 'off' ? 'OFFLINE' : 'ACTIVE'}]</span></>}>
+        <Panel title="CONNECTION GRAPH" className="wd-grow wd-mapp" right={<><span className="wd-clock">{elapsed}</span><span className="wd-badge">{t.state === 'off' ? 'OFFLINE' : 'ACTIVE'}</span></>}>
           <Graph />
         </Panel>
 
