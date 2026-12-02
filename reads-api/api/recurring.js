@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { cors, db, ensureSchema, tokenOk } from '../lib/common.js'
-import { CYCLES, REPEATING, addCycle, addDays, isIso, issueNumber, validToday } from '../lib/billing.js'
+import { CYCLES, REPEATING, addCycle, addDays, cleanPlanLines, isIso, issueNumber, nextFuture, serverToday, str, validToday } from '../lib/billing.js'
 
 /**
  * Recurring invoice plans for /recurring/. Needs  Authorization: Bearer <token>  (from POST /api/auth).
@@ -11,7 +11,11 @@ import { CYCLES, REPEATING, addCycle, addDays, isIso, issueNumber, validToday } 
  *          per missed period (max 24 per plan per call) and moves the plan forward. Safe to call from two tabs at once:
  *          a plan only moves forward if its next date is still the one that was read, so a period is never billed twice.
  *          -> { created: [{ number, planId, issue }], checked }
- * PUT    /api/recurring?id=<id>              body { active?, cycle?, nextDue?, dueDays? } -> { plan }
+ * PUT    /api/recurring?id=<id>              body { active?, stop?, today?, cycle?, nextDue?, dueDays?, lines?, projectName?, notes?, payInfo? } -> { plan }
+ *          active:false pauses a plan, active:true resumes it (a plan that was paused or stopped jumps to its next FUTURE date: the periods
+ *          it missed are not billed afterwards). stop:true ends it for good (active:false + stopped:true): it creates nothing from the next
+ *          period on, until someone restarts it with active:true. lines = [{ desc, price }] replaces the charges. 409 = another plan
+ *          already has this client + project + period.
  * DELETE /api/recurring?id=<id>              -> { ok: true }   (invoices already created are kept)
  */
 const shape = r => ({ ...r.data, id: r.id, no: Number(r.no), createdAt: new Date(r.created_at).toISOString() })
@@ -74,12 +78,27 @@ export default async function handler(req, res) {
       const rows = await sql`SELECT id, no, data, created_at FROM recurring_plans WHERE id = ${id}`
       if (!rows.length) return res.status(404).json({ error: 'not found' })
       const p = { ...rows[0].data }
-      if (typeof body?.active === 'boolean') p.active = body.active
+      const today = validToday(body?.today) ? body.today : serverToday()
+      if (typeof body?.active === 'boolean') {
+        p.active = body.active
+        if (body.active) { p.stopped = false; delete p.stoppedAt; p.nextDue = nextFuture(p.nextDue, p.cycle, p.anchorDay, today) }
+      }
+      if (body?.stop === true) { p.active = false; p.stopped = true; p.stoppedAt = today }
       if (body?.cycle !== undefined) { if (!REPEATING.has(body.cycle)) return res.status(400).json({ error: 'bad cycle' }); p.cycle = body.cycle }
       if (body?.nextDue !== undefined) { if (!isIso(body.nextDue)) return res.status(400).json({ error: 'bad date' }); p.nextDue = body.nextDue; p.anchorDay = Number(body.nextDue.slice(8, 10)) }
       if (body?.dueDays !== undefined) { const n = Number(body.dueDays); if (!Number.isInteger(n) || n < 0 || n > 365) return res.status(400).json({ error: 'bad due days' }); p.dueDays = n }
+      if (body?.lines !== undefined) { const l = cleanPlanLines(body.lines); if (!l) return res.status(400).json({ error: 'bad lines' }); p.lines = l }
+      if (typeof body?.projectName === 'string') p.projectName = str(body.projectName, 300)
+      if (typeof body?.notes === 'string') p.notes = str(body.notes, 4000)
+      if (typeof body?.payInfo === 'string') p.payInfo = str(body.payInfo, 2000)
       const key = `${p.clientId || `n:${String(p.client?.name || '').toLowerCase()}|${String(p.client?.company || '').toLowerCase()}`}|${p.cycle}|${String(p.projectName || '').toLowerCase()}`
-      const out = await sql`UPDATE recurring_plans SET data = ${JSON.stringify(p)}::jsonb, plan_key = ${key} WHERE id = ${id} RETURNING id, no, data, created_at`
+      let out
+      try {
+        out = await sql`UPDATE recurring_plans SET data = ${JSON.stringify(p)}::jsonb, plan_key = ${key} WHERE id = ${id} RETURNING id, no, data, created_at`
+      } catch (e) {
+        if (e?.code === '23505') return res.status(409).json({ error: 'duplicate plan' })   // another plan already has this client + project + period
+        throw e
+      }
       return res.status(200).json({ plan: shape(out[0]) })
     }
     if (req.method === 'DELETE') {

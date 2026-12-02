@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { ArrowUpRight, Download, Lock as LockIcon, type LucideIcon } from 'lucide-react'
 import { PageShell } from '@/components/ui/PageShell'
 import { WatchtowerBackdrop } from '@/components/ui/WatchtowerBackdrop'
+import { Brackets, WtScrollRail, WtTelemetry, cardReadouts, useDesktopHud, useTelemetry } from '@/components/ui/WatchtowerHud'
 import { Gate } from '@/components/pages/BillingView'
 import { isUnlocked, lock } from '@/lib/admin-auth'
 import { FROM_CC_KEY } from '@/components/ui/BackToCommand'
@@ -15,6 +16,9 @@ import { SHORTCUTS, layoutWide } from '@/lib/watchtower-modules'
 // Hidden admin hub "WatchTower" (/watchtower/): one shortcut card per admin page. Live stats lives on its own page (/live-stats/).
 // The module list (SHORTCUTS) and the rule that keeps the card grid free of empty cells (layoutWide) now live in lib/watchtower-modules.ts: READ THE NOTE THERE before editing.
 //
+// Desktop (1024 px and wider) also gets the HUD (components/ui/WatchtowerHud.tsx): a live telemetry panel above the cards, a short readout on the cards
+// and a gauge instead of the scrollbar. Phones and tablets are unchanged.
+//
 // Installed desktop app: the same page is dressed as a native Windows-style app (title bar, navigation pane, status bar) by CSS keyed on <html data-app="desktop">
 // plus <WatchtowerAppFrame /> (mounted once in app/layout.tsx, so the pane stays on every admin page); the cards, their hover effects and the blueprint background are the very same elements. See globals.css, "Desktop app (installed PWA)".
 
@@ -24,7 +28,7 @@ export function WatchtowerView() {
     setAuth(isUnlocked() ? 'open' : 'locked')
   }, [])
   return (
-    <PageShell pageClass="wt-page" narrow={auth !== 'open'} eyebrow="Admin" title="WatchTower" backdrop={<WatchtowerBackdrop />} pinnedHead={auth === 'open' ? <><Bar /><Alerts /></> : undefined}>
+    <PageShell pageClass="wt-page" narrow={auth !== 'open'} eyebrow="Admin" title="WatchTower" backdrop={<WatchtowerBackdrop />} pinnedHead={auth === 'open' ? <><Bar /><Alerts /></> : undefined} scrollRail={auth === 'open' ? <WtScrollRail /> : undefined}>
       {auth === 'open' ? <Hub /> : auth === 'locked' ? <Gate onOpen={() => setAuth('open')} /> : null}
     </PageShell>
   )
@@ -103,8 +107,13 @@ function Hub() {
   }
 
   const wides = layoutWide(SHORTCUTS)
+  const hud = useDesktopHud()
+  const tel = useTelemetry(hud)
+  const ro = hud ? cardReadouts(tel) : {}
   return (
-    <section>
+    <section className={hud ? 'hd-on' : undefined}>
+      {hud && <WtTelemetry t={tel} />}
+      {hud && <p className="hd-sec t-eyebrow"><span>Modules</span><span>{String(SHORTCUTS.length).padStart(2, '0')}</span></p>}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" style={{ gridAutoFlow: 'dense' }}>
         {SHORTCUTS.map(({ href, label, note, Icon, pulse }, i) => { const wide = wides[i]; return (
           <a key={href} href={href} onPointerMove={onMove}
@@ -112,8 +121,9 @@ function Hub() {
             className={`wt-card group ${wide ? 'wt-wide sm:col-span-2' : ''}${pulse ? ' wt-has-pulse' : ''}`} style={{ ['--i' as string]: i } as React.CSSProperties}>
             <span className="wt-in">
               <svg className="wt-lat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#wt-dots-card)" /></svg>
+              {hud && <Brackets corners="diag" />}
               <span className="wt-top">
-                <span className="wt-idx">{String(i + 1).padStart(2, '0')}</span>
+                <span className="wt-idx">{String(i + 1).padStart(2, '0')}{ro[href] && <em className="hd-ro">{ro[href]}</em>}</span>
                 <ArrowUpRight size={18} className="wt-arrow" />
               </span>
               <span className="wt-main">

@@ -1,6 +1,10 @@
 /** Quick Reply (/quick-reply/): types, categories, the built-in general templates and the {placeholder} helpers.
  *  The templates are what clients read, so they stay in Indonesian (same rule as the Outreach templates). They are written to fit every
- *  service (website, network, infrastructure, security, software, cloud ...): the service goes into {layanan} / {proyek}. */
+ *  service (website, network, infrastructure, security, software, cloud ...): the service goes into {layanan} / {proyek}.
+ *
+ *  VOICE: straight-shooter, professional. Short sentences, the point first, one clear next step and a date where it matters. No filler
+ *  pleasantries, no emoji, no begging. Firm where money or deadlines are involved, never rude. Keep this voice when adding or editing a
+ *  built-in (ids and placeholders stay the same, so saved copies keep their link to the built-in). */
 
 export type Category = 'inquiry' | 'followup' | 'reminder' | 'billing' | 'confirm' | 'update' | 'closing' | 'other'
 export type QuickReply = { id: string; category: Category; title: string; body: string; builtin?: string }
@@ -45,158 +49,145 @@ const T = (id: string, category: Category, title: string, body: string): QuickRe
 
 export const DEFAULTS: QuickReply[] = [
   /* ── inquiry ─────────────────────────────────────────── */
-  T('inq-greeting', 'inquiry', 'Greeting and needs discovery', `Halo {nama} 👋
-Terima kasih sudah menghubungi Torch Engineer.
+  T('inq-greeting', 'inquiry', 'Greeting and needs discovery', `Halo {nama}, terima kasih sudah menghubungi Torch Engineer.
 
-Agar kami bisa membantu dengan tepat untuk kebutuhan {layanan}, boleh diceritakan sedikit:
-1. Apa tujuan atau masalah utama yang ingin diselesaikan?
-2. Apakah saat ini sudah ada sistem / perangkat / infrastruktur yang berjalan?
-3. Target waktu dan kisaran anggaran, jika sudah ada?
+Agar solusi untuk kebutuhan {layanan} tepat sasaran, mohon jawab tiga hal ini:
+1. Tujuan atau masalah utama yang ingin diselesaikan.
+2. Sistem, perangkat, atau infrastruktur yang sudah berjalan saat ini.
+3. Target waktu dan kisaran anggaran.
 
-Setelah itu kami siapkan gambaran solusi dan estimasinya. Terima kasih 🙏`),
+Setelah itu kami kirim gambaran solusi dan estimasi biaya.`),
   T('inq-price', 'inquiry', 'Answer: pricing question', `Halo {nama}, terima kasih atas pertanyaannya.
 
-Biaya untuk {layanan} bergantung pada ruang lingkup, kompleksitas, dan kebutuhan spesifik masing-masing bisnis, jadi kami tidak menetapkan satu harga untuk semua.
+Biaya {layanan} tidak bisa dipatok satu angka. Besarnya ditentukan oleh ruang lingkup, kompleksitas, dan kebutuhan spesifik bisnis Anda.
 
-Agar penawaran akurat, kami perlu memahami kebutuhan Anda terlebih dahulu. Setelah brief singkat, kami kirimkan penawaran tertulis lengkap dengan rincian pekerjaan dan estimasi waktu, tanpa biaya tersembunyi.
+Agar angkanya akurat, kami perlu brief singkat lebih dulu. Setelah itu kami kirim penawaran tertulis berisi rincian pekerjaan, estimasi waktu, dan biaya, tanpa biaya tersembunyi.
 
-Boleh kami jadwalkan diskusi singkat?`),
-  T('inq-timeline', 'inquiry', 'Answer: timeline question', `Halo {nama}, terima kasih sudah bertanya.
+Kapan Anda bisa diskusi singkat?`),
+  T('inq-timeline', 'inquiry', 'Answer: timeline question', `Halo {nama}, berikut jawaban soal waktu pengerjaan {layanan}.
 
-Estimasi waktu pengerjaan {layanan} umumnya ditentukan oleh ruang lingkup dan kesiapan materi / akses dari pihak Anda. Setelah kebutuhan terkonfirmasi, kami akan mengirimkan jadwal kerja per tahap beserta tanggal targetnya.
+Durasi ditentukan oleh ruang lingkup dan kecepatan materi atau akses dari pihak Anda. Setelah kebutuhan terkonfirmasi, kami kirim jadwal per tahap lengkap dengan tanggal target.
 
-Kami selalu menginformasikan progres secara berkala agar Anda tahu posisi proyek setiap saat.`),
-  T('inq-more-info', 'inquiry', 'Ask for more details', `Halo {nama}, terima kasih informasinya.
+Progres kami laporkan berkala, sehingga posisi proyek selalu jelas.`),
+  T('inq-more-info', 'inquiry', 'Ask for more details', `Halo {nama}, terima kasih atas informasinya.
 
-Supaya kami tidak salah mengartikan kebutuhan {proyek}, mohon bantu lengkapi:
-1. Gambaran singkat kondisi saat ini
-2. Hasil yang diharapkan setelah proyek selesai
-3. Dokumen / referensi / akses yang bisa kami pelajari (jika ada)
+Agar kebutuhan {proyek} tidak salah kami artikan, mohon lengkapi:
+1. Kondisi saat ini, singkat saja.
+2. Hasil yang diharapkan setelah proyek selesai.
+3. Dokumen, referensi, atau akses yang bisa kami pelajari, jika ada.
 
-Semakin jelas informasinya, semakin tepat solusi dan estimasi yang bisa kami berikan 🙏`),
-  T('inq-meeting', 'inquiry', 'Invite to a short discussion', `Halo {nama}, agar lebih cepat dan jelas, bagaimana jika kita diskusi singkat (15-30 menit) untuk membahas {proyek}?
+Semakin jelas datanya, semakin tepat solusi dan estimasinya.`),
+  T('inq-meeting', 'inquiry', 'Invite to a short discussion', `Halo {nama}, agar lebih cepat dan jelas, kami usul diskusi singkat 15-30 menit untuk membahas {proyek}.
 
-Usulan kami: {tanggal} pukul {jam}. Bisa lewat telepon, Google Meet, atau bertemu langsung, sesuai kenyamanan Anda.
+Usulan jadwal: {tanggal}, pukul {jam}. Bisa lewat telepon, Google Meet, atau tatap muka.
 
-Jika waktunya kurang cocok, silakan kabari jadwal yang tersedia 🙏`),
+Jika jadwal ini tidak cocok, kirimkan waktu yang tersedia dan kami sesuaikan.`),
 
   /* ── follow up ───────────────────────────────────────── */
-  T('fu-proposal', 'followup', 'Follow up: proposal sent', `Halo {nama} 👋
-Kami menindaklanjuti penawaran {proyek} yang sudah kami kirim. Mungkin pesan sebelumnya terselip di antara kesibukan Anda.
+  T('fu-proposal', 'followup', 'Follow up: proposal sent', `Halo {nama}, kami menindaklanjuti penawaran {proyek} yang sudah dikirim.
 
-Jika ada bagian yang ingin didiskusikan, dari ruang lingkup, jadwal, maupun biaya, kami senang membantu menjelaskan atau menyesuaikannya.
+Apakah sudah sempat Anda tinjau? Jika ada bagian yang perlu dibahas (ruang lingkup, jadwal, atau biaya), sampaikan langsung dan kami jelaskan atau sesuaikan.
 
-Kami tunggu kabarnya ya. Terima kasih 🙏`),
-  T('fu-meeting', 'followup', 'Follow up: after a discussion', `Halo {nama}, terima kasih untuk waktu diskusinya kemarin 🙏
+Mohon kabari keputusan Anda paling lambat {tanggal}, agar jadwal kerja kami bisa dialokasikan untuk Anda.`),
+  T('fu-meeting', 'followup', 'Follow up: after a discussion', `Halo {nama}, terima kasih untuk waktu diskusinya.
 
-Sesuai pembicaraan, kami akan menyiapkan rangkuman kebutuhan dan penawaran untuk {proyek}. Jika ada hal yang ingin ditambahkan atau diubah dari yang kita bahas, silakan kabari kami.
+Sesuai pembahasan, kami siapkan rangkuman kebutuhan dan penawaran untuk {proyek}. Jika ada poin yang ingin ditambah atau diubah, kabari kami sebelum dokumen dikirim.
 
-Langkah berikutnya: kami kirimkan dokumen tersebut paling lambat {tanggal}.`),
-  T('fu-last', 'followup', 'Follow up: last gentle nudge', `Halo {nama}, kami menutup follow up terkait {proyek} agar tidak mengganggu.
+Dokumen kami kirim paling lambat {tanggal}.`),
+  T('fu-last', 'followup', 'Follow up: final nudge', `Halo {nama}, ini follow up terakhir kami terkait {proyek}.
 
-Jika saat ini belum menjadi prioritas, tidak masalah sama sekali. Penawaran dan diskusi kita tetap bisa dilanjutkan kapan pun Anda siap, cukup balas pesan ini.
+Jika saat ini belum jadi prioritas, tidak masalah. Kami tutup follow up supaya tidak mengganggu. Penawaran dan diskusi kita tetap bisa dilanjutkan kapan pun Anda siap, cukup balas pesan ini.
 
-Terima kasih atas waktunya, dan semoga bisnis Anda terus berkembang 🙏`),
+Terima kasih atas waktunya.`),
 
   /* ── reminder ────────────────────────────────────────── */
-  T('rem-schedule', 'reminder', 'Reminder: meeting / survey / on-site visit', `Halo {nama}, ini pengingat untuk jadwal {layanan} kita:
+  T('rem-schedule', 'reminder', 'Reminder: meeting / survey / on-site visit', `Halo {nama}, pengingat jadwal {layanan}:
 
-📅 {tanggal}
-🕐 {jam}
+Tanggal: {tanggal}
+Jam: {jam}
 
-Mohon konfirmasi kehadiran atau kabari jika perlu penjadwalan ulang. Terima kasih 🙏`),
-  T('rem-materials', 'reminder', 'Reminder: materials / access needed from client', `Halo {nama}, mengingatkan untuk {proyek}: kami masih menunggu materi / data / akses berikut dari Anda:
+Mohon konfirmasi kehadiran, atau kabari jika perlu dijadwalkan ulang.`),
+  T('rem-materials', 'reminder', 'Reminder: materials / access needed from client', `Halo {nama}, untuk {proyek} kami masih menunggu materi, data, atau akses berikut dari Anda:
 
 {link}
 
-Setelah lengkap, pekerjaan bisa kami lanjutkan sesuai jadwal. Jika ada kendala, kabari saja, kami siap bantu 🙏`),
-  T('rem-renewal', 'reminder', 'Reminder: service renewal (domain, hosting, license, maintenance)', `Halo {nama}, ini pengingat bahwa layanan {layanan} Anda akan berakhir pada {jatuh_tempo}.
+Pekerjaan berikutnya tertahan sampai semuanya lengkap. Mohon kirim paling lambat {tanggal}. Jika ada kendala, beri tahu kami sekarang agar bisa dicarikan jalan keluar.`),
+  T('rem-renewal', 'reminder', 'Reminder: service renewal (domain, hosting, license, maintenance)', `Halo {nama}, layanan {layanan} Anda berakhir pada {jatuh_tempo}.
 
-Agar layanan tetap aktif tanpa gangguan, mohon konfirmasi perpanjangannya sebelum tanggal tersebut. Kami siapkan invoice begitu Anda setuju.
+Agar layanan tetap aktif tanpa gangguan, konfirmasikan perpanjangan sebelum tanggal tersebut. Begitu Anda setuju, kami terbitkan invoice-nya.
 
-Terima kasih atas kepercayaannya 🙏`),
+Tanpa perpanjangan, layanan dapat berhenti setelah tanggal tersebut.`),
 
   /* ── billing ─────────────────────────────────────────── */
   T('bill-invoice', 'billing', 'Billing: send an invoice', `Halo {nama}, berikut invoice untuk {proyek}:
 
-🧾 No. invoice: {no_invoice}
-💰 Nominal: {nominal}
-📅 Jatuh tempo: {jatuh_tempo}
-
-Pembayaran dapat dilakukan ke:
-{info_pembayaran}
-
-Mohon kirimkan bukti transfer setelah pembayaran. Terima kasih 🙏`),
-  T('bill-due-soon', 'billing', 'Billing: due-date reminder (before)', `Halo {nama}, pengingat ramah: invoice {no_invoice} sebesar {nominal} akan jatuh tempo pada {jatuh_tempo}.
-
-Jika sudah dibayar, abaikan pesan ini dan mohon kirimkan bukti transfernya. Jika ada kendala, kabari kami agar bisa dibantu.
-
-Terima kasih 🙏`),
-  T('bill-overdue', 'billing', 'Billing: overdue (polite)', `Halo {nama}, kami melihat invoice {no_invoice} sebesar {nominal} (jatuh tempo {jatuh_tempo}) belum kami terima pembayarannya.
-
-Mohon dicek kembali. Jika sudah dibayar, kirimkan bukti transfer agar kami perbarui catatan. Jika ada kendala atau butuh penyesuaian jadwal, silakan sampaikan.
+No. invoice: {no_invoice}
+Nominal: {nominal}
+Jatuh tempo: {jatuh_tempo}
 
 Pembayaran ke:
 {info_pembayaran}
 
-Terima kasih atas perhatiannya 🙏`),
-  T('bill-final', 'billing', 'Billing: overdue (firm, final notice)', `Halo {nama}, ini pemberitahuan terakhir terkait invoice {no_invoice} sebesar {nominal} yang sudah melewati jatuh tempo ({jatuh_tempo}).
+Mohon kirim bukti transfer setelah pembayaran dilakukan.`),
+  T('bill-due-soon', 'billing', 'Billing: due-date reminder (before)', `Halo {nama}, pengingat: invoice {no_invoice} sebesar {nominal} jatuh tempo pada {jatuh_tempo}.
 
-Mohon pembayaran diselesaikan paling lambat {tanggal}. Setelah tanggal tersebut, layanan {layanan} dapat kami tangguhkan sementara sesuai kesepakatan, dan pekerjaan dilanjutkan setelah pembayaran diterima.
+Jika sudah dibayar, abaikan pesan ini dan kirim bukti transfernya. Jika ada kendala, sampaikan sekarang agar bisa kami bantu sebelum jatuh tempo.`),
+  T('bill-overdue', 'billing', 'Billing: overdue, first notice', `Halo {nama}, invoice {no_invoice} sebesar {nominal} sudah melewati jatuh tempo ({jatuh_tempo}) dan pembayarannya belum kami terima.
 
-Jika sudah membayar atau ingin membahas solusi, segera hubungi kami. Terima kasih 🙏`),
-  T('bill-received', 'billing', 'Billing: payment received', `Halo {nama}, pembayaran {nominal} untuk invoice {no_invoice} sudah kami terima ✅
+Mohon selesaikan pembayaran hari ini ke:
+{info_pembayaran}
 
-Terima kasih atas pembayarannya. Kuitansi resmi dapat kami kirimkan bila diperlukan.
+Jika sudah membayar, kirim bukti transfer agar catatan kami diperbarui. Jika ada kendala, hubungi kami hari ini untuk mencari solusi.`),
+  T('bill-final', 'billing', 'Billing: overdue, final notice', `Halo {nama}, ini pemberitahuan terakhir untuk invoice {no_invoice} sebesar {nominal}, yang jatuh tempo pada {jatuh_tempo}.
 
-Kami lanjutkan pekerjaan {proyek} sesuai jadwal 🙏`),
+Pembayaran harus kami terima paling lambat {tanggal}. Setelah tanggal itu, layanan {layanan} dapat kami tangguhkan sementara sesuai kesepakatan, dan pekerjaan dilanjutkan setelah pembayaran masuk.
+
+Jika sudah membayar, kirim buktinya sekarang. Jika ingin membahas solusi, hubungi kami sebelum tanggal tersebut.`),
+  T('bill-received', 'billing', 'Billing: payment received', `Halo {nama}, pembayaran {nominal} untuk invoice {no_invoice} sudah kami terima. Terima kasih.
+
+Kuitansi resmi bisa kami kirim jika diperlukan. Pekerjaan {proyek} berlanjut sesuai jadwal.`),
 
   /* ── confirmation ────────────────────────────────────── */
-  T('conf-kickoff', 'confirm', 'Confirmation: agreement and project start', `Halo {nama}, terima kasih atas kepercayaan Anda 🙏
+  T('conf-kickoff', 'confirm', 'Confirmation: agreement and project start', `Halo {nama}, terima kasih atas kepercayaannya. Kami konfirmasi kesepakatan untuk {proyek}.
 
-Kami konfirmasi kesepakatan untuk {proyek}. Untuk memulai, langkah berikutnya:
-1. Pembayaran awal sesuai penawaran
-2. Pengiriman materi / data / akses yang dibutuhkan
-3. Kami kirimkan jadwal kerja per tahap
+Agar pekerjaan bisa dimulai, kami butuh:
+1. Pembayaran awal sesuai penawaran.
+2. Materi, data, dan akses yang diperlukan.
 
-Pekerjaan dimulai setelah poin 1 dan 2 kami terima. Jika ada pertanyaan, kabari kami kapan saja.`),
-  T('conf-schedule', 'confirm', 'Confirmation: visit / installation / meeting schedule', `Halo {nama}, kami konfirmasi jadwal {layanan}:
+Pekerjaan dimulai setelah dua hal itu kami terima. Jadwal kerja per tahap kami kirim begitu keduanya terpenuhi.`),
+  T('conf-schedule', 'confirm', 'Confirmation: visit / installation / meeting schedule', `Halo {nama}, konfirmasi jadwal {layanan}:
 
-📅 {tanggal}
-🕐 {jam}
+Tanggal: {tanggal}
+Jam: {jam}
 
-Mohon pastikan akses lokasi / sistem sudah siap dan ada PIC yang bisa kami hubungi. Terima kasih 🙏`),
-  T('conf-request', 'confirm', 'Confirmation: request received (support)', `Halo {nama}, laporan / permintaan Anda sudah kami terima ✅
+Pastikan akses lokasi atau sistem sudah siap dan ada PIC yang bisa kami hubungi.`),
+  T('conf-request', 'confirm', 'Confirmation: request received (support)', `Halo {nama}, laporan Anda sudah kami terima. Tim kami sedang memeriksanya dan akan mengabari perkembangannya secepat mungkin.
 
-Tim kami sedang memeriksa dan akan mengabari perkembangannya secepat mungkin. Jika ada informasi tambahan yang bisa membantu (tangkapan layar, waktu kejadian, pesan error), silakan kirimkan di sini.
-
-Terima kasih sudah bersabar 🙏`),
+Untuk mempercepat penanganan, kirim juga tangkapan layar, waktu kejadian, dan pesan error jika ada.`),
 
   /* ── project update ──────────────────────────────────── */
   T('upd-progress', 'update', 'Update: project progress', `Halo {nama}, update progres {proyek}:
 
-✅ Selesai: 
-🔄 Sedang dikerjakan: 
-⏭️ Berikutnya: 
+Selesai: 
+Sedang dikerjakan: 
+Berikutnya: 
 
-Estimasi tahap berikutnya selesai: {tanggal}. Jika ada masukan, silakan sampaikan agar bisa kami akomodasi lebih awal 🙏`),
-  T('upd-done', 'update', 'Update: project finished and handover', `Halo {nama}, kabar baik: {proyek} sudah selesai dan siap diserahterimakan 🎉
+Estimasi tahap berikutnya selesai: {tanggal}. Masukan Anda paling mudah kami akomodasi jika disampaikan sekarang.`),
+  T('upd-done', 'update', 'Update: project finished and handover', `Halo {nama}, {proyek} sudah selesai dan siap diserahterimakan.
 
-Silakan dicek dan diuji di: {link}
+Silakan cek dan uji di: {link}
 
-Mohon sampaikan masukan atau revisi (jika ada) paling lambat {tanggal} agar bisa kami selesaikan dalam masa garansi / revisi. Setelah semuanya sesuai, kami lanjutkan dengan serah terima dan penagihan akhir.
-
-Terima kasih 🙏`),
+Sampaikan revisi, jika ada, paling lambat {tanggal} agar masuk dalam masa revisi. Setelah semuanya sesuai, kami lanjut ke serah terima dan penagihan akhir.`),
 
   /* ── closing ─────────────────────────────────────────── */
-  T('close-thanks', 'closing', 'Closing: thank you and ask for a review', `Halo {nama}, terima kasih sudah mempercayakan {proyek} kepada Torch Engineer 🙏
+  T('close-thanks', 'closing', 'Closing: thank you and ask for a review', `Halo {nama}, terima kasih sudah mempercayakan {proyek} kepada Torch Engineer.
 
-Jika layanan kami membantu, kami sangat menghargai jika Anda berkenan memberikan testimoni singkat. Masukan Anda berarti besar untuk kami berkembang.
+Jika hasilnya sesuai harapan, kami minta testimoni singkat dari Anda. Itu sangat membantu kami.
 
-Untuk bantuan, pemeliharaan, atau kebutuhan berikutnya, kami selalu siap. Sukses selalu untuk bisnis Anda!`),
-  T('close-pause', 'closing', 'Closing: client postponed or declined', `Halo {nama}, terima kasih atas kabarnya dan atas waktu yang sudah diberikan 🙏
+Untuk bantuan, pemeliharaan, atau kebutuhan berikutnya, hubungi kami kapan saja.`),
+  T('close-pause', 'closing', 'Closing: client postponed or declined', `Halo {nama}, terima kasih atas kabarnya, kami mengerti.
 
-Kami mengerti, dan tidak masalah sama sekali. Jika kebutuhan {layanan} muncul kembali, cukup hubungi kami; semua diskusi sebelumnya masih tersimpan sehingga kita bisa melanjutkan dengan cepat.
+Jika kebutuhan {layanan} muncul lagi, hubungi kami. Seluruh diskusi sebelumnya tersimpan, jadi kita bisa lanjut tanpa mengulang dari awal.
 
-Semoga bisnis Anda terus lancar.`),
+Semoga bisnis Anda lancar.`),
 ]

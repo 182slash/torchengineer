@@ -42,7 +42,7 @@ export function issueNumber(kind = 'invoice', now = new Date()) {
   return `${kind === 'invoice' ? 'INV' : 'RCT'}-${iso.slice(0, 10).replace(/-/g, '')}-${iso.slice(11, 19).replace(/:/g, '')}-${tail}`
 }
 
-const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
+export const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
 const ID_RE = /^[A-Za-z0-9-]{8,64}$/
 export const NUMBER_RE = /^[A-Za-z0-9._-]{3,60}$/
 export const PRICE_RE = /^\d{1,13}(\.\d{1,2})?$/
@@ -75,6 +75,25 @@ export function cleanSnap(raw) {
 /** Same project / client / period = same plan, so saving the same invoice again updates the plan instead of adding a copy. */
 export const planKey = (snap, cycle) =>
   `${snap.clientId || `n:${snap.client.name.toLowerCase()}|${snap.client.company.toLowerCase()}`}|${cycle}|${snap.projectName.toLowerCase()}`
+
+/** Today in Jakarta (WIB, UTC+7), as YYYY-MM-DD: the fallback when the browser sends no valid "today". */
+export const serverToday = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10)
+
+/** The first billing date on or after `today`, stepping forward from `iso` one period at a time. Used when a plan is restarted, so the
+ *  periods that passed while it was paused / stopped are skipped instead of being billed afterwards as a pile of catch-up drafts. */
+export function nextFuture(iso, cycle, anchor, today) {
+  let next = iso
+  for (let i = 0; i < 20000 && next < today; i++) next = addCycle(next, cycle, anchor)
+  return next
+}
+
+/** The charges of a recurring plan as sent by the plan editor: trimmed, 1 to 40 lines, each with a description and a valid price.
+ *  Returns null when nothing usable is left (the caller answers 400). */
+export function cleanPlanLines(raw) {
+  if (!Array.isArray(raw)) return null
+  const lines = raw.slice(0, 40).map(l => ({ desc: str(l?.desc, 300), price: str(l?.price, 20) })).filter(l => l.desc && PRICE_RE.test(l.price))
+  return lines.length ? lines : null
+}
 
 export const rank = s => Math.max(0, STATUSES.indexOf(s))
 export const validToday = s => {

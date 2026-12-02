@@ -10,12 +10,13 @@ import { PageSideNav, sectionOf } from './PageSideNav'
 import { usePathname } from 'next/navigation'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 
-type Props = { eyebrow: string; title: React.ReactNode; children: React.ReactNode; narrow?: boolean; wide?: boolean; compact?: boolean; footerLink?: { href: string; label: string }; backdrop?: React.ReactNode; pinnedHead?: React.ReactNode; pageClass?: string }
+type Props = { eyebrow: string; title: React.ReactNode; children: React.ReactNode; narrow?: boolean; wide?: boolean; compact?: boolean; footerLink?: { href: string; label: string }; backdrop?: React.ReactNode; pinnedHead?: React.ReactNode; pageClass?: string; scrollRail?: React.ReactNode }
 
 /** Shared frame for inner pages: floating back + language controls, no header/footer.
  *  The ps-* class names are hooks for the installed desktop app's stylesheet (globals.css, "Desktop app (installed PWA)"); they change nothing by themselves.
- *  `pageClass` lets one page tag its own frame (WatchTower passes "wt-page"). */
-export function PageShell({ eyebrow, title, children, narrow, wide, compact, footerLink, backdrop, pinnedHead, pageClass }: Props) {
+ *  `pageClass` lets one page tag its own frame (WatchTower passes "wt-page").
+ *  `scrollRail` (pinned layout only) is drawn next to the scrolling window, inside its wrapper: WatchTower puts its desktop scroll gauge there. */
+export function PageShell({ eyebrow, title, children, narrow, wide, compact, footerLink, backdrop, pinnedHead, pageClass, scrollRail }: Props) {
   const { t } = useLanguage()
   const hasSideNav = !!sectionOf(usePathname())
   return (
@@ -51,7 +52,10 @@ export function PageShell({ eyebrow, title, children, narrow, wide, compact, foo
             <h1 className="ps-title t-display rise d1 mt-4 text-[clamp(2.2rem,5.5vw,3.8rem)]">{title}</h1>
             <div className="ps-bar rise d2 mt-6 lg:mt-8">{pinnedHead}</div>
           </div>
-          <div className="ps-scroll shell-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain"><div className="pt-6">{children}</div></div>
+          <div className="ps-scrollwrap relative flex min-h-0 flex-1 flex-col">
+            <div className="ps-scroll shell-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain"><div className="pt-6">{children}</div></div>
+            {scrollRail}
+          </div>
         </main>
       ) : (
       <main className={`ps-main mx-auto pt-24 lg:pt-36 shell-main ${narrow ? 'max-w-2xl' : wide ? 'max-w-[1400px]' : 'max-w-5xl'}${backdrop ? ' relative z-[1]' : ''}`}>

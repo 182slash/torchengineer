@@ -7,8 +7,11 @@ import { REPEATING, STATUSES, addCycle, cleanSnap, daysBetween, isIso, planKey, 
  * GET    /api/invoices[?clientId=]   -> { invoices: [{ id, no, number, kind, status, clientId, planId, createdAt, updatedAt, snap }] } newest first
  * POST   /api/invoices               body { snap, status?, today? } -> { invoice, plans }
  *          Saves (or updates, keyed by the document number) one invoice / receipt. A status never goes backwards
- *          (paid stays paid). Saving an invoice whose charges repeat (daily / monthly / yearly) also creates or updates
- *          the matching recurring plan(s); a receipt whose reference is an invoice number marks that invoice paid.
+ *          (paid stays paid). Saving the same number again (PDF, then PNG) never adds a second row: it only updates this one.
+ *          A NEW invoice whose charges repeat (daily / monthly / yearly) also creates or updates the matching recurring plan(s);
+ *          saving an existing number again leaves the plans alone, so a plan that was edited or deleted is never overwritten or
+ *          brought back by re-downloading an old invoice. A receipt whose reference is an invoice number marks that invoice paid.
+ *          -> { invoice, plans, duplicate }   (duplicate = true when the number was already in the history)
  * PUT    /api/invoices?id=<id>       body { status } -> { invoice }
  * DELETE /api/invoices?id=<id>       -> { ok: true }
  */
@@ -75,12 +78,17 @@ export default async function handler(req, res) {
         ON CONFLICT (doc_no) DO UPDATE SET
           data = EXCLUDED.data, kind = EXCLUDED.kind, client_id = EXCLUDED.client_id, updated_at = now(),
           status = CASE WHEN array_position(ARRAY['draft','issued','paid'], EXCLUDED.status) >= array_position(ARRAY['draft','issued','paid'], invoices.status) THEN EXCLUDED.status ELSE invoices.status END
-        RETURNING id, no, doc_no, kind, status, client_id, plan_id, data, created_at, updated_at`
+        RETURNING id, no, doc_no, kind, status, client_id, plan_id, data, created_at, updated_at, (xmax = 0) AS inserted`
+      const inserted = rows[0].inserted === true   // false = this number was already in the history (the row above was only updated)
       if (snap.kind === 'receipt' && snap.reference) {
         await sql`UPDATE invoices SET status = 'paid', updated_at = now() WHERE kind = 'invoice' AND doc_no = ${snap.reference}`
       }
-      const plans = snap.kind === 'invoice' && snap.lines.some(l => REPEATING.has(l.cycle)) ? await upsertPlans(sql, snap, today) : []
-      return res.status(200).json({ invoice: shape(rows[0]), plans })
+      let plans = []
+      if (inserted && snap.kind === 'invoice' && snap.lines.some(l => REPEATING.has(l.cycle))) {
+        // if the plans cannot be written, the invoice row is taken back too, so a retry starts clean instead of leaving an invoice without its plan
+        try { plans = await upsertPlans(sql, snap, today) } catch (e) { await sql`DELETE FROM invoices WHERE id = ${rows[0].id}`; throw e }
+      }
+      return res.status(200).json({ invoice: shape(rows[0]), plans, duplicate: !inserted })
     }
     const id = String(req.query.id || '')
     if (!/^[A-Za-z0-9-]{8,64}$/.test(id)) return res.status(400).json({ error: 'bad id' })

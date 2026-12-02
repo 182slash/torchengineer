@@ -1,15 +1,16 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Download, Link2, Lock, Plus, RefreshCw, Save, Unlink, X } from 'lucide-react'
+import { Download, Link2, Lock, Plus, RefreshCw, Repeat, Save, Unlink, X } from 'lucide-react'
 import { PageShell } from '@/components/ui/PageShell'
 import { Select } from '@/components/ui/Select'
 import { Field } from '@/components/ui/Field'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import {
-  BL, CURRENCIES, CYCLE_LIST, PATTERNS, PATTERN_KEY, SESSION_KEY, addDays, buildModel, canonAmount, convertAmount, currencyOf, hashPassword, isCorrectHash, isValidIso, isoDate,
+  BL, CURRENCIES, CYCLE_LIST, PATTERNS, PATTERN_KEY, SESSION_KEY, addMonths, buildModel, canonAmount, convertAmount, currencyOf, hashPassword, isCorrectHash, isValidIso, isoDate,
   isPattern, issueNumber, money, showAmount, toMinor, type BillSnap, type Currency, type Cycle, type DocKind, type PatternStyle,
 } from '@/lib/billing'
+import { announce } from '@/lib/admin-bus'
 import { REMOTE, adminCall, clientCode, clientLabel, loadClients, type Client, type InvoiceRec, type InvoiceStatus } from '@/lib/admin-data'
 import { BillingHistory } from '@/components/pages/BillingHistory'
 import { SERVER_AUTH, announceAuth, isUnlocked, serverLogin } from '@/lib/admin-auth'
@@ -36,6 +37,11 @@ const group = (title: string, first?: boolean) => (
  * the EN/ID toggle. The currency is auto-detected from the language (English -> USD, Indonesian -> IDR) and can be switched on its
  * own with the currency dropdown (e.g. English wording with rupiah). Document numbers are issued automatically and never repeat
  * (lib/billing.ts). Documents are drawn by lib/billing-render.ts in the active site theme.
+ *
+ * Opening or refreshing the page always starts with a NEW document number, today as the issue date and a due date one month later
+ * (the two dates stay editable; the due date follows the issue date until it is edited by hand). The rest of the form is kept
+ * between refreshes (DRAFT_KEY), the number and the dates never are.
+ * A document is written to the billing history once per number (PDF, then PNG = one record).
  */
 export function BillingView({ services }: { services: ServiceOpt[] }) {
   const { locale } = useLanguage()
@@ -150,6 +156,7 @@ function Generator({ services, onSaved, pending, onPendingUsed }: { services: Se
   const [rctNo, setRctNo] = useState('')
   const [issue, setIssue] = useState('')
   const [due, setDue] = useState('')
+  const [dueAuto, setDueAuto] = useState(true)               // true = the due date still follows the issue date (+1 month); false = it was edited by hand
   const [paidOn, setPaidOn] = useState('')
   const [client, setClient] = useState(EMPTY_CLIENT)
   const [typeIdx, setTypeIdx] = useState(-1)
@@ -167,7 +174,7 @@ function Generator({ services, onSaved, pending, onPendingUsed }: { services: Se
   const [clientId, setClientId] = useState('')              // the saved client this document is linked to ('' = typed by hand)
   const [clients, setClients] = useState<Client[] | null>(null)
   const [fillNote, setFillNote] = useState('')
-  const [saveMsg, setSaveMsg] = useState<{ ok: boolean; text: string } | null>(null)
+  const [saveMsg, setSaveMsg] = useState<{ ok: boolean; text: string; href?: string } | null>(null)
   const [busy, setBusy] = useState<'' | 'pdf' | 'png' | 'draft'>('')
   const [fail, setFail] = useState('')
   const [theme, setTheme] = useState<Theme>('dark')
@@ -176,16 +183,20 @@ function Generator({ services, onSaved, pending, onPendingUsed }: { services: Se
   const holder = useRef<HTMLDivElement>(null)
   /** number -> what the document said when it was downloaded; a number is only ever reused for the very same content. */
   const downloaded = useRef(new Map<string, string>())
+  /** number -> what has been written to the billing history for it in this session. PDF, then PNG of the same document = ONE record. */
+  const recorded = useRef(new Map<string, { sig: string; status: InvoiceStatus }>())
+  const inflight = useRef(new Set<string>())   // numbers being written right now (a double click can never write twice)
 
-  /** Today's date, a due date 14 days out and fresh numbers (set on the client so the static page never mismatches). */
+  /** Today's date, a due date one month out and fresh numbers (set on the client so the static page never mismatches). Runs on every open / refresh. */
   const defaults = useCallback(() => {
     const today = isoDate(new Date())
-    setIssue(today); setDue(addDays(today, 14)); setPaidOn(today)
+    setIssue(today); setDue(addMonths(today, 1)); setDueAuto(true); setPaidOn(today)
     setInvNo(issueNumber('invoice')); setRctNo(issueNumber('receipt'))
   }, [])
   useEffect(() => { defaults() }, [defaults])
 
-  // restore the form that was being filled in before a refresh / tab switch (a document opened from the history wins over it)
+  // restore the form that was being filled in before a refresh / tab switch (a document opened from the history wins over it).
+  // The document number and the dates are NOT restored: every open / refresh starts with a new number and today's date (see defaults()).
   useEffect(() => {
     try {
       const raw = pending ? null : localStorage.getItem(DRAFT_KEY)
@@ -193,11 +204,6 @@ function Generator({ services, onSaved, pending, onPendingUsed }: { services: Se
         const d = JSON.parse(raw)
         if (d && d.v === 1) {
           if (d.kind === 'invoice' || d.kind === 'receipt') setKind(d.kind)
-          if (typeof d.invNo === 'string' && d.invNo) setInvNo(d.invNo)
-          if (typeof d.rctNo === 'string' && d.rctNo) setRctNo(d.rctNo)
-          if (typeof d.issue === 'string' && d.issue) setIssue(d.issue)
-          if (typeof d.due === 'string' && d.due) setDue(d.due)
-          if (typeof d.paidOn === 'string' && d.paidOn) setPaidOn(d.paidOn)
           if (d.client && typeof d.client === 'object') setClient({ ...EMPTY_CLIENT, ...d.client })
           if (typeof d.clientId === 'string') setClientId(d.clientId)
           if (typeof d.typeIdx === 'number') setTypeIdx(d.typeIdx)
@@ -225,13 +231,13 @@ function Generator({ services, onSaved, pending, onPendingUsed }: { services: Se
     const t = setTimeout(() => {
       try {
         localStorage.setItem(DRAFT_KEY, JSON.stringify({
-          v: 1, kind, invNo, rctNo, issue, due, paidOn, client, clientId, typeIdx, typeOther, projectName,
+          v: 1, kind, client, clientId, typeIdx, typeOther, projectName,
           lines: lines.map(l => ({ desc: l.desc, price: l.price, cycle: l.cycle })), methodIdx, reference, refAuto, payInfo, notes, curPick,
         }))
       } catch { /* storage full or blocked: the form still works, it just is not remembered */ }
     }, 300)
     return () => clearTimeout(t)
-  }, [hydrated, kind, invNo, rctNo, issue, due, paidOn, client, clientId, typeIdx, typeOther, projectName, lines, methodIdx, reference, refAuto, payInfo, notes, curPick])
+  }, [hydrated, kind, client, clientId, typeIdx, typeOther, projectName, lines, methodIdx, reference, refAuto, payInfo, notes, curPick])
 
   // the newest saved invoice: a receipt refers to it by default
   const loadLatest = useCallback(async () => {
@@ -273,6 +279,8 @@ function Generator({ services, onSaved, pending, onPendingUsed }: { services: Se
     method: f.methods[methodIdx] ?? '', reference: reference.trim(), payInfo: kind === 'invoice' ? payInfo : '', notes, pattern,
   }), [kind, locale, cur, number, issue, due, paidOn, clientId, client, typeName, projectName, lines, f.methods, methodIdx, reference, payInfo, notes, pattern])
   const model = useMemo(() => buildModel(snap), [snap])
+  /** The repeating periods that the complete charges of this form use (they become recurring plans when the invoice is downloaded or saved). */
+  const repeating = useMemo(() => [...new Set(lines.filter(l => l.cycle !== 'once' && l.desc.trim() && toMinor(l.price, cur) > 0).map(l => l.cycle))] as Exclude<Cycle, 'once'>[], [lines, cur])
 
   // live preview: the same drawing code as the download, at a lighter size
   useEffect(() => {
@@ -335,7 +343,8 @@ function Generator({ services, onSaved, pending, onPendingUsed }: { services: Se
     if (!pending) return
     const p = pending, other = services.length
     setKind(p.kind); (p.kind === 'invoice' ? setInvNo : setRctNo)(p.number)
-    setIssue(p.issue || isoDate(new Date())); setDue(p.due || addDays(p.issue || isoDate(new Date()), 14)); setPaidOn(p.paidOn || isoDate(new Date()))
+    const base = p.issue || isoDate(new Date())
+    setIssue(base); setDue(p.due || addMonths(base, 1)); setDueAuto(!p.due || p.due === addMonths(base, 1)); setPaidOn(p.paidOn || isoDate(new Date()))
     setClient({ ...p.client }); setClientId(p.clientId); setFillNote('')
     const ti = services.findIndex(x => x.en === p.typeName || x.id === p.typeName)
     if (ti >= 0) { setTypeIdx(ti); setTypeOther('') } else if (p.typeName) { setTypeIdx(other); setTypeOther(p.typeName === f.typeOther ? '' : p.typeName) } else { setTypeIdx(-1); setTypeOther('') }
@@ -376,14 +385,26 @@ function Generator({ services, onSaved, pending, onPendingUsed }: { services: Se
     return out
   }
 
-  /** Writes the document to the billing history. A repeating charge (daily / monthly / yearly) also creates or updates its recurring plan. */
+  /** Writes the document to the billing history, ONCE per document number: downloading the PDF and then the PNG of the same document
+   *  records it a single time (the second click finds it already recorded and writes nothing). A draft that is downloaded later
+   *  is the same record moving up to "issued". A repeating charge (daily / monthly / yearly) also creates its recurring plan. */
+  const RANK: Record<InvoiceStatus, number> = { draft: 0, issued: 1, paid: 2 }
   const record = async (out: BillSnap, status: InvoiceStatus) => {
     if (!REMOTE) { setSaveMsg({ ok: false, text: f.needsApi }); return }
-    const r = await adminCall<{ invoice: InvoiceRec; plans: { cycle: string; nextDue: string }[] }>('invoices', 'POST', '', { snap: out, status, today: isoDate(new Date()) })
-    if (!r.ok) { setSaveMsg({ ok: false, text: f.saveFail }); return }
-    const n = r.data.plans.length
-    setSaveMsg({ ok: true, text: f.saved + (n ? ' ' + f.savedPlans(n) : '') })
-    onSaved(); loadLatest()
+    const sig = JSON.stringify({ ...out, number: '' })
+    const prev = recorded.current.get(out.number)
+    if (prev && prev.sig === sig && RANK[prev.status] >= RANK[status]) { setSaveMsg({ ok: true, text: f.alreadySaved }); return }
+    if (inflight.current.has(out.number)) return
+    inflight.current.add(out.number)
+    try {
+      const r = await adminCall<{ invoice: InvoiceRec; plans: { cycle: string; nextDue: string }[]; duplicate?: boolean }>('invoices', 'POST', '', { snap: out, status, today: isoDate(new Date()) })
+      if (!r.ok) { setSaveMsg({ ok: false, text: f.saveFail }); return }
+      recorded.current.set(out.number, { sig, status })
+      const n = r.data.plans.length
+      setSaveMsg({ ok: true, text: (r.data.duplicate ? f.alreadySaved : f.saved) + (n ? ' ' + f.savedPlans(n) : ''), href: n ? '/recurring/' : undefined })
+      onSaved(); loadLatest()
+      announce('invoices'); if (n) announce('plans')
+    } finally { inflight.current.delete(out.number) }
   }
 
   const download = async (type: 'pdf' | 'png') => {
@@ -419,10 +440,17 @@ function Generator({ services, onSaved, pending, onPendingUsed }: { services: Se
     try { localStorage.removeItem(DRAFT_KEY) } catch { /* nothing stored */ }
   }
 
-  const dateField = (name: string, label: string, value: string, set: (v: string) => void) => (
+  /** The issue date moves the due date along (issue + 1 month) until the due date is edited by hand. */
+  const onIssue = (v: string) => { setIssue(v); if (dueAuto && isValidIso(v)) setDue(addMonths(v, 1)); clearErr('due') }
+  const onDue = (v: string) => { setDue(v); setDueAuto(false) }
+  const dateField = (name: string, label: string, value: string, set: (v: string) => void, hint?: React.ReactNode) => (
     <Field optionalText={f.optional} name={name} label={label + ' *'} error={errs[name]}>
       <input id={name} name={name} type="date" value={value} onChange={e => { set(e.target.value); clearErr(name) }} className={`field ${errs[name] ? 'err' : ''}`} />
+      {hint && <p className="mt-2 text-sm" style={{ color: 'var(--faint)' }}>{hint}</p>}
     </Field>
+  )
+  const dueHint = dueAuto ? f.dueAuto : (
+    <>{f.dueManual}{isValidIso(issue) && <>{' '}<button type="button" onClick={() => { setDue(addMonths(issue, 1)); setDueAuto(true); clearErr('due') }} className="underline underline-offset-4 transition-colors hover:text-[var(--fg)]">{f.dueBack}</button></>}</>
   )
 
   return (
@@ -446,8 +474,8 @@ function Generator({ services, onSaved, pending, onPendingUsed }: { services: Se
             <p id="number-hint" className="mt-2 text-sm" style={{ color: 'var(--faint)' }}>{f.numberHint}</p>
           </Field>
           </div>
-          {kind === 'invoice' ? dateField('issue', f.issue, issue, setIssue) : dateField('paidOn', f.paid, paidOn, setPaidOn)}
-          {kind === 'invoice' && dateField('due', f.due, due, setDue)}
+          {kind === 'invoice' ? dateField('issue', f.issue, issue, onIssue) : dateField('paidOn', f.paid, paidOn, setPaidOn)}
+          {kind === 'invoice' && dateField('due', f.due, due, onDue, dueHint)}
           {kind === 'receipt' && (
             <Field optionalText={f.optional} name="method" label={f.method + ' *'} error={errs.method}>
               <Select id="method" name="method" value={f.methods[methodIdx] ?? ''} options={f.methods} placeholder={f.selectMethod}
@@ -577,7 +605,9 @@ function Generator({ services, onSaved, pending, onPendingUsed }: { services: Se
             <p className="text-right"><span className="t-eyebrow">{kind === 'invoice' ? f.total : c.doc.amountPaid}</span> <span className="ml-3 text-xl font-light tabular-nums">{money(model.totalMinor, cur)}</span></p>
           </div>
           <p className="text-sm" style={{ color: 'var(--faint)' }}>{f.currencyNote(cur)}</p>
-          {kind === 'invoice' && <p className="text-sm" style={{ color: 'var(--faint)' }}>{f.cycleNote}</p>}
+          {kind === 'invoice' && (repeating.length > 0
+            ? <p className="text-sm" role="status" style={{ color: 'var(--muted)' }}><Repeat size={13} className="mr-1.5 inline align-[-2px]" />{f.willRecur(repeating.map(x => f.cycles[x]).join(' · '))}</p>
+            : <p className="text-sm" style={{ color: 'var(--faint)' }}>{f.cycleNote}</p>)}
         </div>
 
         {group(f.gExtra)}
@@ -591,7 +621,7 @@ function Generator({ services, onSaved, pending, onPendingUsed }: { services: Se
         </Field>
 
         {fail && <p role="alert" className="text-sm">↳ {fail}</p>}
-        {saveMsg && <p role="status" className="text-sm" style={saveMsg.ok ? undefined : { color: 'var(--danger)' }}>{saveMsg.ok ? '✓ ' : '↳ '}{saveMsg.text}</p>}
+        {saveMsg && <p role="status" className="text-sm" style={saveMsg.ok ? undefined : { color: 'var(--danger)' }}>{saveMsg.ok ? '✓ ' : '↳ '}{saveMsg.text}{saveMsg.href && <>{' '}<a href={saveMsg.href} className="underline underline-offset-4">{f.openRecurring} →</a></>}</p>}
         <div className="flex flex-wrap gap-3">
           <button type="button" disabled={!!busy} onClick={() => download('pdf')} className="btn btn-solid disabled:opacity-50"><Download size={14} /> {busy === 'pdf' ? c.b.working : c.b.pdf}</button>
           <button type="button" disabled={!!busy} onClick={() => download('png')} className="btn disabled:opacity-50"><Download size={14} /> {busy === 'png' ? c.b.working : c.b.png}</button>

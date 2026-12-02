@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Download, Pencil, Repeat, Search, Trash2 } from 'lucide-react'
-import { BL, money, snapTotal, type BillSnap, type Currency } from '@/lib/billing'
-import { REMOTE, adminCall, type InvoiceRec, type InvoiceStatus } from '@/lib/admin-data'
+import { BL, isoDate, money, snapTotal, type BillSnap, type Currency } from '@/lib/billing'
+import { REMOTE, adminCall, type InvoiceRec, type InvoiceStatus, type Plan } from '@/lib/admin-data'
+import { announce } from '@/lib/admin-bus'
 import { downloadSnap } from '@/lib/billing-doc'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { Dropdown } from '@/components/ui/Dropdown'
@@ -47,7 +48,7 @@ export function BillingHistory({ reloadKey, onOpen }: { reloadKey: number; onOpe
 
   const setRowStatus = async (r: InvoiceRec, next: InvoiceStatus) => {
     const j = await adminCall<{ invoice: InvoiceRec }>('invoices', 'PUT', `?id=${encodeURIComponent(r.id)}`, { status: next })
-    if (j.ok) setRows(l => (l ?? []).map(x => (x.id === r.id ? j.data.invoice : x)))
+    if (j.ok) { setRows(l => (l ?? []).map(x => (x.id === r.id ? j.data.invoice : x))); announce('invoices') }
   }
   const download = async (r: InvoiceRec, type: 'pdf' | 'png') => {
     setBusy(r.id + type); setErr('')
@@ -56,10 +57,23 @@ export function BillingHistory({ reloadKey, onOpen }: { reloadKey: number; onOpe
       if (r.status === 'draft') await setRowStatus(r, 'issued')   // downloading a draft means it is being sent
     } catch { setErr(h.failDl) } finally { setBusy('') }
   }
+  /** Deleting an invoice takes it out of the database, so Finance (money in, unpaid, overdue, draft, top clients) no longer counts it: the
+   *  Finance page is told right away (announce) and reloads its numbers, also when it is open in another tab. If this invoice started a
+   *  recurring plan that is still running, you are asked whether to stop that plan too, so it does not keep billing. */
   const remove = async (r: InvoiceRec) => {
     if (!confirm(h.confirmDelete(r.number))) return
+    setErr('')
     const j = await adminCall('invoices', 'DELETE', `?id=${encodeURIComponent(r.id)}`)
-    if (j.ok) setRows(l => (l ?? []).filter(x => x.id !== r.id))
+    if (!j.ok) { setErr(h.failDelete); return }
+    setRows(l => (l ?? []).filter(x => x.id !== r.id))
+    announce('invoices')
+    if (r.kind !== 'invoice') return
+    const pr = await adminCall<{ plans: Plan[] }>('recurring')
+    const running = pr.ok ? pr.data.plans.filter(p => p.sourceNo === r.number && p.active) : []
+    if (running.length && confirm(h.stopPlansAsk(running.length))) {
+      for (const p of running) await adminCall('recurring', 'PUT', `?id=${encodeURIComponent(p.id)}`, { stop: true, today: isoDate(new Date()) })
+      announce('plans')
+    }
   }
 
   if (!REMOTE) return <p className="max-w-xl text-[1.05rem] leading-[1.8]" style={{ color: 'var(--body-text)' }}>{c.f.needsApi}</p>

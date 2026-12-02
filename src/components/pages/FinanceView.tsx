@@ -1,12 +1,13 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { PageShell } from '@/components/ui/PageShell'
 import { Gate } from '@/components/pages/BillingView'
 import { isUnlocked } from '@/lib/admin-auth'
 import { REMOTE, adminCall, type InvoiceRec, type Plan } from '@/lib/admin-data'
 import { isoDate, money, snapTotal, toMinor, type Currency } from '@/lib/billing'
+import { listen } from '@/lib/admin-bus'
 
 // Finance (/finance/): money in, money still owed and where it comes from, read from the same invoices and recurring plans as Billing.
 // Only invoices are counted (a receipt just confirms an invoice, so adding it too would count the money twice). Amounts in
@@ -43,14 +44,24 @@ function Dashboard() {
   const [cur, setCur] = useState<Currency | null>(null)
   const [range, setRange] = useState(6)
 
+  // Loads the numbers, and loads them again whenever something may have changed: the moment Billing / Recurring / Clients announce a change
+  // (e.g. an invoice deleted from the history), when this tab gets focus back, and every 45 s. So the statistics follow the database.
+  const have = useRef(false)
+  const load = useCallback(async () => {
+    const [a, b] = await Promise.all([adminCall<{ invoices: InvoiceRec[] }>('invoices'), adminCall<{ plans: Plan[] }>('recurring')])
+    if (a.ok) { have.current = true; setRows(a.data.invoices); setErr('') } else if (!have.current) setErr('Cannot reach the server.')
+    if (b.ok) setPlans(b.data.plans)
+  }, [])
   useEffect(() => {
     if (!REMOTE) return
-    ;(async () => {
-      const [a, b] = await Promise.all([adminCall<{ invoices: InvoiceRec[] }>('invoices'), adminCall<{ plans: Plan[] }>('recurring')])
-      if (a.ok) setRows(a.data.invoices); else setErr('Cannot reach the server.')
-      if (b.ok) setPlans(b.data.plans)
-    })()
-  }, [])
+    load()
+    const again = () => { if (document.visibilityState === 'visible') load() }
+    const t = setInterval(again, 45_000)
+    document.addEventListener('visibilitychange', again)
+    window.addEventListener('focus', again)
+    const off = listen(() => load())
+    return () => { clearInterval(t); document.removeEventListener('visibilitychange', again); window.removeEventListener('focus', again); off() }
+  }, [load])
 
   const invoices = useMemo(() => (rows ?? []).filter(r => r.kind === 'invoice'), [rows])
   const currencies = useMemo(() => {

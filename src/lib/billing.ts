@@ -62,11 +62,26 @@ export function money(minor: number, cur: Currency): string {
   return `$${group(String(whole), ',')}.${cents}`
 }
 
+/** Short money for tight spaces: Rp 12.5M, Rp 600K, $1.2K. */
+export function compactMoney(minor: number, cur: Currency): string {
+  const v = cur === 'IDR' ? minor : minor / 100
+  const a = Math.abs(v)
+  const x = a >= 1e9 ? (v / 1e9).toFixed(1) + 'B' : a >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : a >= 1e3 ? (v / 1e3).toFixed(a >= 1e5 ? 0 : 1) + 'K' : String(Math.round(v))
+  return (cur === 'IDR' ? 'Rp ' : '$') + x.replace('.0', '')
+}
+
 /* ── dates ─────────────────────────────────────────────────────────────────────────────────────────────────────── */
 
 const pad = (n: number) => String(n).padStart(2, '0')
 export const isoDate = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 export const addDays = (iso: string, days: number) => { const [y, m, d] = iso.split('-').map(Number); return isoDate(new Date(y, m - 1, d + days)) }
+/** A date `n` months later, same day of the month; a short month clamps to its last day (31 Jan + 1 month = 28 Feb, or 29 in a leap year). */
+export function addMonths(iso: string, n: number): string {
+  const [y, m, d] = iso.split('-').map(Number)
+  const t = new Date(y, m - 1 + n, 1)                                   // first of the target month
+  const last = new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate() // its length
+  return isoDate(new Date(t.getFullYear(), t.getMonth(), Math.min(d, last)))
+}
 export const isValidIso = (iso: string) => /^\d{4}-\d{2}-\d{2}$/.test(iso) && !Number.isNaN(Date.parse(iso))
 export function longDate(iso: string, locale: Locale): string {
   if (!isValidIso(iso)) return ''
@@ -143,12 +158,15 @@ const en = {
       blueprint: { name: 'Blueprint', desc: 'An engineering drawing sheet: measured grid, a toothed flange in section, an isometric building, a stepped shaft, a protractor and dimension lines.' },
       guilloche: { name: 'Guilloché security print', desc: 'The engraved lace of banknotes: round rosettes of overlapping circles and lobed hairline rings, a ring of microprint and crossed line screens that beat into a moiré a scan cannot reproduce.' },
     } as Record<PatternStyle, { name: string; desc: string }>,
-    newNumber: 'Issue a new number', numberHint: 'Issued automatically. Every number is unique and is never used twice.',
+    newNumber: 'Issue a new number', numberHint: 'Issued automatically. Every number is unique and is never used twice. A new one is issued each time this page is opened or refreshed.',
+    dueAuto: 'Set automatically to one month after the issue date. You can change it.', dueManual: 'Set manually.', dueBack: 'Back to 1 month after the issue date',
     total: 'Total', method: 'Payment method', selectMethod: 'Choose a method', methods: ['Bank transfer', 'Cash', 'E-wallet', 'Card', 'Other'],
     reference: 'Invoice reference', referenceHint: 'e.g. INV-20261104-102934-K7QM', payInfo: 'Payment instructions', payInfoHint: 'Bank, account name, account number…', notes: 'Notes',
     optional: 'optional',
     cycle: 'Billing', cycles: { once: 'One-time', daily: 'Daily', monthly: 'Monthly', yearly: 'Yearly' } as Record<Cycle, string>,
     cycleNote: 'Charges set to daily, monthly or yearly are added to Recurring invoices automatically when you download or save this invoice.',
+    willRecur: (list: string) => `Will be added to Recurring invoices (${list}) when you download or save this invoice.`,
+    alreadySaved: 'Already in the billing history. It is recorded once per invoice number, so nothing was added again.', openRecurring: 'Open Recurring invoices',
     linkClient: 'Client from Clients', pickClient: 'Pick a saved client (optional)', clientsLoading: 'Loading clients…', noClients: 'No saved clients yet. Add one on the Clients page.',
     linked: (n: string) => `Linked to ${n}`, unlink: 'Unlink', openClient: 'Open client',
     filled: (x: string) => `Filled from the client: ${x}. Everything stays editable.`, filledNone: 'Nothing matched the form fields.',
@@ -160,7 +178,8 @@ const en = {
     kinds: { invoice: 'Invoice', receipt: 'Receipt' }, cols: { date: 'Date', no: 'No.', client: 'Client', project: 'Project', type: 'Type', period: 'Period', total: 'Total', status: 'Status' },
     download: 'Download', pdf: 'PDF', png: 'PNG', empty: 'No documents yet. Download or save an invoice and it appears here.', noMatch: 'No match.', loading: 'Loading…',
     remove: 'Delete', confirmDelete: (n: string) => `Delete ${n} from the history? The number is not reused.`, recurring: 'Recurring', open: 'Open in form', count: (a: number, b: number) => (a === b ? `${b}` : `${a} / ${b}`),
-    totals: 'Invoiced (listed)', failDl: 'Could not create the file. Try again.',
+    totals: 'Invoiced (listed)', failDl: 'Could not create the file. Try again.', failDelete: 'Could not delete it. Try again.',
+    stopPlansAsk: (n: number) => (n === 1 ? 'This invoice started a recurring plan that is still active. Stop that plan too, so it creates no more invoices?' : `This invoice started ${n} recurring plans that are still active. Stop them too, so they create no more invoices?`),
   },
   e: {
     number: 'Enter a document number.', date: 'Enter a valid date.', client: 'Enter the client name.', method: 'Choose a payment method.',
@@ -202,12 +221,15 @@ const id: typeof en = {
       blueprint: { name: 'Blueprint', desc: 'Lembar gambar teknik: kisi terukur, flensa bergerigi dalam potongan, bangunan isometrik, poros bertingkat, busur derajat, dan garis dimensi.' },
       guilloche: { name: 'Cetak keamanan guilloché', desc: 'Renda ukiran uang kertas: rosette bundar dari lingkaran yang saling tumpang tindih dan cincin garis halus berlobus, cincin microprint, serta layar garis bersilang yang membentuk moiré yang tidak bisa direproduksi pemindai.' },
     },
-    newNumber: 'Terbitkan nomor baru', numberHint: 'Diterbitkan otomatis. Setiap nomor unik dan tidak pernah dipakai dua kali.',
+    newNumber: 'Terbitkan nomor baru', numberHint: 'Diterbitkan otomatis. Setiap nomor unik dan tidak pernah dipakai dua kali. Nomor baru dibuat setiap halaman ini dibuka atau di-refresh.',
+    dueAuto: 'Otomatis 1 bulan setelah tanggal terbit. Bisa diubah.', dueManual: 'Diatur manual.', dueBack: 'Kembali ke 1 bulan setelah tanggal terbit',
     total: 'Total', method: 'Metode pembayaran', selectMethod: 'Pilih metode', methods: ['Transfer bank', 'Tunai', 'E-wallet', 'Kartu', 'Lainnya'],
     reference: 'Referensi invoice', referenceHint: 'mis. INV-20261104-102934-K7QM', payInfo: 'Instruksi pembayaran', payInfoHint: 'Bank, nama rekening, nomor rekening…', notes: 'Catatan',
     optional: 'opsional',
     cycle: 'Penagihan', cycles: { once: 'Sekali bayar', daily: 'Harian', monthly: 'Bulanan', yearly: 'Tahunan' },
     cycleNote: 'Biaya yang diset harian, bulanan, atau tahunan otomatis masuk ke Recurring invoices saat invoice ini diunduh atau disimpan.',
+    willRecur: (list: string) => `Akan masuk ke Recurring invoices (${list}) saat invoice ini diunduh atau disimpan.`,
+    alreadySaved: 'Sudah ada di riwayat billing. Dicatat satu kali per nomor invoice, jadi tidak ditambahkan lagi.', openRecurring: 'Buka Recurring invoices',
     linkClient: 'Klien dari Clients', pickClient: 'Pilih klien tersimpan (opsional)', clientsLoading: 'Memuat klien…', noClients: 'Belum ada klien tersimpan. Tambahkan di halaman Clients.',
     linked: (n: string) => `Terhubung ke ${n}`, unlink: 'Lepas', openClient: 'Buka klien',
     filled: (x: string) => `Terisi dari klien: ${x}. Semua tetap bisa diedit.`, filledNone: 'Tidak ada data klien yang cocok dengan kolom formulir.',
@@ -219,7 +241,8 @@ const id: typeof en = {
     kinds: { invoice: 'Invoice', receipt: 'Kwitansi' }, cols: { date: 'Tanggal', no: 'No.', client: 'Klien', project: 'Proyek', type: 'Jenis', period: 'Periode', total: 'Total', status: 'Status' },
     download: 'Unduh', pdf: 'PDF', png: 'PNG', empty: 'Belum ada dokumen. Unduh atau simpan invoice dan akan muncul di sini.', noMatch: 'Tidak ada yang cocok.', loading: 'Memuat…',
     remove: 'Hapus', confirmDelete: (n: string) => `Hapus ${n} dari riwayat? Nomornya tidak dipakai ulang.`, recurring: 'Recurring', open: 'Buka di formulir', count: (a: number, b: number) => (a === b ? `${b}` : `${a} / ${b}`),
-    totals: 'Ditagihkan (ditampilkan)', failDl: 'Gagal membuat file. Coba lagi.',
+    totals: 'Ditagihkan (ditampilkan)', failDl: 'Gagal membuat file. Coba lagi.', failDelete: 'Gagal menghapus. Coba lagi.',
+    stopPlansAsk: (n: number) => (n === 1 ? 'Invoice ini memulai satu rencana recurring yang masih aktif. Hentikan juga rencana itu agar tidak membuat invoice lagi?' : `Invoice ini memulai ${n} rencana recurring yang masih aktif. Hentikan juga semuanya agar tidak membuat invoice lagi?`),
   },
   e: {
     number: 'Isi nomor dokumen.', date: 'Isi tanggal yang valid.', client: 'Isi nama klien.', method: 'Pilih metode pembayaran.',

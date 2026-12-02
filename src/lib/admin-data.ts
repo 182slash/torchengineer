@@ -24,6 +24,8 @@ export type Plan = {
   clientId: string; client: BillSnap['client']; typeName: string; projectName: string; cur: BillSnap['cur']; locale: BillSnap['locale']
   cycle: Exclude<Cycle, 'once'>; lines: { desc: string; price: string }[]; dueDays: number
   startDate: string; anchorDay: number; nextDue: string; active: boolean; generated: number; lastRun: string
+  /** Ended for good with the Stop button: creates nothing from the next period on until it is restarted. (A paused plan is just active:false.) */
+  stopped?: boolean; stoppedAt?: string
   payInfo: string; notes: string; pattern: BillSnap['pattern']; sourceNo: string
 }
 

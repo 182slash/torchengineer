@@ -1,16 +1,20 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Pause, Play, Repeat, Trash2 } from 'lucide-react'
+import { Repeat } from 'lucide-react'
 import { PageShell } from '@/components/ui/PageShell'
 import { Gate } from '@/components/pages/BillingView'
 import { isUnlocked } from '@/lib/admin-auth'
 import { REMOTE, adminCall, type Plan } from '@/lib/admin-data'
-import { isoDate, money, toMinor, type Currency } from '@/lib/billing'
+import { isoDate, money, type Currency } from '@/lib/billing'
+import { announce } from '@/lib/admin-bus'
 import { Dropdown } from '@/components/ui/Dropdown'
+import { CYCLE_NAME, PlanActions, STATE_LABEL, planState, planTotal } from '@/components/pages/PlanEditor'
 
 // Recurring invoices: plans are created by the Billing page (a charge set to Daily / Monthly / Yearly, then Download or Save draft).
 // Opening this page asks the server to write a DRAFT invoice for every period that has come due, so the history is always up to date.
+// Each plan can be edited (Edit), paused / resumed, STOPPED (no more invoices from the next period on; Restart brings it back) or deleted. The same
+// editor and buttons are on the client cards (Clients page): it is one record, so a change in either place shows in the other and in Finance.
 
 export function RecurringView() {
   const [auth, setAuth] = useState<'check' | 'locked' | 'open'>('check')
@@ -22,8 +26,6 @@ export function RecurringView() {
   )
 }
 
-const CYCLE_NAME: Record<Plan['cycle'], string> = { daily: 'Daily', monthly: 'Monthly', yearly: 'Yearly' }
-const planTotal = (p: Plan) => p.lines.reduce((a, l) => a + toMinor(l.price, p.cur), 0)
 const fmt = (iso: string) => (iso ? new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '')
 const daysUntil = (iso: string) => Math.round((Date.parse(iso + 'T00:00:00') - Date.parse(isoDate(new Date()) + 'T00:00:00')) / 86400000)
 /** Roughly what one plan brings in per month, so plans with different periods can be added up. */
@@ -47,7 +49,7 @@ function Plans() {
     ran.current = true
     ;(async () => {
       const run = await adminCall<{ created: { number: string; issue: string }[] }>('recurring', 'POST', `?action=run&today=${isoDate(new Date())}`)
-      if (run.ok) setMade(run.data.created)
+      if (run.ok) { setMade(run.data.created); if (run.data.created.length) announce('invoices') }
       await load()
     })()
   }, [load])
@@ -56,13 +58,10 @@ function Plans() {
     setBusy(p.id)
     const r = await adminCall<{ plan: Plan }>('recurring', 'PUT', `?id=${encodeURIComponent(p.id)}`, body)
     setBusy('')
-    if (r.ok) setPlans(l => (l ?? []).map(x => (x.id === p.id ? r.data.plan : x))); else setErr('Could not save the change.')
+    if (r.ok) { setPlans(l => (l ?? []).map(x => (x.id === p.id ? r.data.plan : x))); announce('plans') } else setErr('Could not save the change.')
   }
-  const remove = async (p: Plan) => {
-    if (!confirm(`Delete the ${CYCLE_NAME[p.cycle].toLowerCase()} plan for ${p.client.name}? Invoices already created are kept.`)) return
-    const r = await adminCall('recurring', 'DELETE', `?id=${encodeURIComponent(p.id)}`)
-    if (r.ok) setPlans(l => (l ?? []).filter(x => x.id !== p.id))
-  }
+  const changed = (p: Plan) => setPlans(l => (l ?? []).map(x => (x.id === p.id ? p : x)))
+  const removed = (id: string) => setPlans(l => (l ?? []).filter(x => x.id !== id))
 
   const active = useMemo(() => (plans ?? []).filter(p => p.active), [plans])
   const monthly = useMemo(() => {
@@ -85,7 +84,7 @@ function Plans() {
       {err && <p className="text-sm" role="alert" style={{ color: 'var(--danger)' }}>{err}</p>}
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <Stat label="Active plans" value={String(active.length)} sub={plans ? `${plans.length - active.length} paused` : ''} />
+        <Stat label="Active plans" value={String(active.length)} sub={plans ? `${plans.filter(p => !p.active && !p.stopped).length} paused · ${plans.filter(p => p.stopped).length} stopped` : ''} />
         <Stat label="Est. per month" value={Object.keys(monthly).length ? (Object.entries(monthly) as [Currency, number][]).map(([c, n]) => money(Math.round(n), c)).join(' · ') : '—'} sub="Yearly ÷ 12, daily × 30" />
         <Stat label="Next due" value={active.length ? fmt([...active].sort((a, b) => a.nextDue.localeCompare(b.nextDue))[0].nextDue) : '—'} sub={active.length ? (() => { const n = daysUntil([...active].sort((a, b) => a.nextDue.localeCompare(b.nextDue))[0].nextDue); return n < 0 ? `${-n} days overdue` : n === 0 ? 'today' : `in ${n} days` })() : ''} />
       </div>
@@ -117,18 +116,15 @@ function Plans() {
                     <td className="px-3 py-3">{p.projectName || <span style={{ color: 'var(--faint)' }}>—</span>}{p.typeName && <span className="block text-xs" style={{ color: 'var(--faint)' }}>{p.typeName}</span>}</td>
                     <td className="px-3 py-3 text-xs" style={{ color: 'var(--muted)' }}>{p.lines.map(l => l.desc).join(', ')}</td>
                     <td className="whitespace-nowrap px-3 py-3">
-                      <Dropdown compact className="!w-32" label="Period" value={p.cycle} disabled={busy === p.id} options={(Object.keys(CYCLE_NAME) as Plan['cycle'][]).map(c => ({ value: c, label: CYCLE_NAME[c] }))} onChange={v => patch(p, { cycle: v })} />
+                      <Dropdown compact className="!w-32" label="Period" value={p.cycle} disabled={busy === p.id || !!p.stopped} options={(Object.keys(CYCLE_NAME) as Plan['cycle'][]).map(c => ({ value: c, label: CYCLE_NAME[c] }))} onChange={v => patch(p, { cycle: v })} />
                     </td>
                     <td className="whitespace-nowrap px-3 py-3 text-right tabular-nums">{money(planTotal(p), p.cur)}</td>
                     <td className="whitespace-nowrap px-3 py-3">
-                      <input type="date" value={p.nextDue} disabled={busy === p.id} onChange={e => e.target.value && patch(p, { nextDue: e.target.value })} aria-label="Next invoice date" className="field !w-40 !py-1.5 text-sm" />
-                      <span className="mt-1 block text-xs" style={{ color: n < 0 ? 'var(--danger)' : 'var(--faint)' }}>{!p.active ? 'paused' : n < 0 ? `${-n} days overdue` : n === 0 ? 'due today' : `in ${n} day${n === 1 ? '' : 's'}`} · {p.generated} created</span>
+                      <input type="date" value={p.nextDue} disabled={busy === p.id || !!p.stopped} onChange={e => e.target.value && patch(p, { nextDue: e.target.value })} aria-label="Next invoice date" className="field !w-40 !py-1.5 text-sm" />
+                      <span className="mt-1 block text-xs" style={{ color: n < 0 ? 'var(--danger)' : 'var(--faint)' }}>{p.stopped ? 'stopped' : !p.active ? 'paused' : n < 0 ? `${-n} days overdue` : n === 0 ? 'due today' : `in ${n} day${n === 1 ? '' : 's'}`} · {p.generated} created</span>
                     </td>
-                    <td className="whitespace-nowrap px-3 py-3"><span className="inline-flex items-center gap-1.5"><Repeat size={12} />{p.active ? 'Active' : 'Paused'}</span></td>
-                    <td className="whitespace-nowrap px-3 py-3 text-right">
-                      <button type="button" onClick={() => patch(p, { active: !p.active })} disabled={busy === p.id} className="btn !px-2.5 !py-2" aria-label={p.active ? 'Pause plan' : 'Resume plan'} title={p.active ? 'Pause' : 'Resume'}>{p.active ? <Pause size={13} /> : <Play size={13} />}</button>{' '}
-                      <button type="button" onClick={() => remove(p)} className="btn !px-2.5 !py-2" aria-label="Delete plan" title="Delete"><Trash2 size={13} /></button>
-                    </td>
+                    <td className="whitespace-nowrap px-3 py-3"><span className="inline-flex items-center gap-1.5"><Repeat size={12} />{STATE_LABEL[planState(p)]}</span></td>
+                    <td className="whitespace-nowrap px-3 py-3 text-right"><PlanActions plan={p} onChange={changed} onRemoved={removed} /></td>
                   </tr>
                 )
               })}
@@ -136,7 +132,7 @@ function Plans() {
           </table>
         </div>
       )}
-      <p className="text-xs" style={{ color: 'var(--faint)' }}>Invoices are created as <b>Draft</b> with the plan&apos;s client, project and charges. Review, then download or send them from the billing history. To change the amount or the charges, save the invoice again on the Billing page.</p>
+      <p className="text-xs" style={{ color: 'var(--faint)' }}>Invoices are created as <b>Draft</b> with the plan&apos;s client, project and charges. Review, then download or send them from the billing history. Use <b>Edit</b> to change the period, the amount or the charges (the same editor is on the client&apos;s card in <a href="/clients/" className="underline underline-offset-4">Clients</a>). <b>Stop</b> ends a plan: it creates nothing from the next period on, and <b>Restart</b> brings it back from the next future date, without billing the periods it missed.</p>
     </div>
   )
 }

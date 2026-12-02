@@ -7,8 +7,10 @@ import { Gate } from '@/components/pages/BillingView'
 import { authHeaders, isUnlocked, lock } from '@/lib/admin-auth'
 import { READS_URL } from '@/lib/reads'
 import { CLIENT_STORE, STATUSES, adminCall, noteClientIds, type Client, type ClientStatus as Status, type InvoiceRec, type NoteRec, type Plan } from '@/lib/admin-data'
-import { money, snapTotal, toMinor, type Currency } from '@/lib/billing'
+import { money, snapTotal, type Currency } from '@/lib/billing'
+import { announce } from '@/lib/admin-bus'
 import { Dropdown } from '@/components/ui/Dropdown'
+import { CYCLE_NAME, PlanActions, STATE_LABEL, fmtDay, planState, planTotal } from '@/components/pages/PlanEditor'
 
 const STORE = CLIENT_STORE      // legacy / fallback local storage
 const REMOTE = !!READS_URL
@@ -117,10 +119,18 @@ function Manager() {
     formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
   const remove = async (c: Client) => {
-    if (!confirm(`Delete ${c.name}?`)) return
-    if (REMOTE) { const j = await call('DELETE', `?id=${encodeURIComponent(c.id)}`); if (!j) return; setList(l => l.filter(x => x.id !== c.id)) }
-    else saveLocal(list.filter(x => x.id !== c.id))
+    const running = links?.plans.filter(p => p.clientId === c.id && p.active).length ?? 0
+    if (!confirm(running ? `Delete ${c.name}?\n\nTheir ${running} active recurring plan${running === 1 ? ' is' : 's are'} stopped, so no more invoices are created for them.` : `Delete ${c.name}?`)) return
+    if (REMOTE) {
+      const j = await call('DELETE', `?id=${encodeURIComponent(c.id)}`); if (!j) return
+      setList(l => l.filter(x => x.id !== c.id))
+      setLinks(l => l && { ...l, plans: l.plans.map(p => (p.clientId === c.id ? { ...p, active: false, stopped: true } : p)) })
+      announce('clients'); announce('plans')
+    } else saveLocal(list.filter(x => x.id !== c.id))
   }
+  /** A plan was edited, paused, stopped or restarted in a client card: keep the list the cards read from in step (the database already has it). */
+  const planChanged = (p: Plan) => setLinks(l => l && { ...l, plans: l.plans.map(x => (x.id === p.id ? p : x)) })
+  const planRemoved = (id: string) => setLinks(l => l && { ...l, plans: l.plans.filter(x => x.id !== id) })
   const cancel = () => { setForm(EMPTY); setEditing(null); setErr('') }
 
   const exportJson = () => {
@@ -207,7 +217,7 @@ function Manager() {
           <div className="grid gap-6 md:grid-cols-2">
             {shown.map(c => <IdCard key={c.id} c={c} flash={flash === c.id} links={links && {
               notes: links.notes.filter(n => noteClientIds(n, list).includes(c.id)), invoices: links.invoices.filter(x => x.clientId === c.id), plans: links.plans.filter(x => x.clientId === c.id),
-            }} onEdit={() => edit(c)} onDelete={() => remove(c)} />)}
+            }} onEdit={() => edit(c)} onDelete={() => remove(c)} onPlan={planChanged} onPlanGone={planRemoved} />)}
           </div>
         )}
         <p className="mt-8 text-xs" style={{ color: 'var(--faint)' }}>{REMOTE ? 'Stored in your database (Neon) via the reads-api.' : 'Saved in this browser only (reads-api not configured). Use Export to back up.'}</p>
@@ -232,7 +242,7 @@ type Connected = { notes: NoteRec[]; invoices: InvoiceRec[]; plans: Plan[] }
 const STATUS_TEXT = { draft: 'Draft', issued: 'Issued', paid: 'Paid' } as const
 
 /** "Connected": everything in Notes, Billing and Recurring that points at this client, each item a link to where it lives. */
-function ConnectedPanel({ c, links }: { c: Client; links: Connected }) {
+function ConnectedPanel({ c, links, onPlan, onPlanGone }: { c: Client; links: Connected; onPlan: (p: Plan) => void; onPlanGone: (id: string) => void }) {
   const bills = links.invoices.filter(i => i.kind === 'invoice')
   const sum = (list: InvoiceRec[]) => { const t: Partial<Record<Currency, number>> = {}; for (const i of list) t[i.snap.cur] = (t[i.snap.cur] ?? 0) + snapTotal(i.snap); return (Object.entries(t) as [Currency, number][]).map(([cur, n]) => money(n, cur)).join(' · ') }
   const owed = bills.filter(i => i.status === 'issued')
@@ -253,7 +263,25 @@ function ConnectedPanel({ c, links }: { c: Client; links: Connected }) {
         </div>
         <div>
           <p className="flex items-center gap-1.5 font-medium"><Repeat size={13} /> Recurring <span className="tabular-nums" style={{ color: 'var(--faint)' }}>{links.plans.length}</span></p>
-          <ul className="mt-1">{links.plans.slice(0, 3).map(p => <li key={p.id} className={row}><a href="/recurring/" className="truncate underline-offset-2 hover:underline">{p.cycle[0].toUpperCase() + p.cycle.slice(1)} · {money(p.lines.reduce((a, l) => a + toMinor(l.price, p.cur), 0), p.cur)}</a><span className="t-eyebrow shrink-0">{p.active ? 'Active' : 'Paused'}</span></li>)}</ul>
+          {/* each plan can be edited here (period, amount, charges, dates) or paused / stopped / deleted: it is the same record the Recurring page and Finance read */}
+          <ul className="mt-2 space-y-3">
+            {links.plans.map(p => {
+              const st = planState(p)
+              return (
+                <li key={p.id} className="rounded-lg border p-3" style={{ borderColor: 'var(--line)' }}>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="min-w-0 truncate font-medium" style={{ opacity: st === 'active' ? 1 : 0.6 }}>{CYCLE_NAME[p.cycle]} · <span className="tabular-nums">{money(planTotal(p), p.cur)}</span></span>
+                    <span className="t-eyebrow shrink-0 rounded-full border px-2 py-0.5" style={{ borderColor: st === 'active' ? 'var(--line-strong)' : 'var(--line)', color: st === 'active' ? 'var(--fg)' : 'var(--faint)' }}>{STATE_LABEL[st]}</span>
+                  </div>
+                  <p className="mt-1 truncate text-xs" style={{ color: 'var(--faint)' }}>
+                    {p.projectName || p.lines.map(l => l.desc).join(', ')} · {st === 'stopped' ? `stopped ${fmtDay(p.stoppedAt || '') || ''}`.trim() : st === 'paused' ? 'paused' : `next ${fmtDay(p.nextDue)}`}
+                  </p>
+                  <div className="mt-3"><PlanActions plan={p} labels onChange={onPlan} onRemoved={onPlanGone} /></div>
+                </li>
+              )
+            })}
+          </ul>
+          {links.plans.length > 0 && <a href="/recurring/" className="mt-2 inline-block text-xs underline underline-offset-4" style={{ color: 'var(--muted)' }}>All recurring invoices</a>}
         </div>
       </div>
       {bills.length > 0 && <p className="mt-4 border-t pt-3 text-xs" style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}>Invoiced {sum(bills)}{owed.length > 0 && <> · <b>Outstanding {sum(owed)}</b></>}</p>}
@@ -265,7 +293,7 @@ function ConnectedPanel({ c, links }: { c: Client; links: Connected }) {
   )
 }
 
-function IdCard({ c, links, flash, onEdit, onDelete }: { c: Client; links: Connected | null; flash: boolean; onEdit: () => void; onDelete: () => void }) {
+function IdCard({ c, links, flash, onEdit, onDelete, onPlan, onPlanGone }: { c: Client; links: Connected | null; flash: boolean; onEdit: () => void; onDelete: () => void; onPlan: (p: Plan) => void; onPlanGone: (id: string) => void }) {
   const rows: [string, string][] = [
     ['Project', c.project], ['Domain', c.domain], ['Service', c.service], ['Phone', c.phone], ['Email', c.email], ['Address', c.address], ['Since', fmtDate(c.startDate)],
   ]
@@ -294,7 +322,7 @@ function IdCard({ c, links, flash, onEdit, onDelete }: { c: Client; links: Conne
         ))}
       </dl>
       {c.notes && <p className="mx-5 mb-4 rounded-lg border px-3 py-2 text-xs" style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}>{c.notes}</p>}
-      {links && <ConnectedPanel c={c} links={links} />}
+      {links && <ConnectedPanel c={c} links={links} onPlan={onPlan} onPlanGone={onPlanGone} />}
       <div className="mt-auto flex items-center justify-between border-t px-5 py-3" style={{ borderColor: 'var(--line)' }}>
         <span aria-hidden className="h-6 w-40 max-w-[50%]" style={{ background: 'repeating-linear-gradient(90deg, var(--fg) 0 2px, transparent 2px 4px, var(--fg) 4px 5px, transparent 5px 9px)', opacity: 0.55 }} />
         <span className="flex gap-2">

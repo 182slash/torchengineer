@@ -164,6 +164,19 @@ function QuickReply() {
     setSave({ s: 'saving' })
     if (await persist(next)) { setSaved(next); setSave({ s: 'ok', at: timeNow() }) } else setSave({ s: 'fail' })
   }
+  /** Templates that were saved earlier keep the wording they were saved with. This swaps every built-in that differs from the current built-in wording
+   *  (the straight-shooter version) for the current one. Your own templates are not touched, and deleted built-ins stay deleted. */
+  const refreshBuiltins = async () => {
+    if (!window.confirm(`Replace the wording of ${outdated} built-in template${outdated > 1 ? 's' : ''} with the current straight-shooter version?\n\nYour own templates are not touched. Any edits you made to those built-ins are overwritten.`)) return
+    const byId = new Map(DEFAULTS.map(d => [d.id, d]))
+    const next = saved.map(t => (t.builtin && byId.has(t.builtin) ? { ...byId.get(t.builtin)! } : t))
+    setSave({ s: 'saving' })
+    if (await persist(next)) {
+      setSaved(next); setSave({ s: 'ok', at: timeNow() })
+      const cur = next.find(t => t.id === sel)
+      if (cur && !isNew) setDraft(cur)
+    } else setSave({ s: 'fail' })
+  }
   const insert = (key: string) => {
     const el = bodyRef.current, tag = `{${key}}`
     const a = el?.selectionStart ?? draft.body.length, b = el?.selectionEnd ?? draft.body.length
@@ -181,6 +194,7 @@ function QuickReply() {
   const filled = fillText(draft.body, vals)
   const missing = placeholdersIn(filled)
   const label = (k: string) => PLACEHOLDERS.find(p => p.key === k)?.label ?? k
+  const outdated = useMemo(() => saved.filter(t => { const d = t.builtin ? DEFAULTS.find(x => x.id === t.builtin) : undefined; return !!d && (d.body !== t.body || d.title !== t.title || d.category !== t.category) }).length, [saved])
   const missingBuiltins = DEFAULTS.filter(d => !saved.some(t => t.builtin === d.id)).length
   const hasBuiltin = !!draft.builtin && DEFAULTS.some(d => d.id === draft.builtin)
   const builtinChanged = hasBuiltin && (() => { const b = DEFAULTS.find(d => d.id === draft.builtin)!; return b.body !== draft.body || b.title !== draft.title })()
@@ -233,6 +247,7 @@ function QuickReply() {
           ))}
           {!list.length && !isNew && <li className="px-4 py-6 text-sm" style={{ color: 'var(--faint)' }}>No templates match.</li>}
         </ul>
+        {outdated > 0 && <button type="button" className="btn tool-sm w-full" onClick={refreshBuiltins} disabled={save.s === 'saving'}><RotateCcw size={14} /> Update {outdated} built-in{outdated > 1 ? 's' : ''} to the new wording</button>}
         {missingBuiltins > 0 && <button type="button" className="btn tool-sm w-full" onClick={restoreMissing} disabled={save.s === 'saving'}><RotateCcw size={14} /> Restore {missingBuiltins} deleted built-in{missingBuiltins > 1 ? 's' : ''}</button>}
       </aside>
 
