@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react'
 import { ArrowUpRight, Download, Lock as LockIcon, type LucideIcon } from 'lucide-react'
 import { PageShell } from '@/components/ui/PageShell'
 import { WatchtowerBackdrop } from '@/components/ui/WatchtowerBackdrop'
-import { Brackets, WtScrollRail, WtTelemetry, cardReadouts, useDesktopHud, useTelemetry } from '@/components/ui/WatchtowerHud'
+import { WtDashboard } from '@/components/ui/WatchtowerDash'
+import { Brackets, WtScrollRail, cardReadouts, useDesktopHud, useTelemetry } from '@/components/ui/WatchtowerHud'
 import { Gate } from '@/components/pages/BillingView'
 import { isUnlocked, lock } from '@/lib/admin-auth'
 import { FROM_CC_KEY } from '@/components/ui/BackToCommand'
@@ -27,8 +28,9 @@ export function WatchtowerView() {
   useEffect(() => {
     setAuth(isUnlocked() ? 'open' : 'locked')
   }, [])
+  const dash = useDesktopHud()   // desktop (1024 px and wider): the dashboard layout; phones and tablets keep the cards
   return (
-    <PageShell pageClass="wt-page" narrow={auth !== 'open'} eyebrow="Admin" title="WatchTower" backdrop={<WatchtowerBackdrop />} pinnedHead={auth === 'open' ? <><Bar /><Alerts /></> : undefined} scrollRail={auth === 'open' ? <WtScrollRail /> : undefined}>
+    <PageShell pageClass={`wt-page${dash && auth === 'open' ? ' wt-dash' : ''}`} narrow={auth !== 'open'} eyebrow="Admin" title="WatchTower" backdrop={<WatchtowerBackdrop />} pinnedHead={auth === 'open' ? <><Bar /><Alerts /></> : undefined} scrollRail={auth === 'open' ? <WtScrollRail /> : undefined}>
       {auth === 'open' ? <Hub /> : auth === 'locked' ? <Gate onOpen={() => setAuth('open')} /> : null}
     </PageShell>
   )
@@ -112,9 +114,8 @@ function Hub() {
   const ro = hud ? cardReadouts(tel) : {}
   return (
     <section className={hud ? 'hd-on' : undefined}>
-      {hud && <WtTelemetry t={tel} />}
-      {hud && <p className="hd-sec t-eyebrow"><span>Modules</span><span>{String(SHORTCUTS.length).padStart(2, '0')}</span></p>}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" style={{ gridAutoFlow: 'dense' }}>
+      {hud && <WtDashboard t={tel} onGo={() => { try { sessionStorage.setItem(FROM_CC_KEY, '1') } catch { /* ignore */ } }} />}
+      {!hud && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" style={{ gridAutoFlow: 'dense' }}>
         {SHORTCUTS.map(({ href, label, note, Icon, pulse }, i) => { const wide = wides[i]; return (
           <a key={href} href={href} onPointerMove={onMove}
             onClick={() => { try { sessionStorage.setItem(FROM_CC_KEY, '1') } catch { /* ignore */ } }}
@@ -138,7 +139,7 @@ function Hub() {
             </span>
           </a>
         )})}
-      </div>
+      </div>}
     </section>
   )
 }
