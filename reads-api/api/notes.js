@@ -19,7 +19,11 @@ const clean = raw => {
 }
 
 const shape = r => {
-  const d = decryptJson(r.enc)
+  let d
+  try { d = decryptJson(r.enc) } catch (err) {   // one note that cannot be read (older key, damaged row) must not break the whole list
+    console.error('note unreadable', r.id, err?.message)
+    d = { title: 'Unreadable note', body: 'This note could not be decrypted (encryption key changed or data damaged). It is still stored; restore the original NOTES_ENCRYPTION_KEY to read it.', clientIds: [] }
+  }
   return { id: r.id, title: d.title, body: d.body, clientIds: Array.isArray(d.clientIds) ? d.clientIds : [], pinned: r.pinned, createdAt: new Date(r.created_at).toISOString(), updatedAt: new Date(r.updated_at).toISOString() }
 }
 

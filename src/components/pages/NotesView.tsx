@@ -54,7 +54,7 @@ function Notes() {
         body: body === undefined ? undefined : JSON.stringify(body),
       })
       if (r.status === 401) { lock(); window.location.reload(); return null }   // session expired: back to the login
-      if (!r.ok) { const j = await r.json().catch(() => null); setErr(j?.error && j.error.includes('NOTES_ENCRYPTION_KEY') ? 'Server is missing NOTES_ENCRYPTION_KEY (see reads-api/README.md).' : `Server error (${r.status}).`); return null }
+      if (!r.ok) { const j = await r.json().catch(() => null); setErr(j?.error && j.error.includes('NOTES_ENCRYPTION_KEY') ? 'Server is missing NOTES_ENCRYPTION_KEY (see reads-api/README.md).' : `Server error (${r.status})${j?.error ? `: ${j.error}` : ''}.`); return null }
       setErr('')
       return await r.json()
     } catch { setErr('Cannot reach the server.'); return null }

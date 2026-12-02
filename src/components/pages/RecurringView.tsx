@@ -98,7 +98,7 @@ function Plans() {
         </div>
       ) : (
         <div className="overflow-x-auto rounded-2xl border" style={{ borderColor: 'var(--line)' }}>
-          <table className="w-full min-w-[900px] border-collapse text-sm">
+          <table className="w-full min-w-[1120px] border-collapse text-sm">
             <thead>
               <tr className="border-b" style={{ borderColor: 'var(--line)' }}>
                 {['Client', 'Project', 'Charges', 'Period', 'Amount', 'Next invoice', 'Status', ''].map((h, i) => <th key={i} className={`whitespace-nowrap px-3 py-3 text-left font-normal t-eyebrow ${h === 'Amount' ? 'text-right' : ''}`}>{h}</th>)}
@@ -109,12 +109,12 @@ function Plans() {
                 const n = daysUntil(p.nextDue)
                 return (
                   <tr key={p.id} className="border-b align-middle last:border-0" style={{ borderColor: 'var(--line)', opacity: p.active ? 1 : 0.55 }}>
-                    <td className="px-3 py-3">
+                    <td className="min-w-[10rem] px-3 py-3">
                       {p.clientId ? <a href={`/clients/?open=${encodeURIComponent(p.clientId)}`} className="font-medium underline-offset-2 hover:underline">{p.client.name}</a> : <span className="font-medium">{p.client.name}</span>}
                       {p.client.company && <span className="block text-xs" style={{ color: 'var(--faint)' }}>{p.client.company}</span>}
                     </td>
-                    <td className="px-3 py-3">{p.projectName || <span style={{ color: 'var(--faint)' }}>—</span>}{p.typeName && <span className="block text-xs" style={{ color: 'var(--faint)' }}>{p.typeName}</span>}</td>
-                    <td className="px-3 py-3 text-xs" style={{ color: 'var(--muted)' }}>{p.lines.map(l => l.desc).join(', ')}</td>
+                    <td className="min-w-[10rem] px-3 py-3">{p.projectName || <span style={{ color: 'var(--faint)' }}>—</span>}{p.typeName && <span className="block text-xs" style={{ color: 'var(--faint)' }}>{p.typeName}</span>}</td>
+                    <td className="min-w-[12rem] px-3 py-3 text-xs" style={{ color: 'var(--muted)' }}>{p.lines.map(l => l.desc).join(', ')}</td>
                     <td className="whitespace-nowrap px-3 py-3">
                       <Dropdown compact className="!w-32" label="Period" value={p.cycle} disabled={busy === p.id || !!p.stopped} options={(Object.keys(CYCLE_NAME) as Plan['cycle'][]).map(c => ({ value: c, label: CYCLE_NAME[c] }))} onChange={v => patch(p, { cycle: v })} />
                     </td>
@@ -124,7 +124,7 @@ function Plans() {
                       <span className="mt-1 block text-xs" style={{ color: n < 0 ? 'var(--danger)' : 'var(--faint)' }}>{p.stopped ? 'stopped' : !p.active ? 'paused' : n < 0 ? `${-n} days overdue` : n === 0 ? 'due today' : `in ${n} day${n === 1 ? '' : 's'}`} · {p.generated} created</span>
                     </td>
                     <td className="whitespace-nowrap px-3 py-3"><span className="inline-flex items-center gap-1.5"><Repeat size={12} />{STATE_LABEL[planState(p)]}</span></td>
-                    <td className="whitespace-nowrap px-3 py-3 text-right"><PlanActions plan={p} onChange={changed} onRemoved={removed} /></td>
+                    <td className="whitespace-nowrap px-3 py-3 text-right"><div className="[&>span]:!flex-nowrap [&>span]:!justify-end"><PlanActions plan={p} onChange={changed} onRemoved={removed} /></div></td>
                   </tr>
                 )
               })}
