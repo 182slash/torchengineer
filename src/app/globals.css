@@ -2072,8 +2072,7 @@ html[data-theme='light'] .ti-card:hover, html[data-theme='light'] .ti-card:focus
    WatchtowerView then adds the class "wt-dash" to the page). Phones and tablets keep the cards. Colours: the theme's ink for everything, plus two
    accents scoped to this layout (--wd-cy readout cyan, --wd-red alert red) that have their own light-mode values. Kept at the END of this file so it
    wins over the installed-app rules above at equal specificity. */
-.wt-page.wt-dash { --wd-cy: #a8ece4; --wd-red: #e0716a; --wd-pn: rgba(var(--ink), .035); --wd-ln: rgba(var(--ink), .16); }
-:root[data-theme='light'] .wt-page.wt-dash { --wd-cy: #0a6b63; --wd-red: #b8382f; }
+.wt-page.wt-dash { --wd-cy: var(--fg); --wd-red: var(--fg); --wd-pn: rgba(var(--ink), .035); --wd-ln: rgba(var(--ink), .16); }
 
 /* page frame: full width, compact heading on one row (the pinned bar keeps working) */
 html .wt-page.wt-dash.ps-pinned .ps-main { max-width: none; padding-top: 5.1rem; }
@@ -2268,20 +2267,64 @@ html .wt-page.wt-dash.ps-pinned .ps-scroll > div { padding-top: .8rem; padding-b
 .wd-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 0; padding: 0; list-style: none; }
 .wd-tools li { animation: wd-slide .55s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i) * 60ms + 250ms); }
 @keyframes wd-slide { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
-.wd-tools a { position: relative; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px 0 4px; overflow: hidden; border: 1px solid var(--wd-ln); background: rgba(var(--ink), .03); color: var(--fg); text-decoration: none; isolation: isolate; transition: border-color .25s, color .25s; }
-.wd-tools a::before { /* hover fill, sweeps in from the left */
-  content: ''; position: absolute; inset: 0; z-index: -1; background: var(--fg); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
-.wd-tools a::after { /* idle shimmer: a faint light runs along the bars in turn */
-  content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 38%; z-index: -1; pointer-events: none; opacity: 0;
-  background: linear-gradient(90deg, transparent, rgba(var(--ink), .13), transparent); animation: wd-shimmer 7s ease-in-out infinite; animation-delay: calc(var(--i) * 350ms + 1.5s); }
-@keyframes wd-shimmer { 0% { transform: translateX(-120%); opacity: 0; } 8% { opacity: 1; } 28% { transform: translateX(300%); opacity: 1; } 32%, 100% { transform: translateX(300%); opacity: 0; } }
-.wd-ti { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--wd-ln); background: rgba(var(--ink), .06); color: var(--wd-cy); transition: transform .45s cubic-bezier(.3, 1.6, .5, 1), background .25s, color .25s, border-color .25s; }
+.wd-tools a { position: relative; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px 0 4px; overflow: hidden; border: 1px solid var(--wd-ln); background: rgba(var(--ink), .03); color: var(--fg); text-decoration: none; transition: background-color .2s, border-color .2s, color .2s; }
+.wd-ti { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--wd-ln); background: rgba(var(--ink), .06); color: var(--wd-cy); transition: background-color .2s, color .2s, border-color .2s; }
 .wd-tn { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; }
-.wd-ta { flex: none; opacity: .4; transition: transform .3s, opacity .3s; }
-.wd-tools a:hover, .wd-tools a:focus-visible { color: var(--bg); border-color: var(--fg); outline: none; }
-.wd-tools a:hover::before, .wd-tools a:focus-visible::before { transform: scaleX(1); }
-.wd-tools a:hover::after { animation: none; opacity: 0; }
-.wd-tools a:hover .wd-ti, .wd-tools a:focus-visible .wd-ti { transform: rotate(-12deg) scale(1.12); background: var(--bg); color: var(--fg); border-color: var(--bg); }
-.wd-tools a:hover .wd-ta, .wd-tools a:focus-visible .wd-ta { opacity: 1; transform: translate(2px, -2px); }
+.wd-ta { flex: none; opacity: .4; font-family: var(--font-mono); font-size: 11px; transition: opacity .2s; }
+.wd-tools a:hover, .wd-tools a:focus-visible { background: var(--fg); color: var(--bg); border-color: var(--fg); outline: none; }   /* hover = plain colour invert, nothing moves */
+.wd-tools a:hover .wd-ti, .wd-tools a:focus-visible .wd-ti { background: var(--bg); color: var(--fg); border-color: var(--bg); }
+.wd-tools a:hover .wd-ta, .wd-tools a:focus-visible .wd-ta { opacity: 1; }
 
-@media (prefers-reduced-motion: reduce) { .wd-tools li, .wd-tools a::after { animation: none; } .wd-tools a::before, .wd-ti, .wd-ta { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .wd-tools li { animation: none; } .wd-tools a, .wd-ti, .wd-ta { transition: none; } }
+
+/* ── WatchTower dashboard, round 3: grayscale only, ASCII touches, calmer buttons ───────────────────────────────── */
+/* title link */
+.wd-nano { color: var(--fg); text-decoration: none; text-transform: none; font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; }
+.wd-nano:hover, .wd-nano:focus-visible { background: var(--fg); color: var(--bg); outline: none; }
+
+/* ASCII: panel headers get a block marker and a run of slashes, text bars and sparklines, bracketed readouts, prompt-style table rows */
+.wd-pt-t { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.wd-asc { font-style: normal; font-family: var(--font-mono); color: var(--fg); }
+.wd-fill-a { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; font-family: var(--font-mono); font-size: 9px; letter-spacing: .3em; color: var(--faint); opacity: .45; }
+.wd-id-big { min-width: 86px; }
+.wd-id-big pre { margin: 0; font-family: var(--font-mono); font-size: 9px; line-height: 1.05; letter-spacing: 0; color: var(--fg); }
+.wd-id-big small { margin-top: 6px; color: var(--muted); }
+.wd-th, .wd-list a { grid-template-columns: 36px minmax(0, 1fr) auto; }
+.wd-n { font-family: var(--font-mono); font-size: 10px; font-weight: 400; }
+.wd-rd { color: var(--muted); }
+.wd-list a:hover, .wd-list a:focus-visible { box-shadow: inset 2px 0 0 var(--fg); }
+.wd-list a.attn .wd-n { color: var(--fg); }
+.wd-list a.attn .wd-rd { padding: 1px 5px; background: var(--fg); color: var(--bg); }   /* needs attention = inverted readout */
+.wd-hb { grid-template-columns: 70px minmax(0, 1fr) 62px; }
+.wd-hb-t { height: auto; background: none; overflow: hidden; white-space: nowrap; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0; color: var(--faint); }
+.wd-hb-t b { display: inline; height: auto; background: none; font-weight: 400; color: var(--fg); transition: none; }
+.wd-hb-t b.dim { color: var(--muted); background: none; }
+.wd-hb-t b.red { color: var(--fg); background: none; }
+.wd-wave { display: block; height: auto; overflow: hidden; white-space: nowrap; font-family: var(--font-mono); font-size: 14px; line-height: 1; letter-spacing: 0; color: var(--fg); }
+.wd-wave.idle { margin: 0; border: 0; color: var(--faint); font-size: 10px; }
+.wd-tbl td:first-child::before { content: '> '; color: var(--faint); }
+.wd-peak { stroke-dasharray: 3 3; }
+.wd-peak-l { color: var(--fg); border-color: var(--fg); }
+.wd-pt.pk { background: var(--bg); box-shadow: 0 0 0 1.5px var(--fg); }
+.wd-badge { border-color: transparent; padding: 2px 4px; }
+.wd-clock { background: none; padding: 2px 4px; }
+.wd-chips span { background: none; padding: 0; }
+.wd-kk { color: var(--faint); }
+
+/* heading: prompt before the title and an ASCII ruler instead of the plain line */
+html .wt-page.wt-dash.ps-pinned .ps-head { border-bottom: 0; padding-bottom: 0; }
+html .wt-page.wt-dash.ps-pinned .ps-title::before { content: '>_ '; color: var(--faint); }
+html .wt-page.wt-dash.ps-pinned .ps-head::after { content: '+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+---------+'; order: 4; flex: 1 0 100%; overflow: hidden; white-space: nowrap; margin-top: .55rem; font-family: var(--font-mono); font-size: 9px; line-height: 1; letter-spacing: 0; color: var(--faint); }
+
+/* alert chips: no red on this page; "bad" is the inverted chip */
+.wt-dash .wt-chip-bad { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.wt-dash a.wt-chip-bad:hover, .wt-dash a.wt-chip-bad:focus-visible { background: transparent; color: var(--fg); border-color: var(--fg); }
+@media (hover: none) { .wt-dash a.wt-chip-bad:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); } }
+
+/* connection graph chips: calm. "On" = the outline simply gets thicker (1px -> 2px, drawn inside so nothing shifts). No orbiting light, no sheen, no burst, no pop, no lift, no glow */
+.wt-dash .cn-chip { border-radius: 0; border-color: var(--line-strong); background: transparent; box-shadow: none; animation: none; transform: none; transition: border-color .15s, box-shadow .15s, color .15s; }
+.wt-dash .cn-chip::before, .wt-dash .cn-chip::after { content: none; animation: none; }
+.wt-dash .cn-chip:hover, .wt-dash .cn-chip:active { transform: none; background-color: transparent; border-color: var(--fg); }
+.wt-dash .cn-chip.on { border-color: var(--fg); background: transparent; box-shadow: inset 0 0 0 1px var(--fg); animation: none; }
+.wt-dash .cn-chip.on .cn-tile svg { animation: none; }
+.wt-dash .cn-tile { border-radius: 0; transition: none; }
