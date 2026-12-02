@@ -80,7 +80,8 @@ function buildGraph(clients: Client[], notes: NoteRec[], invoices: InvoiceRec[],
   return { nodes, links }
 }
 
-function Graph() {
+/** Also used, embedded, by the WatchTower desktop dashboard (components/ui/WatchtowerDash.tsx). It only needs a parent that gives .cn-box a height. */
+export function Graph() {
   const [data, setData] = useState<{ nodes: GNode[]; links: GLink[] } | null>(null)
   const [err, setErr] = useState('')
   const [on, setOn] = useState<Record<Kind, boolean>>({ client: true, note: true, invoice: true, plan: true })

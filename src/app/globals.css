@@ -2231,3 +2231,57 @@ html .wt-page.wt-dash.ps-pinned .ps-scroll > div { padding-top: .9rem; }
 .wt-dash .hd-gauge { left: calc(100% + 8px); }
 
 @media (prefers-reduced-motion: reduce) { .wd-panel, .wd-pulse { animation: none; } .wd-hb-t b { transition: none; } }
+
+/* ── WatchTower dashboard, round 2: one fixed screen (no scrolling), embedded connection graph, free-tools bars ─────── */
+/* the page is locked to one screen: the window under the bar no longer scrolls, the gauge is gone, and the grid fills exactly the room left */
+html .wt-page.wt-dash.ps-pinned .ps-scroll { overflow: hidden; padding-bottom: 0; }
+html .wt-page.wt-dash.ps-pinned .ps-scroll > div, html .wt-page.wt-dash.ps-pinned .ps-scroll > div > section { height: 100%; }
+html .wt-page.wt-dash.ps-pinned .ps-scroll > div { padding-top: .8rem; padding-bottom: .9rem; box-sizing: border-box; }
+.wt-dash .hd-gauge { display: none; }
+.wd { height: 100%; min-height: 0; }
+.wd-panel { min-height: 0; }
+.wd-pb { overflow: hidden; }
+.wd-id { flex: none; padding: 9px 12px; }
+.wd-id-big b { font-size: 2rem; }
+.wd-ledger .wd-pb { overflow: hidden; }
+.wd-tbl td { padding: 7px 6px; }
+.wd-area { height: clamp(110px, 17dvh, 190px); }
+
+/* modules: the rows share whatever height the column has, so all of them fit without a scrollbar */
+.wd-list { display: flex; flex-direction: column; overflow: hidden; }
+.wd-list li { flex: 1 1 0; min-height: 0; display: flex; }
+.wd-list a { flex: 1; padding-top: 0; padding-bottom: 0; }
+.wd-list a svg.lucide-arrow-up-right { display: none; }
+
+/* connection graph inside the centre panel */
+.wd-mapp .wd-pb { padding: 8px 10px 10px; }
+.wd-mapp .wd-pb > section { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.wd-mapp .wd-pb > section > div:first-child { flex: none; }
+.wd-mapp .wd-pb > section > p { flex: none; margin-top: .5rem; }
+.wd-mapp .cn-box { flex: 1 1 0; height: auto; min-height: 0; margin-top: .6rem; border-radius: 0; background: rgba(var(--ink), .02); }
+.wd-mapp .wd-pb > p { margin: auto; }
+.wd-mapp .cn-panel { max-height: calc(100% - 20px); overflow-y: auto; }
+
+/* free tools: list-style bars, two per row so all ten fit. Bars slide in one after another; hover fills the bar from the left, flips the icon tile and pushes the arrow */
+.wd-tl { flex: none; }
+.wd-tl .wd-pb { padding: 8px; }
+.wd-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.wd-tools li { animation: wd-slide .55s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i) * 60ms + 250ms); }
+@keyframes wd-slide { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+.wd-tools a { position: relative; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px 0 4px; overflow: hidden; border: 1px solid var(--wd-ln); background: rgba(var(--ink), .03); color: var(--fg); text-decoration: none; isolation: isolate; transition: border-color .25s, color .25s; }
+.wd-tools a::before { /* hover fill, sweeps in from the left */
+  content: ''; position: absolute; inset: 0; z-index: -1; background: var(--fg); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.wd-tools a::after { /* idle shimmer: a faint light runs along the bars in turn */
+  content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 38%; z-index: -1; pointer-events: none; opacity: 0;
+  background: linear-gradient(90deg, transparent, rgba(var(--ink), .13), transparent); animation: wd-shimmer 7s ease-in-out infinite; animation-delay: calc(var(--i) * 350ms + 1.5s); }
+@keyframes wd-shimmer { 0% { transform: translateX(-120%); opacity: 0; } 8% { opacity: 1; } 28% { transform: translateX(300%); opacity: 1; } 32%, 100% { transform: translateX(300%); opacity: 0; } }
+.wd-ti { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--wd-ln); background: rgba(var(--ink), .06); color: var(--wd-cy); transition: transform .45s cubic-bezier(.3, 1.6, .5, 1), background .25s, color .25s, border-color .25s; }
+.wd-tn { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; }
+.wd-ta { flex: none; opacity: .4; transition: transform .3s, opacity .3s; }
+.wd-tools a:hover, .wd-tools a:focus-visible { color: var(--bg); border-color: var(--fg); outline: none; }
+.wd-tools a:hover::before, .wd-tools a:focus-visible::before { transform: scaleX(1); }
+.wd-tools a:hover::after { animation: none; opacity: 0; }
+.wd-tools a:hover .wd-ti, .wd-tools a:focus-visible .wd-ti { transform: rotate(-12deg) scale(1.12); background: var(--bg); color: var(--fg); border-color: var(--bg); }
+.wd-tools a:hover .wd-ta, .wd-tools a:focus-visible .wd-ta { opacity: 1; transform: translate(2px, -2px); }
+
+@media (prefers-reduced-motion: reduce) { .wd-tools li, .wd-tools a::after { animation: none; } .wd-tools a::before, .wd-ti, .wd-ta { transition: none; } }

@@ -1,7 +1,11 @@
 'use client'
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { ArrowUpRight } from 'lucide-react'
 import { SHORTCUTS } from '@/lib/watchtower-modules'
+import { TOOLS } from '@/lib/tools'
+import { Graph } from '@/components/pages/ConnectionView'
+import { FROM_CC_KEY } from '@/components/ui/BackToCommand'
 import { compactMoney } from '@/lib/billing'
 import { Brackets, cardReadouts, type Telemetry } from '@/components/ui/WatchtowerHud'
 
@@ -38,24 +42,6 @@ function Empty({ text }: { text: string }) {
 }
 
 /* ── charts (SVG, stretch to the box) ──────────────────────────────────────────────────────────────────────────── */
-
-/** Stepped trace (like a throttle trace): one row of the telemetrics panel. */
-function StepTrace({ data, tone }: { data: number[]; tone?: 'red' }) {
-  if (data.length < 2) return <Empty text="SAMPLING" />
-  const lo = Math.min(...data), hi = Math.max(...data), span = hi - lo
-  const step = 200 / (data.length - 1)
-  const y = (v: number) => (span ? 34 - ((v - lo) / span) * 28 : 20)
-  let d = `M0 ${y(data[0]).toFixed(1)}`
-  data.forEach((v, i) => { if (i) d += ` H${(i * step).toFixed(1)} V${y(v).toFixed(1)}` })
-  const marks = data.map((v, i) => (v === hi && span ? i * step : -1)).filter(x => x >= 0).slice(0, 3)
-  return (
-    <svg viewBox="0 0 200 40" preserveAspectRatio="none" className="wd-trace" aria-hidden="true">
-      {[10, 20, 30].map(g => <line key={g} x1="0" x2="200" y1={g} y2={g} className="wd-gl" vectorEffect="non-scaling-stroke" />)}
-      {marks.map(x => <line key={x} x1={x} x2={x} y1="0" y2="40" className="wd-mark" vectorEffect="non-scaling-stroke" />)}
-      <path d={d} fill="none" className={tone === 'red' ? 'wd-ln red' : 'wd-ln'} vectorEffect="non-scaling-stroke" />
-    </svg>
-  )
-}
 
 /** Large area chart with grid, a highlighted peak and dots (main chart of the right column). `labels` are the x captions. */
 function AreaChart({ data, labels, unit }: { data: (number | null)[]; labels?: string[]; unit?: string }) {
@@ -117,78 +103,31 @@ function HBar({ label, value, shown, tone }: { label: string; value: number; sho
   )
 }
 
-/* ── module map ────────────────────────────────────────────────────────────────────────────────────────────────── */
+/* ── free tools list ───────────────────────────────────────────────────────────────────────────────────────────── */
 
-const ROUTE = 'M150 92 C 215 38, 322 46, 360 108 S 456 196 420 262 S 300 306 322 368 S 470 420 520 372 S 556 470 440 494 S 214 500 150 450 S 70 320 126 262 S 92 150 150 92 Z'
-const VB = { w: 640, h: 560 }
-
-/** Soft topographic rings behind the route: built from a few wobbling closed curves (no data in them, only texture). */
-function contours() {
-  const out: string[] = []
-  const cx = 320, cy = 285
-  for (let k = 0; k < 9; k++) {
-    const r = 40 + k * 32, n = 28
-    let d = ''
-    for (let i = 0; i <= n; i++) {
-      const a = (i / n) * Math.PI * 2
-      const w = 1 + 0.13 * Math.sin(a * 3 + k * 0.9) + 0.08 * Math.sin(a * 5 - k * 1.7)
-      const x = cx + Math.cos(a) * r * 1.25 * w, y = cy + Math.sin(a) * r * 0.98 * w
-      d += `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`
-    }
-    out.push(d + 'Z')
-  }
-  return out
+function ToolBars() {
+  return (
+    <ul className="wd-tools">
+      {TOOLS.map(({ slug, path, Icon, en }, i) => (
+        <li key={slug} style={{ ['--i' as string]: i } as React.CSSProperties}>
+          <a href={path} target="_blank" rel="noopener noreferrer" title={en.name}>
+            <span className="wd-ti"><Icon size={14} strokeWidth={1.6} aria-hidden="true" /></span>
+            <span className="wd-tn">{en.short}</span>
+            <ArrowUpRight size={12} className="wd-ta" aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
 }
 
-function ModuleMap({ readouts, attn, onGo }: { readouts: Record<string, string>; attn: Set<string>; onGo: () => void }) {
-  const route = useRef<SVGPathElement>(null)
-  const [pos, setPos] = useState<{ x: number; y: number }[]>([])
-  const [hot, setHot] = useState<number | null>(null)
-  const rings = useMemo(contours, [])
-  useLayoutEffect(() => {
-    const p = route.current
-    if (!p) return
-    const len = p.getTotalLength(), n = SHORTCUTS.length
-    setPos(SHORTCUTS.map((_, i) => { const q = p.getPointAtLength((len * (i + 0.5)) / n); return { x: q.x, y: q.y } }))
-  }, [])
-  const active = hot === null ? null : SHORTCUTS[hot]
-  const ap = hot === null ? null : pos[hot]
-  return (
-    <div className="wd-map">
-      <svg viewBox={`0 0 ${VB.w} ${VB.h}`} preserveAspectRatio="xMidYMid meet" role="group" aria-label="Module map">
-        <defs>
-          <pattern id="wd-dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.9" fill="currentColor" /></pattern>
-          <filter id="wd-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" /></filter>
-        </defs>
-        <rect width={VB.w} height={VB.h} fill="url(#wd-dots)" className="wd-map-dots" />
-        <g className="wd-rings">{rings.map((d, i) => <path key={i} d={d} fill="none" stroke="currentColor" />)}</g>
-        <path d={ROUTE} fill="none" className="wd-route-glow" filter="url(#wd-glow)" />
-        <path ref={route} d={ROUTE} fill="none" className="wd-route" />
-        {pos.map((p, i) => {
-          const m = SHORTCUTS[i], right = p.x >= 320, down = p.y >= 285
-          const lx = p.x + (right ? 16 : -16), ly = p.y + (down ? 4 : 4)
-          return (
-            <a key={m.href} href={m.href} className={`wd-node${hot === i ? ' on' : ''}${attn.has(m.href) ? ' attn' : ''}`}
-              onMouseEnter={() => setHot(i)} onMouseLeave={() => setHot(h => (h === i ? null : h))} onFocus={() => setHot(i)} onBlur={() => setHot(h => (h === i ? null : h))}
-              onClick={onGo} aria-label={`${m.label}${readouts[m.href] ? ` – ${readouts[m.href]}` : ''}`}>
-              <circle cx={p.x} cy={p.y} r="15" className="wd-hit" />
-              {attn.has(m.href) && <circle cx={p.x} cy={p.y} r="9" className="wd-pulse" />}
-              <circle cx={p.x} cy={p.y} r="5.5" className="wd-dot" />
-              <text x={lx} y={ly} textAnchor={right ? 'start' : 'end'} className="wd-nl"><tspan className="wd-ni">{pad(i + 1)}</tspan> {m.label.toUpperCase()}</text>
-            </a>
-          )
-        })}
-        {active && ap && (
-          <g className="wd-callout" pointerEvents="none">
-            <line x1={ap.x} y1={ap.y} x2={ap.x + (ap.x >= 320 ? -46 : 46)} y2={ap.y + (ap.y >= 285 ? -40 : 40)} />
-            <rect x={ap.x + (ap.x >= 320 ? -46 - 150 : 46)} y={ap.y + (ap.y >= 285 ? -40 - 44 : 40)} width="150" height="44" />
-            <text x={ap.x + (ap.x >= 320 ? -46 - 142 : 54)} y={ap.y + (ap.y >= 285 ? -40 - 28 : 56)} className="s">{active.label.toUpperCase().slice(0, 22)}</text>
-            <text x={ap.x + (ap.x >= 320 ? -46 - 142 : 54)} y={ap.y + (ap.y >= 285 ? -40 - 9 : 75)} className="b">{readouts[active.href] ?? `MODULE ${pad(hot! + 1)}`}</text>
-          </g>
-        )}
-      </svg>
-    </div>
-  )
+/** Opens a module in a NEW tab. window.open without "noopener" on purpose: the browser then copies this tab's sessionStorage into the new tab, so the
+ *  admin session carries over and the module does not ask for the password again (a plain target=_blank link would start a locked tab). */
+function openTab(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
+  if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return   // ctrl / middle click: the browser's own new tab (it will ask to unlock)
+  e.preventDefault()
+  try { sessionStorage.setItem(FROM_CC_KEY, '1') } catch { /* only the back pill is lost */ }
+  if (!window.open(href, '_blank')) window.location.href = href       // pop-up blocked: open here instead
 }
 
 /* ── the dashboard ─────────────────────────────────────────────────────────────────────────────────────────────── */
@@ -214,7 +153,7 @@ function useWib() {
   return now || '--:--:--'
 }
 
-export function WtDashboard({ t, onGo }: { t: Telemetry; onGo: () => void }) {
+export function WtDashboard({ t }: { t: Telemetry }) {
   const a = t.admin
   const ro = cardReadouts(t)
   const dash = '—'
@@ -264,7 +203,7 @@ export function WtDashboard({ t, onGo }: { t: Telemetry; onGo: () => void }) {
           <ul className="wd-list">
             {SHORTCUTS.map(({ href, label, Icon }, i) => (
               <li key={href}>
-                <a href={href} onClick={onGo} className={attn.has(href) ? 'attn' : undefined} title={label}>
+                <a href={href} target="_blank" rel="noopener noreferrer" onClick={e => openTab(e, href)} className={attn.has(href) ? 'attn' : undefined} title={`${label} (opens in a new tab)`}>
                   <span className="wd-n">{pad(i + 1)}</span>
                   <span className="wd-nm"><Icon size={13} strokeWidth={1.6} /><span>{label}</span></span>
                   <span className="wd-rd">{ro[href] ?? ''}</span>
@@ -274,19 +213,15 @@ export function WtDashboard({ t, onGo }: { t: Telemetry; onGo: () => void }) {
           </ul>
         </Panel>
 
-        <Panel title="TELEMETRICS" right="LIVE" className="wd-tm">
-          <div className="wd-tr"><span>VISITS</span><StepTrace data={t.visits} /></div>
-          <div className="wd-tr"><span>READERS</span><StepTrace data={t.readers} /></div>
-          <div className="wd-tr"><span>LEADS / 7D</span><StepTrace data={a ? a.leadDays : []} /></div>
-          <div className="wd-tr"><span>LATENCY</span><StepTrace data={a ? a.latency.filter((v): v is number => v !== null) : []} tone="red" /></div>
+        <Panel title="FREE TOOLS" right={`${pad(TOOLS.length)} TOOLS`} className="wd-tl">
+          <ToolBars />
         </Panel>
       </div>
 
       {/* ── centre column ─────────────────────────────────────── */}
       <div className="wd-col">
-        <Panel title="MODULE MAP" className="wd-grow wd-mapp" right={<><span className="wd-clock">{elapsed}</span><span className="wd-badge">{t.state === 'off' ? 'OFFLINE' : 'ACTIVE'}</span></>}>
-          <ModuleMap readouts={ro} attn={attn} onGo={onGo} />
-          <div className="wd-maplegend"><span><i /> NEEDS ATTENTION</span><span><i className="ok" /> MODULE</span><span>{attn.size ? `${attn.size} FLAGGED` : 'ALL CLEAR'}</span></div>
+        <Panel title="CONNECTION GRAPH" className="wd-grow wd-mapp" right={<><span className="wd-clock">{elapsed}</span><span className="wd-badge">{t.state === 'off' ? 'OFFLINE' : 'ACTIVE'}</span></>}>
+          <Graph />
         </Panel>
 
         <Panel title="STATUS" right={a ? `${a.sitesUp}/${a.sitesTotal || 0} SITES UP` : state} className="wd-status">

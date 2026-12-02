@@ -114,7 +114,7 @@ function Hub() {
   const ro = hud ? cardReadouts(tel) : {}
   return (
     <section className={hud ? 'hd-on' : undefined}>
-      {hud && <WtDashboard t={tel} onGo={() => { try { sessionStorage.setItem(FROM_CC_KEY, '1') } catch { /* ignore */ } }} />}
+      {hud && <WtDashboard t={tel} />}
       {!hud && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" style={{ gridAutoFlow: 'dense' }}>
         {SHORTCUTS.map(({ href, label, note, Icon, pulse }, i) => { const wide = wides[i]; return (
           <a key={href} href={href} onPointerMove={onMove}
