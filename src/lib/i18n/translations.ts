@@ -6,7 +6,7 @@
 
 const en = {
   nav: {
-    home: 'Home',
+    games: 'Games', home: 'Home',
     about: 'About',
     services: 'Services',
     portfolio: 'Portfolio',
@@ -671,7 +671,7 @@ const en = {
 
 const id: typeof en = {
   nav: {
-    home: 'Beranda',
+    games: 'Game', home: 'Beranda',
     about: 'Tentang',
     services: 'Layanan',
     portfolio: 'Portofolio',

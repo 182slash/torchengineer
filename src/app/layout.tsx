@@ -81,11 +81,11 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
         {/* set theme before first paint (dark by default) to avoid a flash */}
         <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem('torch_theme');document.documentElement.dataset.theme=t==='light'?'light':'dark';if(t==='light'){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#ffffff')}}catch(e){}` }} />
-        {/* language guard: pre-paint, hide the page until the language is applied (avoids a flash of Indonesian for English visitors).
+        {/* language guard: pre-paint, hide the page until the language is applied (avoids a flash of English for visitors who chose Indonesian).
             Failsafe: revealed after 1.5s; without JS the attribute is never set, so the page stays visible. Detection logic itself lives in LanguageContext.tsx */}
         <script dangerouslySetInnerHTML={{ __html: `try{var d=document.documentElement;d.setAttribute('data-lang-pending','');setTimeout(function(){d.removeAttribute('data-lang-pending')},1500)}catch(e){}` }} />
         {/* installed desktop app only (display-mode standalone on a desktop OS): marks <html data-app="desktop"> before first paint so the native-app layout

@@ -131,16 +131,12 @@ export function LoadingView() {
 
 /** Crash in the root layout (global-error.tsx): no providers exist here, so language + links are handled by hand. */
 export function GlobalErrorView({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
-  const [locale, setLocale] = useState<Locale>('id')
+  const [locale, setLocale] = useState<Locale>('en')
   useEffect(() => {
     console.error(error)
     const m = document.cookie.match(/(?:^|; )torch_locale_pref=([^;]*)/)
     const saved = m ? decodeURIComponent(m[1]) : ''
-    if (saved === 'en' || saved === 'id') setLocale(saved)
-    else {
-      const first = (navigator.languages?.length ? navigator.languages : [navigator.language]).map(l => (l || '').toLowerCase().split('-')[0]).find(l => l === 'en' || l === 'id')
-      if (first === 'en') setLocale('en')
-    }
+    if (saved === 'id') setLocale('id')
   }, [error])
   const s = translations[locale].status
   return (

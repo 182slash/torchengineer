@@ -34,7 +34,7 @@
 </main>
 <script>
   (function () {
-    var id = /^id\b/i.test(navigator.language || '');
+    var id = /(?:^|; )torch_locale_pref=id(?:;|$)/.test(document.cookie);
     if (id) {
       document.documentElement.lang = 'id';
       document.getElementById('eyebrow').textContent = 'Tidak ada koneksi';

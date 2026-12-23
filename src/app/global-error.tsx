@@ -5,7 +5,7 @@ import { GlobalErrorView } from '@/components/pages/StatusViews'
 
 export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
-    <html lang="id" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
         <title>Torch</title>
         {/* same pre-paint theme as the root layout */}
