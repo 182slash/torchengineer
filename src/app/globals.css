@@ -2318,7 +2318,7 @@ html .wt-page.wt-dash.ps-pinned .ps-scroll > div { padding-top: 1.3rem; }
 .wt-dash .cn-tile { border-radius: 0; transition: none; }
 
 /* ── Floating donate button (components/ui/DonateButton.tsx) ──
-   A light runs around the border, the idea bulb lights up and a scan glint crosses the pill. */
+   A light runs around the border and the idea bulb lights up. */
 @property --dn-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 .dn-fab {
   position: fixed; z-index: 40; isolation: isolate;
@@ -2330,7 +2330,6 @@ html .wt-page.wt-dash.ps-pinned .ps-scroll > div { padding-top: 1.3rem; }
 /* soft glow: a blurred copy of the running light behind the pill */
 .dn-fab::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: inherit; filter: blur(12px); opacity: .65; }
 .dn-body { position: relative; overflow: hidden; display: flex; align-items: center; gap: .55rem; height: 38px; padding: 0 1rem 0 .7rem; border-radius: inherit; background: var(--bg); }
-.dn-body::after { content: ''; position: absolute; top: 0; bottom: 0; left: -40%; width: 35%; background: linear-gradient(100deg, transparent, rgba(var(--ink), .22), transparent); animation: dn-glint 4.5s ease-in-out infinite; pointer-events: none; }
 .dn-core { display: grid; place-items: center; }
 /* light theme: keep the pale head visible on white */
 :root[data-theme="light"] .dn-mind { filter: drop-shadow(0 0 1px #111); }
@@ -2345,7 +2344,6 @@ html .wt-page.wt-dash.ps-pinned .ps-scroll > div { padding-top: 1.3rem; }
   }
 }
 @keyframes dn-spin { to { --dn-a: 360deg; } }
-@keyframes dn-glint { 0%, 55% { left: -40%; } 85%, 100% { left: 120%; } }
 /* the idea switches on: bulb lights up, rays follow */
 @keyframes dn-idea { 0%, 25% { fill: #d4d7dc; } 40%, 85% { fill: #ffd54a; } 100% { fill: #d4d7dc; } }
 @keyframes dn-rays { 0%, 30% { opacity: 0; } 45%, 55% { opacity: 1; } 62% { opacity: .25; } 70%, 85% { opacity: 1; } 100% { opacity: 0; } }
@@ -2359,8 +2357,7 @@ html .wt-page.wt-dash.ps-pinned .ps-scroll > div { padding-top: 1.3rem; }
   .dn-body { height: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .dn-fab, .dn-bulb, .dn-rays, .dn-body::after { animation: none; }
-  .dn-body::after { display: none; }
+  .dn-fab, .dn-bulb, .dn-rays { animation: none; }
 }
 
 /* mobile subheader removed; the element stays (unseen) only because it holds the silent visit counter */
