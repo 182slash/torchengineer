@@ -19,7 +19,7 @@ export function ToolShell({ current, children, note }: { current: ToolSlug; chil
   const tx = useTx()
   const tool = TOOLS.find(t => t.slug === current)!
   return (
-    <PageShell compact eyebrow={tx('Free tools', 'Alat gratis')} title={tool[locale].name}>
+    <PageShell donate compact eyebrow={tx('Free tools', 'Alat gratis')} title={tool[locale].name}>
       <p className="max-w-2xl text-[1.02rem] leading-[1.7]" style={{ color: 'var(--body-text)' }}>{tool[locale].desc}</p>
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <nav className="tool-tabs" aria-label={tx('Free tools', 'Alat gratis')}>

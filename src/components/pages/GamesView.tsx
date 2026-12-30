@@ -29,7 +29,7 @@ export function GamesView() {
   }, [])
 
   return (
-    <PageShell eyebrow={t.nav.games} title={locale === 'en' ? 'Mini games' : 'Mini game'} compact>
+    <PageShell donate eyebrow={t.nav.games} title={locale === 'en' ? 'Mini games' : 'Mini game'} compact>
       <div className="mb-8 flex flex-wrap gap-3">
         {GAMES.map(g => (
           <button key={g.id} type="button" className={`btn ${open === g.id ? 'btn-solid' : ''}`} aria-pressed={open === g.id}

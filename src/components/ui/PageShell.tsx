@@ -4,19 +4,20 @@ import Link from 'next/link'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { LanguageToggle } from './LanguageToggle'
 import { ThemeToggle } from './ThemeToggle'
+import { DonateButton } from './DonateButton'
 import { Clock } from './Clock'
 import { SearchBar } from './SearchBar'
 import { PageSideNav, sectionOf } from './PageSideNav'
 import { usePathname } from 'next/navigation'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 
-type Props = { eyebrow: string; title: React.ReactNode; children: React.ReactNode; narrow?: boolean; wide?: boolean; compact?: boolean; footerLink?: { href: string; label: string }; backdrop?: React.ReactNode; pinnedHead?: React.ReactNode; pageClass?: string; scrollRail?: React.ReactNode }
+type Props = { eyebrow: string; title: React.ReactNode; children: React.ReactNode; narrow?: boolean; wide?: boolean; compact?: boolean; footerLink?: { href: string; label: string }; backdrop?: React.ReactNode; pinnedHead?: React.ReactNode; pageClass?: string; scrollRail?: React.ReactNode; donate?: boolean }
 
 /** Shared frame for inner pages: floating back + language controls, no header/footer.
  *  The ps-* class names are hooks for the installed desktop app's stylesheet (globals.css, "Desktop app (installed PWA)"); they change nothing by themselves.
  *  `pageClass` lets one page tag its own frame (WatchTower passes "wt-page").
  *  `scrollRail` (pinned layout only) is drawn next to the scrolling window, inside its wrapper: WatchTower puts its desktop scroll gauge there. */
-export function PageShell({ eyebrow, title, children, narrow, wide, compact, footerLink, backdrop, pinnedHead, pageClass, scrollRail }: Props) {
+export function PageShell({ eyebrow, title, children, narrow, wide, compact, footerLink, backdrop, pinnedHead, pageClass, scrollRail, donate }: Props) {
   const { t } = useLanguage()
   const hasSideNav = !!sectionOf(usePathname())
   return (
@@ -43,6 +44,7 @@ export function PageShell({ eyebrow, title, children, narrow, wide, compact, foo
       </div>
 
       <PageSideNav />
+      {donate && <DonateButton />}
 
       {pinnedHead ? (
         // pinned layout: the title and the bar under it stay put; only the content below the bar scrolls, in its own window

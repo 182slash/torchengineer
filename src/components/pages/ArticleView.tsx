@@ -14,7 +14,7 @@ export function ArticleView({ art, index: i, prev, next }: { art: Article; index
   const date = new Date(art.date + 'T00:00:00').toLocaleDateString(locale === 'id' ? 'id-ID' : 'en-GB', { day: '2-digit', month: 'long', year: 'numeric' })
 
   return (
-    <PageShell
+    <PageShell donate
       eyebrow={`${a.eyebrow} · ${String(i + 1).padStart(2, '0')}`}
       title={<span className="art-h1">{c.title}</span>}
       footerLink={{ href: '/articles/', label: a.back }}

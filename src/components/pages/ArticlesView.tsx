@@ -28,7 +28,7 @@ export function ArticlesView({ items, carousel, pages }: Props) {
   )
 
   return (
-    <PageShell eyebrow={a.eyebrow} title={a.title}>
+    <PageShell donate eyebrow={a.eyebrow} title={a.title}>
       <p className="max-w-2xl text-[1.05rem] leading-[1.8]" style={{ color: 'var(--body-text)' }}>{a.intro}</p>
 
       {/* topic ticker */}

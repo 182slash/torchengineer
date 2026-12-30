@@ -16,7 +16,7 @@ export function ArticlesPageView({ items, page, pages, startAt }: { items: Artic
   const { t, locale } = useLanguage()
   const a = t.articles
   return (
-    <PageShell eyebrow={`${a.eyebrow} · ${a.page} ${page}`} title={a.older} footerLink={{ href: '/articles/', label: a.back }}>
+    <PageShell donate eyebrow={`${a.eyebrow} · ${a.page} ${page}`} title={a.older} footerLink={{ href: '/articles/', label: a.back }}>
       <ul className="art-grid m-0 list-none p-0">
         {items.map((x, i) => (
           <li key={x.slug}>

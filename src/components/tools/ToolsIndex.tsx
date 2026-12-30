@@ -29,7 +29,7 @@ export function ToolsIndex() {
   ]
 
   return (
-    <PageShell compact wide backdrop={<div className="ti-bg" aria-hidden="true" />} eyebrow={id ? 'NanoLab · Alat gratis' : 'NanoLab · Free tools'} title={id ? 'Utilitas web gratis.' : 'Free web utilities.'}>
+    <PageShell donate compact wide backdrop={<div className="ti-bg" aria-hidden="true" />} eyebrow={id ? 'NanoLab · Alat gratis' : 'NanoLab · Free tools'} title={id ? 'Utilitas web gratis.' : 'Free web utilities.'}>
       <div className="ti">
         <p className="max-w-2xl text-[1.05rem] leading-[1.7]" style={{ color: 'var(--body-text)' }}>
           {id ? 'Alat bantu gratis untuk siapa saja. Semuanya berjalan di browser Anda: tidak perlu akun, dan tidak ada data yang diunggah.' : 'Handy tools, free for everyone. Everything runs in your browser: no account, and nothing you enter is uploaded.'}

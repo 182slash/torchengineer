@@ -25,6 +25,9 @@ const GROUPS: { title: string; note: string; items: Item[] }[] = [
     title: 'Private pages', note: 'Hidden from the navigation, sitemap and search. Share the link directly with a prospective client.',
     items: [
       { label: 'Showcase', path: '/showcase/', note: 'Client concepts, shared by private link only' },
+      { label: 'Mini games', path: '/games/', note: 'Crossword, tic tac toe, block & connect 4, truth or dare' },
+      { label: 'Website order form', path: '/website-form/', note: 'Indonesian only' },
+      { label: 'Partnership program', path: '/partnership/' },
     ],
   },
   {
