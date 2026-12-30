@@ -568,7 +568,7 @@ a, button, summary, [role='button'] { touch-action: manipulation; }
 .m-header, .m-sub, .m-menu, .m-bar { display: none; }
 
 @media (max-width: 1023px) {
-  :root { --mh: 56px; --sh: 30px; --mb: 76px; }
+  :root { --mh: 56px; --sh: 0px; --mb: 76px; }
 
   .m-header {
     position: fixed; top: 0; left: 0; right: 0; z-index: 30;
@@ -2322,7 +2322,7 @@ html .wt-page.wt-dash.ps-pinned .ps-scroll > div { padding-top: 1.3rem; }
 @property --dn-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 .dn-fab {
   position: fixed; z-index: 40; isolation: isolate;
-  left: max(1.5rem, env(safe-area-inset-left)); bottom: max(1.5rem, env(safe-area-inset-bottom));
+  right: max(1.5rem, env(safe-area-inset-right)); bottom: calc(max(1.5rem, env(safe-area-inset-bottom)) + 48px + .75rem);   /* 48px = WhatsApp height */
   padding: 2px; border-radius: 999px; color: var(--fg);
   background: conic-gradient(from var(--dn-a), var(--line) 0 40%, #22d3ee 62%, #a78bfa 78%, #fb7185 90%, var(--line) 100%);
   animation: dn-spin 3.2s linear infinite;
@@ -2345,11 +2345,19 @@ html .wt-page.wt-dash.ps-pinned .ps-scroll > div { padding-top: 1.3rem; }
 /* the idea switches on: bulb lights up, rays follow */
 @keyframes dn-idea { 0%, 25% { fill: #d4d7dc; } 40%, 85% { fill: #ffd54a; } 100% { fill: #d4d7dc; } }
 @keyframes dn-rays { 0%, 30% { opacity: 0; } 45%, 55% { opacity: 1; } 62% { opacity: .25; } 70%, 85% { opacity: 1; } 100% { opacity: 0; } }
+@media (min-width: 1024px) {
+  /* 2px border + 44px body = 48px, the WhatsApp height; width follows WhatsApp (--wa-w) */
+  .dn-fab { width: var(--wa-w, auto); }
+  .dn-body { height: 44px; justify-content: center; padding: 0 .6rem; }
+}
 @media (max-width: 1023px) {
-  .dn-fab { left: max(1rem, env(safe-area-inset-left)); bottom: calc(var(--mb) + env(safe-area-inset-bottom) + 5rem); }   /* one row above WhatsApp: the two pills don't fit side by side */
+  .dn-fab { right: max(1rem, env(safe-area-inset-right)); bottom: auto; top: calc(var(--mh) + var(--sh) + env(safe-area-inset-top) + .9rem); }   /* top-right, under the header */
   .dn-body { height: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .dn-fab, .dn-bulb, .dn-rays, .dn-body::after { animation: none; }
   .dn-body::after { display: none; }
 }
+
+/* mobile subheader removed; the element stays (unseen) only because it holds the silent visit counter */
+.m-sub { display: none !important; }

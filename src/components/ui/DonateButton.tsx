@@ -1,16 +1,26 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 
 export const DONATE_URL = 'https://sociabuzz.com/torchengineer/tribe'
 
-/** Floating donate button on articles, NanoLab tools and games (PageShell `donate`). Bottom-left; WhatsApp owns bottom-right.
+/** Floating donate button on articles, NanoLab tools and games (PageShell `donate`). Desktop: above WhatsApp, same size. Mobile: top-right under the header.
  *  Styles: globals.css "Floating donate button". */
 export function DonateButton() {
   const { locale } = useLanguage()
   const id = locale === 'id'
+  // desktop: same width as the WhatsApp button below it (its width depends on the language and font, so measure it)
+  const [width, setWidth] = useState(0)
+  useEffect(() => {
+    const wa = document.querySelector<HTMLElement>('.wa-fab')
+    if (!wa) return
+    const ro = new ResizeObserver(() => setWidth(wa.offsetWidth))
+    ro.observe(wa)
+    return () => ro.disconnect()
+  }, [])
   return (
-    <a href={DONATE_URL} target="_blank" rel="noopener noreferrer" className="dn-fab" aria-label={id ? 'Dukung penulis: donasi untuk Torch' : 'Support the author: donate to Torch'}>
+    <a href={DONATE_URL} target="_blank" rel="noopener noreferrer" className="dn-fab" style={width ? ({ '--wa-w': `${width}px` } as React.CSSProperties) : undefined} aria-label={id ? 'Dukung penulis: donasi untuk Torch' : 'Support the author: donate to Torch'}>
       <span className="dn-body">
         <span className="dn-core">
           {/* head in profile with a lit idea bulb inside */}

@@ -93,10 +93,6 @@ export function MobileChrome() {
       </header>
 
       <div className="m-sub">
-        <p className="hub-sub m-brand" aria-label="torchengineer established 2020">
-          <span className="hub-sub-t" aria-hidden="true"><b>torch</b>engineer</span>
-          <span className="hub-sub-e" aria-hidden="true">EST.2020</span>
-        </p>
         {/* the clock is gone on mobile, but each visit is still counted for the WatchTower */}
         {mobile && READS_URL && <VisitsCounter silent />}
       </div>
