@@ -13,10 +13,16 @@ export function DonateButton() {
     <a href={DONATE_URL} target="_blank" rel="noopener noreferrer" className="dn-fab" aria-label={id ? 'Dukung penulis: donasi untuk Torch' : 'Support the author: donate to Torch'}>
       <span className="dn-body">
         <span className="dn-core">
-          <i className="dn-ping" aria-hidden="true" />
-          <svg className="dn-coin" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-            <path d="M17 6.8C15.9 5.4 14.2 4.8 12 4.8c-3 0-5 1.4-5 3.6 0 2.4 2.4 3 5 3.600s5 1.4 5 3.700c0 2.200-2 3.500-5 3.500-2.300 0-4.200-.8-5.300-2.300" />
-            <path d="M10 1.8v20.4M14 1.8v20.4" strokeWidth="1.5" />
+          {/* head in profile with a lit idea bulb inside */}
+          <svg className="dn-mind" width="25" height="27" viewBox="145 90 437 528" aria-hidden="true">
+            <path fill="#d4d7dc" d="M385 100C492 100 572 185 572 290C572 345 560 378 535 412C518 436 510 455 512 478C516 525 528 565 540 596Q545 608 532 608H338Q326 608 324 596C320 575 314 555 302 545C290 536 270 536 245 539C215 542 200 532 201 515L204 488C204 480 195 478 196 468L198 455C192 450 188 443 189 437C189 430 193 425 196 418C198 408 190 405 178 403C160 400 152 392 156 380C164 362 182 345 195 328C204 316 207 308 205 298C203 285 203 268 204 252C212 166 290 100 385 100Z" />
+            <g transform="translate(115 65) scale(10)">
+            <g className="dn-rays" stroke="#15171a" strokeWidth="2" strokeLinecap="round">
+              <path d="M27 8.500v3M18.500 12l2.200 2.200M35.500 12l-2.200 2.200M15.500 20.500h3M35.500 20.500h3" />
+            </g>
+            <path className="dn-bulb" stroke="#15171a" strokeWidth="2" strokeLinejoin="round" d="M27 14.500a6.500 6.500 0 0 0-3.500 12c.6.5 1 1.200 1 2v1h5v-1c0-.8.4-1.500 1-2a6.500 6.500 0 0 0-3.500-12Z" />
+            <path fill="none" stroke="#15171a" strokeWidth="2" strokeLinecap="round" d="M24.800 32.500h4.400M25.800 35.500h2.400" />
+            </g>
           </svg>
         </span>
         <span className="dn-label">{id ? 'Dukung penulis' : 'Support the author'}</span>

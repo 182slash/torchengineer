@@ -2318,7 +2318,7 @@ html .wt-page.wt-dash.ps-pinned .ps-scroll > div { padding-top: 1.3rem; }
 .wt-dash .cn-tile { border-radius: 0; transition: none; }
 
 /* ── Floating donate button (components/ui/DonateButton.tsx) ──
-   A light runs around the border, the dollar coin flips with a radar ping, and a scan glint crosses the pill. */
+   A light runs around the border, the idea bulb lights up and a scan glint crosses the pill. */
 @property --dn-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 .dn-fab {
   position: fixed; z-index: 40; isolation: isolate;
@@ -2330,25 +2330,26 @@ html .wt-page.wt-dash.ps-pinned .ps-scroll > div { padding-top: 1.3rem; }
 }
 /* soft glow: a blurred copy of the running light behind the pill */
 .dn-fab::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: inherit; filter: blur(12px); opacity: .65; }
-.dn-body { position: relative; overflow: hidden; display: flex; align-items: center; gap: .6rem; height: 50px; padding: 0 1.2rem 0 .45rem; border-radius: inherit; background: var(--bg); }
+.dn-body { position: relative; overflow: hidden; display: flex; align-items: center; gap: .55rem; height: 38px; padding: 0 1rem 0 .7rem; border-radius: inherit; background: var(--bg); }
 .dn-body::after { content: ''; position: absolute; top: 0; bottom: 0; left: -40%; width: 35%; background: linear-gradient(100deg, transparent, rgba(var(--ink), .22), transparent); animation: dn-glint 4.5s ease-in-out infinite; pointer-events: none; }
-.dn-core { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; background: #14261a; color: #85bb65; border: 1px solid rgba(133, 187, 101, .55); }   /* banknote green */
-.dn-coin { animation: dn-flip 2.8s cubic-bezier(.45, .05, .3, 1) infinite; }
-.dn-ping { position: absolute; inset: 0; border-radius: inherit; border: 1px solid #85bb65; animation: dn-ping 2.8s ease-out infinite; }
-.dn-label { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; }
+.dn-core { display: grid; place-items: center; }
+/* light theme: keep the pale head visible on white */
+:root[data-theme="light"] .dn-mind { filter: drop-shadow(0 0 1px #111); }
+.dn-bulb { fill: #ffd54a; animation: dn-idea 2.8s ease-in-out infinite; }
+.dn-rays { animation: dn-rays 2.8s ease-in-out infinite; }
+.dn-label { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; }
 .dn-fab:hover { transform: translateY(-3px) scale(1.04); }
 .dn-fab:active { transform: scale(.96); }
 @keyframes dn-spin { to { --dn-a: 360deg; } }
 @keyframes dn-glint { 0%, 55% { left: -40%; } 85%, 100% { left: 120%; } }
-/* the coin turns once, then rests with a small bob */
-@keyframes dn-flip { 0% { transform: perspective(120px) rotateY(0); } 45% { transform: perspective(120px) rotateY(360deg); } 65% { transform: perspective(120px) rotateY(360deg) translateY(-3px); } 85%, 100% { transform: perspective(120px) rotateY(360deg); } }
-@keyframes dn-ping { from { transform: scale(1); opacity: .9; } to { transform: scale(1.55); opacity: 0; } }
+/* the idea switches on: bulb lights up, rays follow */
+@keyframes dn-idea { 0%, 25% { fill: #d4d7dc; } 40%, 85% { fill: #ffd54a; } 100% { fill: #d4d7dc; } }
+@keyframes dn-rays { 0%, 30% { opacity: 0; } 45%, 55% { opacity: 1; } 62% { opacity: .25; } 70%, 85% { opacity: 1; } 100% { opacity: 0; } }
 @media (max-width: 1023px) {
   .dn-fab { left: max(1rem, env(safe-area-inset-left)); bottom: calc(var(--mb) + env(safe-area-inset-bottom) + 5rem); }   /* one row above WhatsApp: the two pills don't fit side by side */
-  .dn-body { height: 48px; }
-  .dn-core { width: 38px; height: 38px; }
+  .dn-body { height: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .dn-fab, .dn-coin, .dn-ping, .dn-body::after { animation: none; }
-  .dn-ping, .dn-body::after { display: none; }
+  .dn-fab, .dn-bulb, .dn-rays, .dn-body::after { animation: none; }
+  .dn-body::after { display: none; }
 }
