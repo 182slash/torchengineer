@@ -2326,7 +2326,6 @@ html .wt-page.wt-dash.ps-pinned .ps-scroll > div { padding-top: 1.3rem; }
   padding: 2px; border-radius: 999px; color: var(--fg);
   background: conic-gradient(from var(--dn-a), var(--line) 0 40%, #22d3ee 62%, #a78bfa 78%, #fb7185 90%, var(--line) 100%);
   animation: dn-spin 3.2s linear infinite;
-  transition: transform .25s ease;
 }
 /* soft glow: a blurred copy of the running light behind the pill */
 .dn-fab::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: inherit; filter: blur(12px); opacity: .65; }
@@ -2338,8 +2337,13 @@ html .wt-page.wt-dash.ps-pinned .ps-scroll > div { padding-top: 1.3rem; }
 .dn-bulb { fill: #ffd54a; animation: dn-idea 2.8s ease-in-out infinite; }
 .dn-rays { animation: dn-rays 2.8s ease-in-out infinite; }
 .dn-label { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; }
-.dn-fab:hover { transform: translateY(-3px) scale(1.04); }
-.dn-fab:active { transform: scale(.96); }
+/* hover: no lift. The running light stops and the outline lights up around the cursor instead. */
+@media (hover: hover) {
+  .dn-fab:hover {
+    animation: none;
+    background: radial-gradient(90px circle at var(--mx, 50%) var(--my, 50%), #22d3ee, #a78bfa 35%, #fb7185 60%, var(--line) 100%);
+  }
+}
 @keyframes dn-spin { to { --dn-a: 360deg; } }
 @keyframes dn-glint { 0%, 55% { left: -40%; } 85%, 100% { left: 120%; } }
 /* the idea switches on: bulb lights up, rays follow */

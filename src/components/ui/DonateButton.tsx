@@ -20,7 +20,12 @@ export function DonateButton() {
     return () => ro.disconnect()
   }, [])
   return (
-    <a href={DONATE_URL} target="_blank" rel="noopener noreferrer" className="dn-fab" style={width ? ({ '--wa-w': `${width}px` } as React.CSSProperties) : undefined} aria-label={id ? 'Dukung penulis: donasi untuk Torch' : 'Support the author: donate to Torch'}>
+    <a href={DONATE_URL} target="_blank" rel="noopener noreferrer" className="dn-fab" onPointerMove={e => {
+      // hover outline: the light sits where the cursor is
+      const r = e.currentTarget.getBoundingClientRect()
+      e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`)
+      e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`)
+    }} style={width ? ({ '--wa-w': `${width}px` } as React.CSSProperties) : undefined} aria-label={id ? 'Dukung penulis: donasi untuk Torch' : 'Support the author: donate to Torch'}>
       <span className="dn-body">
         <span className="dn-core">
           {/* head in profile with a lit idea bulb inside */}
